@@ -1,5 +1,16 @@
 2026-11-28  Bruno Haible  <bruno@clisp.org>
 
+	syscalls: Clean up list of gnulib modules.
+	* Makefile.devel (GNULIB_SYSCALLS): Remove strftime.
+	Then update to the newest gnulib.
+	Ran "make -f Makefile.devel gnulib-imported \
+	&& make -f Makefile.devel build-prerequisites".
+	* gllib/*: Update from gnulib.
+	* glm4/*: Likewise.
+	* aclocal.m4, src/configure, src/config.h.in: Regenerated.
+
+2026-11-28  Bruno Haible  <bruno@clisp.org>
+
 	syscalls tests: Skip symbolic link tests on native Windows.
 	* modules/syscalls/test.tst: On Windows, skip 5 OS:COPY-FILE tests.
 

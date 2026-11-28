@@ -49,6 +49,7 @@ AC_DEFUN([gl_EARLY],
   # Code from module alloca-opt:
   # Code from module arpa_inet-h:
   # Code from module assert-h:
+  # Code from module assure:
   # Code from module attribute:
   # Code from module basename-lgpl:
   # Code from module bind:
@@ -84,6 +85,8 @@ AC_DEFUN([gl_EARLY],
   # Code from module crypto/sha1:
   # Code from module crypto/sha1-buffer:
   # Code from module ctype-h:
+  # Code from module dirinfo-abstract:
+  # Code from module dirinfo-impl:
   # Code from module dirname-lgpl:
   # Code from module double-slash-root:
   # Code from module dup2:
@@ -99,6 +102,7 @@ AC_DEFUN([gl_EARLY],
   # Code from module fcntl-h:
   # Code from module fd-hook:
   # Code from module filename:
+  # Code from module filenamecat-lgpl:
   # Code from module flexmember:
   # Code from module float-h:
   # Code from module fnmatch:
@@ -112,6 +116,7 @@ AC_DEFUN([gl_EARLY],
   # Code from module fseterr:
   # Code from module fstat:
   # Code from module gen-header:
+  # Code from module getcwd-lgpl:
   # Code from module getdate:
   # Code from module getdelim:
   # Code from module getdomainname:
@@ -206,6 +211,7 @@ AC_DEFUN([gl_EARLY],
   gl_ANYTHREADLIB_EARLY
   # Code from module pthread-once:
   # Code from module readlink:
+  # Code from module realloc-posix:
   # Code from module recv:
   # Code from module recvfrom:
   # Code from module regex:
@@ -243,6 +249,7 @@ AC_DEFUN([gl_EARLY],
   gl_STDIO_H_EARLY
   # Code from module stdio-windows:
   # Code from module stdlib-h:
+  # Code from module strdup-posix:
   # Code from module streq:
   # Code from module streq-opt:
   # Code from module strerror-override:
@@ -495,6 +502,20 @@ AC_DEFUN([gl_INIT],
   gl_CTYPE_H
   gl_CTYPE_H_REQUIRE_DEFAULTS
   AC_PROG_MKDIR_P
+  m4_ifdef([gl_FUNC_FCHDIR], [
+    AC_REQUIRE([gl_FUNC_FCHDIR])
+    gl_CONDITIONAL([GL_COND_OBJ_DIRINFO_ABSTRACT],
+                   [test $HAVE_FCHDIR = 0 || test $REPLACE_FCHDIR = 1])
+  ], [
+    gl_CONDITIONAL([GL_COND_OBJ_DIRINFO_ABSTRACT], [false])
+  ])
+  m4_ifdef([gl_FUNC_FCHDIR], [
+    AC_REQUIRE([gl_FUNC_FCHDIR])
+    gl_CONDITIONAL([GL_COND_OBJ_DIRINFO_IMPL],
+                   [test $HAVE_FCHDIR = 0 || test $REPLACE_FCHDIR = 1])
+  ], [
+    gl_CONDITIONAL([GL_COND_OBJ_DIRINFO_IMPL], [false])
+  ])
   gl_DOUBLE_SLASH_ROOT
   gl_FUNC_DUP2
   gl_CONDITIONAL([GL_COND_OBJ_DUP2], [test $REPLACE_DUP2 = 1])
@@ -515,6 +536,7 @@ AC_DEFUN([gl_INIT],
   gl_FCNTL_H
   gl_FCNTL_H_REQUIRE_DEFAULTS
   AC_PROG_MKDIR_P
+  gl_FILE_NAME_CONCAT_LGPL
   AC_C_FLEXIBLE_ARRAY_MEMBER
   gl_FLOAT_H
   gl_CONDITIONAL_HEADER([float.h])
@@ -575,6 +597,9 @@ AC_DEFUN([gl_INIT],
   ])
   gl_SYS_STAT_MODULE_INDICATOR([fstat])
   gl_MODULE_INDICATOR([fstat])
+  gl_FUNC_GETCWD_LGPL
+  gl_CONDITIONAL([GL_COND_OBJ_GETCWD_LGPL], [test $REPLACE_GETCWD = 1])
+  gl_UNISTD_MODULE_INDICATOR([getcwd])
   gl_FUNC_GETDATE
   gl_CONDITIONAL([GL_COND_OBJ_GETDATE],
                  [test $HAVE_GETDATE = 0 || test $REPLACE_GETDATE = 1])
@@ -940,6 +965,11 @@ AC_DEFUN([gl_INIT],
     gl_PREREQ_READLINK
   ])
   gl_UNISTD_MODULE_INDICATOR([readlink])
+  gl_FUNC_REALLOC_POSIX
+  gl_FUNC_REALLOC_0_NONNULL
+  gl_CONDITIONAL([GL_COND_OBJ_REALLOC_POSIX],
+                 [test $REPLACE_REALLOC_FOR_REALLOC_POSIX != 0])
+  gl_STDLIB_MODULE_INDICATOR([realloc-posix])
   AC_REQUIRE([gl_SYS_SOCKET_H])
   gl_CONDITIONAL([GL_COND_OBJ_RECV], [test "$ac_cv_header_winsock2_h" = yes])
   gl_SYS_SOCKET_MODULE_INDICATOR([recv])
@@ -1095,6 +1125,12 @@ AC_DEFUN([gl_INIT],
   gl_STDLIB_H
   gl_STDLIB_H_REQUIRE_DEFAULTS
   AC_PROG_MKDIR_P
+  gl_FUNC_STRDUP_POSIX
+  gl_CONDITIONAL([GL_COND_OBJ_STRDUP], [test $REPLACE_STRDUP = 1])
+  AM_COND_IF([GL_COND_OBJ_STRDUP], [
+    gl_PREREQ_STRDUP
+  ])
+  gl_STRING_MODULE_INDICATOR([strdup])
   gl_FUNC_STREQ
   gl_STRING_MODULE_INDICATOR([streq])
   AC_REQUIRE([gl_HEADER_ERRNO_H])
@@ -1520,6 +1556,7 @@ AC_DEFUN([gl_FILE_LIST], [
   lib/arpa_inet.c
   lib/arpa_inet.in.h
   lib/assert.in.h
+  lib/assure.h
   lib/attribute.h
   lib/basename-lgpl.c
   lib/basename-lgpl.h
@@ -1558,6 +1595,10 @@ AC_DEFUN([gl_FILE_LIST], [
   lib/close.c
   lib/connect.c
   lib/ctype.in.h
+  lib/dirinfo-abstract.c
+  lib/dirinfo-abstract.h
+  lib/dirinfo-impl.c
+  lib/dirinfo-impl.h
   lib/dirname-lgpl.c
   lib/dirname.h
   lib/dup2.c
@@ -1568,6 +1609,8 @@ AC_DEFUN([gl_FILE_LIST], [
   lib/fd-hook.c
   lib/fd-hook.h
   lib/filename.h
+  lib/filenamecat-lgpl.c
+  lib/filenamecat.h
   lib/flexmember.h
   lib/float+.h
   lib/float.c
@@ -1580,6 +1623,7 @@ AC_DEFUN([gl_FILE_LIST], [
   lib/fseterr.c
   lib/fseterr.h
   lib/fstat.c
+  lib/getcwd-lgpl.c
   lib/getdate.c
   lib/getdelim.c
   lib/getdomainname.c
@@ -1693,6 +1737,7 @@ AC_DEFUN([gl_FILE_LIST], [
   lib/pthread-once.c
   lib/pthread.in.h
   lib/readlink.c
+  lib/realloc.c
   lib/recv.c
   lib/recvfrom.c
   lib/regcomp.c
@@ -1741,6 +1786,7 @@ AC_DEFUN([gl_FILE_LIST], [
   lib/stdio.in.h
   lib/stdlib.c
   lib/stdlib.in.h
+  lib/strdup.c
   lib/streq-opt.h
   lib/streq.c
   lib/strerror-override.c
@@ -1892,6 +1938,7 @@ AC_DEFUN([gl_FILE_LIST], [
   m4/fcntl.m4
   m4/fcntl_h.m4
   m4/fflush.m4
+  m4/filenamecat.m4
   m4/flexmember.m4
   m4/float_h.m4
   m4/fnmatch.m4
@@ -1901,6 +1948,7 @@ AC_DEFUN([gl_FILE_LIST], [
   m4/free.m4
   m4/fseterr.m4
   m4/fstat.m4
+  m4/getcwd.m4
   m4/getdate.m4
   m4/getdelim.m4
   m4/getdomainname.m4
@@ -2006,6 +2054,7 @@ AC_DEFUN([gl_FILE_LIST], [
   m4/pthread_h.m4
   m4/pthread_rwlock_rdlock.m4
   m4/readlink.m4
+  m4/realloc.m4
   m4/regex.m4
   m4/sched_h.m4
   m4/select.m4
@@ -2032,6 +2081,7 @@ AC_DEFUN([gl_FILE_LIST], [
   m4/stdio_h.m4
   m4/stdlib_h.m4
   m4/strcasecmp.m4
+  m4/strdup.m4
   m4/streq.m4
   m4/strerror.m4
   m4/strerror_r.m4

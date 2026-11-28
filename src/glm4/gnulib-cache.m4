@@ -104,7 +104,6 @@
 #  stdlib-h \
 #  streq-opt \
 #  strerror_r-posix \
-#  strftime \
 #  strptime-gnu \
 #  strverscmp \
 #  sys_select-h \
@@ -189,7 +188,6 @@ gl_MODULES([
   stdlib-h
   streq-opt
   strerror_r-posix
-  strftime
   strptime-gnu
   strverscmp
   sys_select-h
