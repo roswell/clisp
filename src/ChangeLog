@@ -1,3 +1,8 @@
+2026-11-28  Bruno Haible  <bruno@clisp.org>
+
+	syscalls tests: Skip symbolic link tests on native Windows.
+	* modules/syscalls/test.tst: On Windows, skip 5 OS:COPY-FILE tests.
+
 2026-11-27  Bruno Haible  <bruno@clisp.org>
 
 	build: Allow customizing the value of LN_S.
