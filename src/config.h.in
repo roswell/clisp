@@ -501,6 +501,9 @@
 /* Define to 1 when the gnulib module getchar should be tested. */
 #undef GNULIB_TEST_GETCHAR
 
+/* Define to 1 when the gnulib module getcwd should be tested. */
+#undef GNULIB_TEST_GETCWD
+
 /* Define to 1 when the gnulib module getdate should be tested. */
 #undef GNULIB_TEST_GETDATE
 
@@ -651,6 +654,9 @@
 /* Define to 1 when the gnulib module readlink should be tested. */
 #undef GNULIB_TEST_READLINK
 
+/* Define to 1 when the gnulib module realloc-posix should be tested. */
+#undef GNULIB_TEST_REALLOC_POSIX
+
 /* Define to 1 when the gnulib module recv should be tested. */
 #undef GNULIB_TEST_RECV
 
@@ -695,6 +701,9 @@
 
 /* Define to 1 when the gnulib module stdc_memreverse8u should be tested. */
 #undef GNULIB_TEST_STDC_MEMREVERSE8U
+
+/* Define to 1 when the gnulib module strdup should be tested. */
+#undef GNULIB_TEST_STRDUP
 
 /* Define to 1 when the gnulib module streq should be tested. */
 #undef GNULIB_TEST_STREQ
@@ -955,6 +964,10 @@
 /* Define to 1 if you have the declaration of 'stdc_rotate_left_uc', and to 0
    if you don't. */
 #undef HAVE_DECL_STDC_ROTATE_LEFT_UC
+
+/* Define to 1 if you have the declaration of 'strdup', and to 0 if you don't.
+   */
+#undef HAVE_DECL_STRDUP
 
 /* Define to 1 if you have the declaration of 'streq', and to 0 if you don't.
    */
@@ -1369,6 +1382,12 @@
 
 /* Define to 1 if you have the 'readlink' function. */
 #undef HAVE_READLINK
+
+/* Define to 1 if realloc (..., 0) returns nonnull. */
+#undef HAVE_REALLOC_0_NONNULL
+
+/* Define if realloc sets errno on allocation failure. */
+#undef HAVE_REALLOC_POSIX
 
 /* Define to 1 if you have the 'realpath' function. */
 #undef HAVE_REALPATH
@@ -1990,6 +2009,9 @@
 /* Define if the compilation of mktime.c should define 'mktime' with the
    algorithmic workarounds. */
 #undef NEED_MKTIME_WORKING
+
+/* Define to 1 if realloc should abort upon undefined behaviour. */
+#undef NEED_SANITIZED_REALLOC
 
 /* need <sys/filio.h> for using ioctl() FIONREAD */
 #undef NEED_SYS_FILIO_H

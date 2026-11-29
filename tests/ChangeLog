@@ -1,3 +1,19 @@
+2026-11-28  Bruno Haible  <bruno@clisp.org>
+
+	Avoid an occasional test failure on macOS.
+	* socket.tst: Increase some sleep durations again.
+
+2026-11-25  Bruno Haible  <bruno@clisp.org>
+
+	Add a comment about a possibly failing unit test.
+	Reported by Don Cohen.
+	* streams.tst: Add comment regarding /dev/fd/0 test.
+
+2026-11-20  Bruno Haible  <bruno@clisp.org>
+
+	Avoid socket.tst failures on Solaris 11 OmniOS in containers.
+	* tests.lisp (*all-tests*): Skip "socket" in a particular condition.
+
 2026-10-06  Bruno Haible  <bruno@clisp.org>
 
 	Avoid an occasional test failure on Alma Linux, OpenBSD, Windows, etc.

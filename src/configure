@@ -992,6 +992,8 @@ NEXT_AS_FIRST_DIRECTIVE_STRING_H
 NEXT_STRING_H
 GL_COND_OBJ_STRERROR_OVERRIDE_FALSE
 GL_COND_OBJ_STRERROR_OVERRIDE_TRUE
+GL_COND_OBJ_STRDUP_FALSE
+GL_COND_OBJ_STRDUP_TRUE
 NEXT_AS_FIRST_DIRECTIVE_STDLIB_H
 NEXT_STDLIB_H
 GL_COND_OBJ_STDIO_CONSOLESAFE_FALSE
@@ -1124,6 +1126,8 @@ GL_COND_OBJ_RECVFROM_FALSE
 GL_COND_OBJ_RECVFROM_TRUE
 GL_COND_OBJ_RECV_FALSE
 GL_COND_OBJ_RECV_TRUE
+GL_COND_OBJ_REALLOC_POSIX_FALSE
+GL_COND_OBJ_REALLOC_POSIX_TRUE
 GL_COND_OBJ_READLINK_FALSE
 GL_COND_OBJ_READLINK_TRUE
 GL_COND_OBJ_PTHREAD_ONCE_FALSE
@@ -2005,6 +2009,8 @@ HAVE_STRPTIME
 HAVE_NANOSLEEP
 HAVE_GETDATE
 HAVE_DECL_LOCALTIME_R
+GL_COND_OBJ_GETCWD_LGPL_FALSE
+GL_COND_OBJ_GETCWD_LGPL_TRUE
 GL_GNULIB_MDA_UMASK
 GL_GNULIB_MDA_MKDIR
 GL_GNULIB_MDA_CHMOD
@@ -2231,6 +2237,10 @@ NEXT_AS_FIRST_DIRECTIVE_ERRNO_H
 NEXT_ERRNO_H
 GL_COND_OBJ_DUP2_FALSE
 GL_COND_OBJ_DUP2_TRUE
+GL_COND_OBJ_DIRINFO_IMPL_FALSE
+GL_COND_OBJ_DIRINFO_IMPL_TRUE
+GL_COND_OBJ_DIRINFO_ABSTRACT_FALSE
+GL_COND_OBJ_DIRINFO_ABSTRACT_TRUE
 GL_GNULIB_TOUPPER_L
 GL_GNULIB_TOLOWER_L
 GL_GNULIB_ISXDIGIT_L
@@ -9134,6 +9144,7 @@ esac
   # Code from module alloca-opt:
   # Code from module arpa_inet-h:
   # Code from module assert-h:
+  # Code from module assure:
   # Code from module attribute:
   # Code from module basename-lgpl:
   # Code from module bind:
@@ -9169,6 +9180,8 @@ esac
   # Code from module crypto/sha1:
   # Code from module crypto/sha1-buffer:
   # Code from module ctype-h:
+  # Code from module dirinfo-abstract:
+  # Code from module dirinfo-impl:
   # Code from module dirname-lgpl:
   # Code from module double-slash-root:
   # Code from module dup2:
@@ -9184,6 +9197,7 @@ esac
   # Code from module fcntl-h:
   # Code from module fd-hook:
   # Code from module filename:
+  # Code from module filenamecat-lgpl:
   # Code from module flexmember:
   # Code from module float-h:
   # Code from module fnmatch:
@@ -9197,6 +9211,7 @@ esac
   # Code from module fseterr:
   # Code from module fstat:
   # Code from module gen-header:
+  # Code from module getcwd-lgpl:
   # Code from module getdate:
   # Code from module getdelim:
   # Code from module getdomainname:
@@ -9307,6 +9322,7 @@ esac
 
   # Code from module pthread-once:
   # Code from module readlink:
+  # Code from module realloc-posix:
   # Code from module recv:
   # Code from module recvfrom:
   # Code from module regex:
@@ -9348,6 +9364,7 @@ esac
 
   # Code from module stdio-windows:
   # Code from module stdlib-h:
+  # Code from module strdup-posix:
   # Code from module streq:
   # Code from module streq-opt:
   # Code from module strerror-override:
@@ -25390,6 +25407,130 @@ fi
 
 
 
+
+   { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking whether getcwd (NULL, 0) allocates memory for result" >&5
+printf %s "checking whether getcwd (NULL, 0) allocates memory for result... " >&6; }
+if test ${gl_cv_func_getcwd_null+y}
+then :
+  printf %s "(cached) " >&6
+else case e in #(
+  e) if test "$cross_compiling" = yes
+then :
+  case "$host_os" in
+                           # Guess yes on glibc systems.
+            *-gnu* | gnu*) gl_cv_func_getcwd_null="guessing yes";;
+                           # Guess yes on musl systems.
+            *-musl*)       gl_cv_func_getcwd_null="guessing yes";;
+                           # Guess yes on systems that emulate the Linux system calls.
+            midipix*)      gl_cv_func_getcwd_null="guessing yes";;
+                           # Guess yes on Cygwin.
+            cygwin*)       gl_cv_func_getcwd_null="guessing yes";;
+                           # If we don't know, obey --enable-cross-guesses.
+            *)             gl_cv_func_getcwd_null="$gl_cross_guess_normal";;
+          esac
+
+else case e in #(
+  e) cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+/* end confdefs.h.  */
+
+#	 include <stdlib.h>
+#        if HAVE_UNISTD_H
+#         include <unistd.h>
+#        else /* on Windows with MSVC */
+#         include <direct.h>
+#        endif
+
+
+$gl_mda_defines
+
+int
+main (void)
+{
+
+#if defined _WIN32 && ! defined __CYGWIN__
+/* mingw cwd does not start with '/', but _getcwd does allocate.
+   However, mingw fails to honor non-zero size.  */
+#else
+           if (chdir ("/") != 0)
+             return 1;
+           else
+             {
+               char *f = getcwd (NULL, 0);
+               if (! f)
+                 return 2;
+               if (f[0] != '/')
+                 { free (f); return 3; }
+               if (f[1] != '\0')
+                 { free (f); return 4; }
+               free (f);
+               return 0;
+             }
+#endif
+
+  ;
+  return 0;
+}
+_ACEOF
+if ac_fn_c_try_run "$LINENO"
+then :
+  gl_cv_func_getcwd_null=yes
+else case e in #(
+  e) gl_cv_func_getcwd_null=no ;;
+esac
+fi
+rm -f core *.core core.conftest.* gmon.out bb.out conftest$ac_exeext \
+  conftest.$ac_objext conftest.beam conftest.$ac_ext ;;
+esac
+fi
+ ;;
+esac
+fi
+{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $gl_cv_func_getcwd_null" >&5
+printf '%s\n' "$gl_cv_func_getcwd_null" >&6; }
+
+
+  { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for getcwd with POSIX signature" >&5
+printf %s "checking for getcwd with POSIX signature... " >&6; }
+if test ${gl_cv_func_getcwd_posix_signature+y}
+then :
+  printf %s "(cached) " >&6
+else case e in #(
+  e) cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+/* end confdefs.h.  */
+#include <unistd.h>
+
+
+$gl_mda_defines
+
+int
+main (void)
+{
+extern
+           #ifdef __cplusplus
+           "C"
+           #endif
+           char *getcwd (char *, size_t);
+
+  ;
+  return 0;
+}
+
+_ACEOF
+if ac_fn_c_try_compile "$LINENO"
+then :
+  gl_cv_func_getcwd_posix_signature=yes
+else case e in #(
+  e) gl_cv_func_getcwd_posix_signature=no ;;
+esac
+fi
+rm -f core conftest.err conftest.$ac_objext conftest.beam conftest.$ac_ext
+    ;;
+esac
+fi
+{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $gl_cv_func_getcwd_posix_signature" >&5
+printf '%s\n' "$gl_cv_func_getcwd_posix_signature" >&6; }
+
+
     HAVE_DECL_LOCALTIME_R=1;
   HAVE_GETDATE=1;
   HAVE_NANOSLEEP=1;
@@ -25975,8 +26116,8 @@ rm -f core conftest.err conftest.$ac_objext conftest.beam \
         LIBS="$saved_LIBS"
         test $gl_pthread_api = yes && break
       done
-      echo "$as_me:25978: gl_pthread_api=$gl_pthread_api" >&5
-      echo "$as_me:25979: LIBPTHREAD=$LIBPTHREAD" >&5
+      echo "$as_me:26119: gl_pthread_api=$gl_pthread_api" >&5
+      echo "$as_me:26120: LIBPTHREAD=$LIBPTHREAD" >&5
 
       gl_pthread_in_glibc=no
       # On Linux with glibc >= 2.34, libc contains the fully functional
@@ -26005,7 +26146,7 @@ rm -rf conftest*
   *) :
      ;;
 esac
-      echo "$as_me:26008: gl_pthread_in_glibc=$gl_pthread_in_glibc" >&5
+      echo "$as_me:26149: gl_pthread_in_glibc=$gl_pthread_in_glibc" >&5
 
       # Test for libpthread by looking for pthread_kill.
       if test $gl_pthread_api = yes && test -z "$LIBPTHREAD"
@@ -26257,7 +26398,7 @@ fi
 fi
 
 fi
-      echo "$as_me:26260: LIBPMULTITHREAD=$LIBPMULTITHREAD" >&5
+      echo "$as_me:26401: LIBPMULTITHREAD=$LIBPMULTITHREAD" >&5
 
 fi
     { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking whether POSIX threads API is available" >&5
@@ -34508,8 +34649,8 @@ rm -f core conftest.err conftest.$ac_objext conftest.beam \
         LIBS="$saved_LIBS"
         test $gl_pthread_api = yes && break
       done
-      echo "$as_me:34511: gl_pthread_api=$gl_pthread_api" >&5
-      echo "$as_me:34512: LIBPTHREAD=$LIBPTHREAD" >&5
+      echo "$as_me:34652: gl_pthread_api=$gl_pthread_api" >&5
+      echo "$as_me:34653: LIBPTHREAD=$LIBPTHREAD" >&5
 
       gl_pthread_in_glibc=no
       # On Linux with glibc >= 2.34, libc contains the fully functional
@@ -34538,7 +34679,7 @@ rm -rf conftest*
   *) :
      ;;
 esac
-      echo "$as_me:34541: gl_pthread_in_glibc=$gl_pthread_in_glibc" >&5
+      echo "$as_me:34682: gl_pthread_in_glibc=$gl_pthread_in_glibc" >&5
 
       # Test for libpthread by looking for pthread_kill.
       if test $gl_pthread_api = yes && test -z "$LIBPTHREAD"
@@ -34790,7 +34931,7 @@ fi
 fi
 
 fi
-      echo "$as_me:34793: LIBPMULTITHREAD=$LIBPMULTITHREAD" >&5
+      echo "$as_me:34934: LIBPMULTITHREAD=$LIBPMULTITHREAD" >&5
 
 fi
     { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking whether POSIX threads API is available" >&5
@@ -35080,8 +35221,8 @@ rm -f core conftest.err conftest.$ac_objext conftest.beam \
         LIBS="$saved_LIBS"
         test $gl_pthread_api = yes && break
       done
-      echo "$as_me:35083: gl_pthread_api=$gl_pthread_api" >&5
-      echo "$as_me:35084: LIBPTHREAD=$LIBPTHREAD" >&5
+      echo "$as_me:35224: gl_pthread_api=$gl_pthread_api" >&5
+      echo "$as_me:35225: LIBPTHREAD=$LIBPTHREAD" >&5
 
       gl_pthread_in_glibc=no
       # On Linux with glibc >= 2.34, libc contains the fully functional
@@ -35110,7 +35251,7 @@ rm -rf conftest*
   *) :
      ;;
 esac
-      echo "$as_me:35113: gl_pthread_in_glibc=$gl_pthread_in_glibc" >&5
+      echo "$as_me:35254: gl_pthread_in_glibc=$gl_pthread_in_glibc" >&5
 
       # Test for libpthread by looking for pthread_kill.
       if test $gl_pthread_api = yes && test -z "$LIBPTHREAD"
@@ -35362,7 +35503,7 @@ fi
 fi
 
 fi
-      echo "$as_me:35365: LIBPMULTITHREAD=$LIBPMULTITHREAD" >&5
+      echo "$as_me:35506: LIBPMULTITHREAD=$LIBPMULTITHREAD" >&5
 
 fi
     { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking whether POSIX threads API is available" >&5
@@ -37440,6 +37581,19 @@ printf '%s\n' "$gl_cv_func_pthread_spin_init_in_LIBMULTITHREAD" >&6; }
 
 
 
+  { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking whether realloc should abort upon undefined behaviour" >&5
+printf %s "checking whether realloc should abort upon undefined behaviour... " >&6; }
+if test ${gl_cv_func_realloc_sanitize+y}
+then :
+  printf %s "(cached) " >&6
+else case e in #(
+  e) test -n "$gl_cv_func_realloc_sanitize" || gl_cv_func_realloc_sanitize=no ;;
+esac
+fi
+{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $gl_cv_func_realloc_sanitize" >&5
+printf '%s\n' "$gl_cv_func_realloc_sanitize" >&6; }
+
+
 
 
     HAVE_SCHED_YIELD=1;
@@ -39364,6 +39518,16 @@ esac
   if test $ac_cv_have_decl_gcvt = no; then
     HAVE_DECL_GCVT=0
   fi
+
+ac_fn_check_decl "$LINENO" "strdup" "ac_cv_have_decl_strdup" "$ac_includes_default" "$ac_c_undeclared_builtin_options$ac_c_future_darwin_options" "CFLAGS"
+if test "x$ac_cv_have_decl_strdup" = xyes
+then :
+  ac_have_decl=1
+else case e in #(
+  e) ac_have_decl=0 ;;
+esac
+fi
+printf '%s\n' "#define HAVE_DECL_STRDUP $ac_have_decl" >>confdefs.h
 
 ac_fn_check_decl "$LINENO" "streq" "ac_cv_have_decl_streq" "$ac_includes_default" "$ac_c_undeclared_builtin_options$ac_c_future_darwin_options" "CFLAGS"
 if test "x$ac_cv_have_decl_streq" = xyes
@@ -44003,6 +44167,38 @@ printf '%s\n' "$as_me: WARNING: $message" >&2;}
 
 
 
+     if false; then
+  GL_COND_OBJ_DIRINFO_ABSTRACT_TRUE=
+  GL_COND_OBJ_DIRINFO_ABSTRACT_FALSE='#'
+else
+  GL_COND_OBJ_DIRINFO_ABSTRACT_TRUE='#'
+  GL_COND_OBJ_DIRINFO_ABSTRACT_FALSE=
+fi
+:
+    if test -z "${GL_COND_OBJ_DIRINFO_ABSTRACT_TRUE}" && test -z "${GL_COND_OBJ_DIRINFO_ABSTRACT_FALSE}"; then
+    GL_COND_OBJ_DIRINFO_ABSTRACT_TRUE='#'
+    GL_COND_OBJ_DIRINFO_ABSTRACT_FALSE='#'
+  fi
+
+
+
+
+     if false; then
+  GL_COND_OBJ_DIRINFO_IMPL_TRUE=
+  GL_COND_OBJ_DIRINFO_IMPL_FALSE='#'
+else
+  GL_COND_OBJ_DIRINFO_IMPL_TRUE='#'
+  GL_COND_OBJ_DIRINFO_IMPL_FALSE=
+fi
+:
+    if test -z "${GL_COND_OBJ_DIRINFO_IMPL_TRUE}" && test -z "${GL_COND_OBJ_DIRINFO_IMPL_FALSE}"; then
+    GL_COND_OBJ_DIRINFO_IMPL_TRUE='#'
+    GL_COND_OBJ_DIRINFO_IMPL_FALSE='#'
+  fi
+
+
+
+
   { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking whether // is distinct from /" >&5
 printf %s "checking whether // is distinct from /... " >&6; }
 if test ${gl_cv_double_slash_root+y}
@@ -44505,6 +44701,77 @@ printf '%s\n' "#define GNULIB_TEST_FCNTL 1" >>confdefs.h
 
 
 
+
+
+
+
+
+
+  { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for mempcpy" >&5
+printf %s "checking for mempcpy... " >&6; }
+if test ${gl_cv_onwards_func_mempcpy+y}
+then :
+  printf %s "(cached) " >&6
+else case e in #(
+  e)
+  exec 9>&6 6>/dev/null
+
+       case "$host_os" in
+
+         linux*-android*)
+           ac_fn_check_decl "$LINENO" "mempcpy" "ac_cv_have_decl_mempcpy" "#include <string.h>
+" "$ac_c_undeclared_builtin_options$ac_c_future_darwin_options" "CFLAGS"
+if test "x$ac_cv_have_decl_mempcpy" = xyes
+then :
+
+fi
+           if test $ac_cv_have_decl_mempcpy = yes; then
+             ac_fn_c_check_func "$LINENO" "mempcpy" "ac_cv_func_mempcpy"
+if test "x$ac_cv_func_mempcpy" = xyes
+then :
+
+fi
+
+             if test $ac_cv_func_mempcpy = yes; then
+               gl_cv_onwards_func_mempcpy=yes
+             else
+                                                            gl_cv_onwards_func_mempcpy='future OS version'
+             fi
+           else
+             gl_cv_onwards_func_mempcpy='future OS version'
+           fi
+           ;;
+
+
+         *)
+           ac_fn_c_check_func "$LINENO" "mempcpy" "ac_cv_func_mempcpy"
+if test "x$ac_cv_func_mempcpy" = xyes
+then :
+
+fi
+
+           gl_cv_onwards_func_mempcpy=$ac_cv_func_mempcpy
+           ;;
+
+       esac
+
+  exec 6>&9 9>&-
+
+     ;;
+esac
+fi
+{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $gl_cv_onwards_func_mempcpy" >&5
+printf '%s\n' "$gl_cv_onwards_func_mempcpy" >&6; }
+
+  case "$gl_cv_onwards_func_mempcpy" in
+    future*) ac_cv_func_mempcpy=no ;;
+    *)       ac_cv_func_mempcpy=$gl_cv_onwards_func_mempcpy ;;
+  esac
+  if test $ac_cv_func_mempcpy = yes; then
+
+printf '%s\n' "#define HAVE_MEMPCPY 1" >>confdefs.h
+
+  fi
 
 
 
@@ -45678,6 +45945,51 @@ printf '%s\n' "#define GNULIB_TEST_FSTAT 1" >>confdefs.h
 
 
 printf '%s\n' "#define GNULIB_FSTAT 1" >>confdefs.h
+
+
+
+
+
+
+
+  case $gl_cv_func_getcwd_null,$gl_cv_func_getcwd_posix_signature in
+  *yes,yes) ;;
+  *)
+        REPLACE_GETCWD=1
+    ;;
+  esac
+
+
+     if test $REPLACE_GETCWD = 1; then
+  GL_COND_OBJ_GETCWD_LGPL_TRUE=
+  GL_COND_OBJ_GETCWD_LGPL_FALSE='#'
+else
+  GL_COND_OBJ_GETCWD_LGPL_TRUE='#'
+  GL_COND_OBJ_GETCWD_LGPL_FALSE=
+fi
+:
+    if test -z "${GL_COND_OBJ_GETCWD_LGPL_TRUE}" && test -z "${GL_COND_OBJ_GETCWD_LGPL_FALSE}"; then
+    GL_COND_OBJ_GETCWD_LGPL_TRUE='#'
+    GL_COND_OBJ_GETCWD_LGPL_FALSE='#'
+  fi
+
+
+
+
+
+
+
+
+
+
+          GL_GNULIB_GETCWD=1
+
+
+
+
+
+printf '%s\n' "#define GNULIB_TEST_GETCWD 1" >>confdefs.h
+
 
 
 
@@ -55695,6 +56007,186 @@ printf '%s\n' "#define GNULIB_TEST_READLINK 1" >>confdefs.h
 
 
 
+
+
+  { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking whether realloc sets errno on failure" >&5
+printf %s "checking whether realloc sets errno on failure... " >&6; }
+if test ${gl_cv_func_realloc_posix+y}
+then :
+  printf %s "(cached) " >&6
+else case e in #(
+  e)
+                  case "$host_os" in
+        darwin* | freebsd* | dragonfly* | midnightbsd* | netbsd* | openbsd*)
+          if test "$cross_compiling" = yes
+then :
+  case "$host_os" in
+               freebsd*) gl_cv_func_realloc_posix="guessing no" ;;
+               *)        gl_cv_func_realloc_posix="guessing yes" ;;
+             esac
+
+else case e in #(
+  e) cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+/* end confdefs.h.  */
+#include <errno.h>
+                 #include <stdlib.h>
+                 int main (int argc, char **argv)
+                 {
+                   void *p;
+                   errno = 1729;
+                   p = realloc (malloc (1), (size_t)(-1) / 100 * 49);
+                   return (!p && errno == 1729);
+                 }
+
+
+_ACEOF
+if ac_fn_c_try_run "$LINENO"
+then :
+  gl_cv_func_realloc_posix=yes
+else case e in #(
+  e) gl_cv_func_realloc_posix=no ;;
+esac
+fi
+rm -f core *.core core.conftest.* gmon.out bb.out conftest$ac_exeext \
+  conftest.$ac_objext conftest.beam conftest.$ac_ext ;;
+esac
+fi
+
+          ;;
+        *)
+          gl_cv_func_realloc_posix="$gl_cv_func_malloc_posix"
+          ;;
+      esac
+     ;;
+esac
+fi
+{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $gl_cv_func_realloc_posix" >&5
+printf '%s\n' "$gl_cv_func_realloc_posix" >&6; }
+  case "$gl_cv_func_realloc_posix" in
+    *yes)
+
+printf '%s\n' "#define HAVE_REALLOC_POSIX 1" >>confdefs.h
+
+      ;;
+    *)
+      REPLACE_REALLOC_FOR_REALLOC_POSIX=1
+      ;;
+  esac
+
+  if test "$gl_cv_func_realloc_sanitize" != no; then
+    REPLACE_REALLOC_FOR_REALLOC_POSIX=1
+
+printf '%s\n' "#define NEED_SANITIZED_REALLOC 1" >>confdefs.h
+
+  fi
+
+
+
+
+  { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking whether realloc (..., 0) returns nonnull" >&5
+printf %s "checking whether realloc (..., 0) returns nonnull... " >&6; }
+if test ${gl_cv_func_realloc_0_nonnull+y}
+then :
+  printf %s "(cached) " >&6
+else case e in #(
+  e) if test "$cross_compiling" = yes
+then :
+  case $host_os in #(
+  # Guess yes on platforms where we know the result.
+           freebsd* | netbsd* | openbsd* | darwin* | bitrig* \
+           | *-musl* | midipix* | midnightbsd* \
+           | hpux* | solaris* | cygwin*) :
+    gl_cv_func_realloc_0_nonnull="guessing yes" ;; #(
+  *) :
+    # Guess as follows if we don't know.
+           gl_cv_func_realloc_0_nonnull=$gl_cross_guess_normal ;;
+esac
+else case e in #(
+  e) cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+/* end confdefs.h.  */
+#include <stdlib.h>
+            /* Use prealloc to test; "volatile" prevents the compiler
+               from optimizing the realloc call away.  */
+            void *(*volatile prealloc) (void *, size_t) = realloc;
+int
+main (void)
+{
+void *p = prealloc (0, 0);
+            int result = !p;
+            p = prealloc (p, 0);
+            result |= !p;
+            free (p);
+            return result;
+  ;
+  return 0;
+}
+_ACEOF
+if ac_fn_c_try_run "$LINENO"
+then :
+  gl_cv_func_realloc_0_nonnull=yes
+else case e in #(
+  e) gl_cv_func_realloc_0_nonnull=no ;;
+esac
+fi
+rm -f core *.core core.conftest.* gmon.out bb.out conftest$ac_exeext \
+  conftest.$ac_objext conftest.beam conftest.$ac_ext ;;
+esac
+fi
+ ;;
+esac
+fi
+{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $gl_cv_func_realloc_0_nonnull" >&5
+printf '%s\n' "$gl_cv_func_realloc_0_nonnull" >&6; }
+  case $gl_cv_func_realloc_0_nonnull in #(
+  *yes) :
+
+printf '%s\n' "#define HAVE_REALLOC_0_NONNULL 1" >>confdefs.h
+ ;; #(
+  *) :
+    case $gl_cv_func_realloc_sanitize,$gl_cv_malloc_ptrdiff,$gl_cv_func_malloc_posix,$host in #(
+  yes,*,*,* | *,no,*,* | *,*,*no,* | *,*,*,aarch64c-*-freebsd*) :
+    REPLACE_REALLOC_FOR_REALLOC_POSIX=1 ;; #(
+  *) :
+    # Optimize for common case of glibc 2.1.1+ and compatibles.
+        REPLACE_REALLOC_FOR_REALLOC_POSIX=2 ;;
+esac ;;
+esac
+
+
+     if test $REPLACE_REALLOC_FOR_REALLOC_POSIX != 0; then
+  GL_COND_OBJ_REALLOC_POSIX_TRUE=
+  GL_COND_OBJ_REALLOC_POSIX_FALSE='#'
+else
+  GL_COND_OBJ_REALLOC_POSIX_TRUE='#'
+  GL_COND_OBJ_REALLOC_POSIX_FALSE=
+fi
+:
+    if test -z "${GL_COND_OBJ_REALLOC_POSIX_TRUE}" && test -z "${GL_COND_OBJ_REALLOC_POSIX_FALSE}"; then
+    GL_COND_OBJ_REALLOC_POSIX_TRUE='#'
+    GL_COND_OBJ_REALLOC_POSIX_FALSE='#'
+  fi
+
+
+
+
+
+
+
+
+
+
+          GL_GNULIB_REALLOC_POSIX=1
+
+
+
+
+
+printf '%s\n' "#define GNULIB_TEST_REALLOC_POSIX 1" >>confdefs.h
+
+
+
+
+
      if test "$ac_cv_header_winsock2_h" = yes; then
   GL_COND_OBJ_RECV_TRUE=
   GL_COND_OBJ_RECV_FALSE='#'
@@ -56789,10 +57281,19 @@ int result = 0;
                   if (!(se != NULL
                         && se->s_port == htons (80)
                         && strcmp (se->s_proto, "tcp") == 0
+#if defined _AIX
+                        /* AIX /etc/services really defines the services www
+                           and http on different lines, thus they are not
+                           considered aliases.  */
+                        && (strcmp (se->s_name, "http") == 0
+                            || strcmp (se->s_name, "www") == 0)
+#else
                         && ((strcmp (se->s_name, "http") == 0
                              && is_aliases_member (se, "www"))
                             || (strcmp (se->s_name, "www") == 0
-                                && is_aliases_member (se, "http")))))
+                                && is_aliases_member (se, "http")))
+#endif
+                     ) )
                     result |= 1;
                 }
                 return result;
@@ -59199,6 +59700,61 @@ fi
 
 
 
+
+
+
+
+
+
+  case "$gl_cv_func_malloc_posix" in
+    *yes) ;;
+    *)    REPLACE_STRDUP=1 ;;
+  esac
+
+  if test $ac_cv_have_decl_strdup = no; then
+    HAVE_DECL_STRDUP=0
+  fi
+
+
+     if test $REPLACE_STRDUP = 1; then
+  GL_COND_OBJ_STRDUP_TRUE=
+  GL_COND_OBJ_STRDUP_FALSE='#'
+else
+  GL_COND_OBJ_STRDUP_TRUE='#'
+  GL_COND_OBJ_STRDUP_FALSE=
+fi
+:
+    if test -z "${GL_COND_OBJ_STRDUP_TRUE}" && test -z "${GL_COND_OBJ_STRDUP_FALSE}"; then
+    GL_COND_OBJ_STRDUP_TRUE='#'
+    GL_COND_OBJ_STRDUP_FALSE='#'
+  fi
+
+  if test -z "$GL_COND_OBJ_STRDUP_TRUE"; then :
+
+    :
+
+fi
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          GL_GNULIB_STRDUP=1
+
+
+
+
+
+printf '%s\n' "#define GNULIB_TEST_STRDUP 1" >>confdefs.h
 
 
 

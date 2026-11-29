@@ -869,27 +869,33 @@ RUN-SLEEP
 (fnmatch "foo*bar" "fooABAR") NIL
 (fnmatch "foo*bar" "fooABAR" :case-sensitive nil) T
 
+;; Test OS:COPY-FILE with :METHOD :SYMLINK.
 ;; FIXME: ELOOP in DELETE-FILE when dest has no slash
+#-win32
 (let ((dir "syscalls-tests-dir/") (dest "qwer/adsf") copy)
   (when (nth-value 1 (ensure-directories-exist dir :verbose t))
     ;; the directory is already there -- clean it up
     (mapc #'delete-file (directory (concatenate 'string dir "**")
                                    :if-does-not-exist :keep)))
-  (setq copy (copy-file dest dir :method :symlink))
+  (setq copy (os:copy-file dest dir :method :symlink))
   (list (string= dest (caar copy))
         (string= (pathname-name dest)
                  (pathname-name (delete-file (cadar copy))))
         (ext:delete-directory dir)
         (ext:probe-pathname dir)))
+#-win32
 (T T T NIL)
 
+#-win32
 (let ((dir "syscalls-tests-dir/") (link #P"syscalls-tests-symlink/"))
   (list (ext:make-directory dir)
         (string= dir (caar (os:copy-file dir link :method :symlink)))
         (ext:delete-directory dir)
         (ext:delete-directory link)))
+#-win32
 (T T T T)
 
+#-win32
 (let ((dir "syscalls-tests-dir/") (dest "foo/bar"))
   (ext:make-directory dir)
   (os:copy-file dest dir :method :symlink)
@@ -904,8 +910,10 @@ RUN-SLEEP
   (mapc #'delete-file (directory (concatenate 'string dir "**")
                                  :if-does-not-exist :keep))
   (ext:delete-directory dir))
+#-win32
 T
 
+#-win32
 (let* ((l "my-symlink")
        (n (make-string 64 :initial-element #\a))
        (f (truename (open n :direction :probe :if-does-not-exist :create)))
@@ -918,8 +926,10 @@ T
          (equal f (truename n)))
    (list (equal f (delete-file n))
          (string= l (pathname-name (delete-file l))))))
+#-win32
 ((T T T) (T T) (T T))
 
+#-win32
 (let* ((l "my-symlink")
        (d (make-string 64 :initial-element #\a))
        (p (make-pathname :directory (list :relative d) :name "my-file"))
@@ -931,6 +941,7 @@ T
    (equal (truename l) (delete-file p))
    (ext:delete-directory dp)
    (string= l (pathname-name (delete-file l)))))
+#-win32
 (T T T)
 
 ;; copy-file merges source file type into the destination
