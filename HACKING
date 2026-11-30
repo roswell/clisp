@@ -81,6 +81,15 @@ The repository contains a pre-built 'configure' script, therefore
 you can proceed with the usual "./configure" immediately.
 
 
+Continuous integration
+======================
+
+There is a continuous integrations that regularly builds and tests clisp:
+* On many platforms:
+  https://github.com/gnu-clisp/ci-check/actions
+  This one catches platform-specific bugs.
+
+
 Submitting patches
 ==================
 

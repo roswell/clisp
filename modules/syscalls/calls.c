@@ -348,26 +348,25 @@ DEFUN(POSIX::STREAM-OPTIONS, stream cmd &optional value)
 }
 #endif
 
-/* call f on physical namestring of path and data
- > path: a pathname designator
- > f: system call
- < data: anything which f accepts
- < value1: the physical namestring of path (for error reporting)
- < returns whatever f returns
- NB: on success, unix functions return 0, while woe32 functions return 1 !
- can trigger GC */
-static /*maygc*/ void* on_pnamestring (object path, void* (*f) (const char*,void*), void* data) {
-  pushSTACK(physical_namestring(path)); /* save for blocking */
-  void* ret;
-  with_string_0(STACK_0,GLO(pathname_encoding),pathz, {
-    begin_blocking_system_call();
-    ret = (*f)(pathz,data);
-    end_blocking_system_call();
-  });
-  value1 = popSTACK();
-  return ret;
-}
-#define ON_PNAMESTRING(p,f,d)  on_pnamestring(p,(void*(*)(const char*,void*))&(f),(void*)(d))
+/* Do some assignment, with the physical namestring of a path.
+     rettype ret;
+     ON_PNAMESTRING(path, pathz, ret = some_expression(pathz); );
+   > path: a pathname designator
+   > pathz: becomes the name of a local variable of type 'const chat *'
+   > some_expression(pathz): an expression that does a system call
+   < ret: return value from that expression
+   < value1: the physical namestring of path (for error reporting)
+   can trigger GC */
+#define ON_PNAMESTRING(path,pathz,assignment) \
+  do {                                                            \
+    pushSTACK(physical_namestring(path)); /* save for blocking */ \
+    with_string_0(STACK_0,GLO(pathname_encoding),pathz, {         \
+      begin_blocking_system_call();                               \
+      assignment                                                  \
+      end_blocking_system_call();                                 \
+    });                                                           \
+    value1 = popSTACK();                                          \
+  } while (0)
 
 /* =========================== file truncate =========================== */
 /* NB: woe32 has ftruncate, but, just like fstat, it does not accept a Handle,
@@ -385,17 +384,20 @@ static inline void I_to_file_offset (object obj, file_offset_t *length)
 # error file_offset_t is not defined
 #endif
 
-/* truncate a file, STACK_0 = path */
-static void* path_truncate (const char *path, file_offset_t *length) {
+/* truncate a file
+   > path: file name
+   > length: desired length
+   < 0 if successful, != 0 for error */
+static int path_truncate (const char *path, file_offset_t length) {
 #if defined(WIN32_NATIVE)
   HANDLE fd = CreateFile(path,GENERIC_WRITE,0,NULL,OPEN_EXISTING,
                          FILE_ATTRIBUTE_NORMAL,NULL);
-  return (void*)(!(fd != INVALID_HANDLE_VALUE
-                   && SetFilePointerEx(fd,*length,NULL,FILE_BEGIN)
-                   && SetEndOfFile(fd)
-                   && CloseHandle(fd)));
+  return !(fd != INVALID_HANDLE_VALUE
+           && SetFilePointerEx(fd,length,NULL,FILE_BEGIN)
+           && SetEndOfFile(fd)
+           && CloseHandle(fd));
 #elif defined(HAVE_TRUNCATE)
-  return (void*)(uintP)truncate(path,*length);
+  return truncate(path,length);
 #else
 #error FILE-SIZE: no truncate and not woe32
 #endif
@@ -436,7 +438,9 @@ DEFUN(POSIX::%SET-FILE-SIZE, file new-size) {
   /* stream_truncate uses STACK_0 for error reporting */
   pushSTACK(open_file_stream_handle(STACK_1,&fd,true));
   if (eq(nullobj,STACK_0)) {    /* not a stream - use path */
-    if (ON_PNAMESTRING(STACK_2,path_truncate,&length))
+    int ret;
+    ON_PNAMESTRING(STACK_2,pathz, ret = path_truncate(pathz,length); );
+    if (ret)
       OS_file_error(value1);
   } else
     stream_truncate(fd,&length); /* stream - use fd */
@@ -444,12 +448,16 @@ DEFUN(POSIX::%SET-FILE-SIZE, file new-size) {
 }
 
 #if defined(WIN32_NATIVE)
-static void* get_file_size (const char *path, file_offset_t *length) {
+/* get the size of a file
+   > path: file name
+   < *length: its length
+   < 0 if successful, != 0 for error */
+static int get_file_size (const char *path, file_offset_t *length) {
   Handle fd = CreateFile(path,GENERIC_WRITE,0,NULL,OPEN_EXISTING,
                          FILE_ATTRIBUTE_NORMAL,NULL);
-  return (void*)(!(fd != INVALID_HANDLE_VALUE
-                   && GetFileSizeEx(fd,length)
-                   && CloseHandle(fd)));
+  return !(fd != INVALID_HANDLE_VALUE
+           && GetFileSizeEx(fd,length)
+           && CloseHandle(fd));
 }
 #endif
 DEFUN(POSIX:FILE-SIZE, file) {
@@ -462,12 +470,16 @@ DEFUN(POSIX:FILE-SIZE, file) {
   if (eq(nullobj,stream)) {    /* not a stream - use path */
    #if defined(WIN32_NATIVE)
     LARGE_INTEGER length;
-    if (ON_PNAMESTRING(STACK_0,get_file_size,&length))
+    int ret;
+    ON_PNAMESTRING(STACK_0,pathz, ret = get_file_size(pathz,&length); );
+    if (ret)
       OS_file_error(value1);
     VALUES1(sint64_to_I(length.QuadPart));
    #elif defined(HAVE_STAT)
     struct stat buf;
-    if (ON_PNAMESTRING(STACK_0,stat,&buf))
+    int ret;
+    ON_PNAMESTRING(STACK_0,pathz, ret = stat(pathz,&buf); );
+    if (ret)
       OS_file_error(value1);
     VALUES1(off_to_I(buf.st_size));
    #else
@@ -1971,7 +1983,10 @@ DEFUN(POSIX::FILE-STAT, file &optional linkp)
     Handle fd;
     file = open_file_stream_handle(STACK_1,&fd,true);
     if (eq(nullobj,file)) {     /* not a stream - treat as a pathname */
-      if (ON_PNAMESTRING(STACK_1,*(link_p ? &stat : &lstat),&buf))
+      int ret;
+      ON_PNAMESTRING(STACK_1,filez,
+        ret = (link_p ? stat(filez,&buf) : lstat(filez,&buf)); );
+      if (ret)
         OS_file_error(value1);
       file = value1;
       file_stat_to_STACK(file,&buf);
@@ -2112,7 +2127,8 @@ static int my_utime (char *path, bool utb_a, bool utb_m, struct a_m_time *tm) {
  < value1 - the actual path used
  can trigger GC */
 static void find_first_file (object path, WIN32_FIND_DATA *wfd, HANDLE *sh) {
-  HANDLE s_h = ON_PNAMESTRING(path,FindFirstFile,wfd);
+  HANDLE s_h;
+  ON_PNAMESTRING(path,pathz, s_h = FindFirstFile(pathz,wfd); );
   if (s_h == INVALID_HANDLE_VALUE) OS_file_error(value1);
   if (sh)
     *sh = s_h;
@@ -2165,7 +2181,9 @@ DEFUN(POSIX::SET-FILE-STAT, file &key ATIME MTIME MODE UID GID)
       get_file_time(STACK_0,NULL,&(utb.modtime));
 #    else
       struct stat st;
-      if (ON_PNAMESTRING(STACK_0,stat,&st)) OS_file_error(value1);
+      int ret;
+      ON_PNAMESTRING(STACK_0,pathz, ret = stat(pathz,&st); );
+      if (ret) OS_file_error(value1);
       utb.modtime = st.st_mtime;
 #    endif
     }
@@ -2182,7 +2200,9 @@ DEFUN(POSIX::SET-FILE-STAT, file &key ATIME MTIME MODE UID GID)
       get_file_time(STACK_0,&(utb.actime),NULL);
 #    else
       struct stat st;
-      if (ON_PNAMESTRING(STACK_1,stat,&st)) OS_file_error(value1);
+      int ret;
+      ON_PNAMESTRING(STACK_1,pathz, ret = stat(pathz,&st); );
+      if (ret) OS_file_error(value1);
       utb.actime = st.st_atime;
 #    endif
    }
@@ -2433,8 +2453,12 @@ DEFUN(POSIX::STAT-VFS, file)
       if (error_p) error_OS_stream(file);
     } else
 #endif
-      if (ON_PNAMESTRING(STACK_0,statvfs,&buf))
+    {
+      int ret;
+      ON_PNAMESTRING(STACK_0,filez, ret = statvfs(filez,&buf); );
+      if (ret)
         OS_file_error(value1);
+    }
 #if defined(HAVE_FSTATVFS)
   }
 #endif
@@ -2689,7 +2713,9 @@ static const char * get_owner (const char *filename) { return ""; }
 #endif
 
 DEFUN(OS::FILE-OWNER, file) {
-  VALUES1(safe_to_string((char*)ON_PNAMESTRING(popSTACK(),get_owner,NULL)));
+  const char *owner;
+  ON_PNAMESTRING(popSTACK(),filez, owner = get_owner(filez); );
+  VALUES1(safe_to_string(owner));
 }
 
 /* end of FILE-OWNER */
@@ -2881,12 +2907,6 @@ static inline void symlink_file (char* old_pathstring, char* new_pathstring) {
 }
 #endif
 
-#if defined(WIN32_NATIVE)
-static void* set_file_attributes (const char *path, void* attributes) {
-  BOOL ret = SetFileAttributes(path,(DWORD)attributes);
-  return (void*)ret;
-}
-#endif
 /* Copy attributes from stream STACK_1 to stream STACK_0 and close them
    can trigger GC */
 static void copy_attributes_and_close () {
@@ -2909,13 +2929,19 @@ static void copy_attributes_and_close () {
   }
   end_blocking_system_call();
 # elif defined(HAVE_STAT)
-  if (ON_PNAMESTRING(STACK_1,stat,&source_sb)) {
-    pushSTACK(file_stream_truename(STACK_1));
-    goto close_and_err;
+  { int ret;
+    ON_PNAMESTRING(STACK_1,sourcez, ret = stat(sourcez,&source_sb); );
+    if (ret) {
+      pushSTACK(file_stream_truename(STACK_1));
+      goto close_and_err;
+    }
   }
-  if (ON_PNAMESTRING(STACK_0,stat,&dest_sb) == (void*)-1) {
-    pushSTACK(file_stream_truename(STACK_0));
-    goto close_and_err;
+  { int ret;
+    ON_PNAMESTRING(STACK_0,destz, ret = stat(destz,&dest_sb); );
+    if (ret) {
+      pushSTACK(file_stream_truename(STACK_0));
+      goto close_and_err;
+    }
   }
 # else
   goto close_success;
@@ -2924,15 +2950,20 @@ static void copy_attributes_and_close () {
 # if defined(WIN32_NATIVE) /*** file mode ***/
   begin_blocking_system_call();
   BY_HANDLE_FILE_INFORMATION fi;
-  BOOL ret = GetFileInformationByHandle(source_fd,&fi);
-  end_blocking_system_call();
-  if (!ret) {
-    pushSTACK(file_stream_truename(STACK_1));
-    goto close_and_err;
+  { BOOL ret = GetFileInformationByHandle(source_fd,&fi);
+    end_blocking_system_call();
+    if (!ret) {
+      pushSTACK(file_stream_truename(STACK_1));
+      goto close_and_err;
+    }
   }
-  if (!ON_PNAMESTRING(STACK_0,set_file_attributes,(void*)fi.dwFileAttributes)) {
-    pushSTACK(file_stream_truename(STACK_0));
-    goto close_and_err;
+  { BOOL ret;
+    ON_PNAMESTRING(STACK_0,destz,
+      ret = SetFileAttributes(destz,fi.dwFileAttributes); );
+    if (!ret) {
+      pushSTACK(file_stream_truename(STACK_0));
+      goto close_and_err;
+    }
   }
 # elif defined(HAVE_FCHMOD)
   begin_blocking_system_call();
@@ -2944,10 +2975,14 @@ static void copy_attributes_and_close () {
   }
   end_blocking_system_call();
 # elif defined(HAVE_CHMOD)
-  if ((source_sb.st_mode & 0777) != (dest_sb.st_mode & 0777)
-      && ON_PNAMESTRING(STACK_0,chmod,source_sb.st_mode & 0777)) {
-    pushSTACK(file_stream_truename(STACK_0));
-    goto close_and_err;
+  if ((source_sb.st_mode & 0777) != (dest_sb.st_mode & 0777)) {
+    int ret;
+    ON_PNAMESTRING(STACK_0,destz,
+      ret = chmod(destz, source_sb.st_mode & 0777); );
+    if (ret) {
+      pushSTACK(file_stream_truename(STACK_0));
+      goto close_and_err;
+    }
   }
 # endif
 
@@ -2961,12 +2996,9 @@ static void copy_attributes_and_close () {
   end_blocking_system_call();
 # elif defined(HAVE_CHOWN)
   { int ret;
-    with_string_0(physical_namestring(STACK_0),GLO(pathname_encoding),destz, {
-      begin_blocking_system_call();
-      ret = chown(destz, source_sb.st_uid, source_sb.st_gid);
-      end_blocking_system_call();
-    });
-    if (ret == -1) {
+    ON_PNAMESTRING(STACK_0,destz,
+      ret = chown(destz, source_sb.st_uid, source_sb.st_gid); );
+    if (ret) {
       pushSTACK(file_stream_truename(STACK_0));
       goto close_and_err;
     }
@@ -2985,7 +3017,9 @@ static void copy_attributes_and_close () {
        kind of precision anyway. */
     utb.actime  = source_sb.st_atime;
     utb.modtime = source_sb.st_mtime;
-    if (ON_PNAMESTRING(STACK_0,utime,&utb)) {
+    int ret;
+    ON_PNAMESTRING(STACK_0,destz, ret = utime(destz,&utb); );
+    if (ret) {
       pushSTACK(file_stream_truename(STACK_0));
       goto close_and_err;
     }

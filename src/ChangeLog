@@ -1,3 +1,23 @@
+2026-11-29  Bruno Haible  <bruno@clisp.org>
+
+	Document the continuous integration.
+	* HACKING: Mention the many-platforms CI.
+
+2026-11-29  Bruno Haible  <bruno@clisp.org>
+
+	syscalls: Fix ISO C undefined behaviour.
+	* modules/syscalls/calls.c (on_pnamestring): Remove function.
+	(ON_PNAMESTRING): Take an assignment as argument, not a function and a
+	pointer.
+	(path_truncate): Change second parameter type. Return 'int' instead of
+	'void*'.
+	(POSIX::%SET-FILE-SIZE): Update.
+	(get_file_size): Return 'int' instead of 'void*'.
+	(POSIX:FILE-SIZE, POSIX:FILE-STAT, find_first_file,
+	POSIX::SET-FILE-STAT, POSIX::STAT-VFS, OS::FILE-OWNER): Update.
+	(set_file_attributes): Remove function.
+	(copy_attributes_and_close): Update.
+
 2026-11-28  Bruno Haible  <bruno@clisp.org>
 
 	syscalls: Clean up list of gnulib modules.
