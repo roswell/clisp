@@ -1,3 +1,8 @@
+2026-12-03  Bruno Haible  <bruno@clisp.org>
+
+	MSVC port: Change the default linking set to "base".
+	* _clisp.c (main): Set argv_linkingset to "base" on all platforms.
+
 2026-12-02  Bruno Haible  <bruno@clisp.org>
 
 	MSVC port: Make --with-libffcall-prefix, --with-libsigsegv-prefix work.
