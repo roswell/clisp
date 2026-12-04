@@ -124,6 +124,8 @@ AC_DEFUN([gl_EARLY],
   # Code from module gethostname:
   # Code from module getline:
   # Code from module getloadavg:
+  # Code from module getlocalename_l-unsafe:
+  # Code from module getlocalename_l-unsafe-limited:
   # Code from module getpagesize:
   # Code from module getpeername:
   # Code from module getrandom:
@@ -135,6 +137,7 @@ AC_DEFUN([gl_EARLY],
   # Code from module glibc-internal/dynarray:
   # Code from module gnu-make:
   # Code from module gnulib-i18n:
+  # Code from module gperf:
   # Code from module hard-locale:
   # Code from module havelib:
   # Code from module host-cpu-c-abi:
@@ -170,6 +173,10 @@ AC_DEFUN([gl_EARLY],
   # Code from module locale-h:
   # Code from module localeconv:
   # Code from module localeinfo:
+  # Code from module localename:
+  # Code from module localename-environ:
+  # Code from module localename-unsafe:
+  # Code from module localename-unsafe-limited:
   # Code from module localtime:
   # Code from module lock:
   # Code from module lstat:
@@ -221,6 +228,8 @@ AC_DEFUN([gl_EARLY],
   # Code from module sendto:
   # Code from module servent:
   # Code from module setenv:
+  # Code from module setlocale:
+  # Code from module setlocale-fixes:
   # Code from module setlocale-null:
   # Code from module setlocale-null-unlocked:
   # Code from module setsockopt:
@@ -241,6 +250,7 @@ AC_DEFUN([gl_EARLY],
   # Code from module std-gnu11:
   # Code from module stdbit-h:
   # Code from module stdc_memreverse8u:
+  # Code from module stdc_rotate_left:
   # Code from module stdckdint-h:
   # Code from module stdcountof-h:
   # Code from module stddef-h:
@@ -278,6 +288,7 @@ AC_DEFUN([gl_EARLY],
   # Code from module sys_utsname-h:
   # Code from module sys_wait-h:
   # Code from module tempname:
+  # Code from module thread-optim:
   # Code from module threadlib:
   gl_THREADLIB_EARLY
   # Code from module time-h:
@@ -650,6 +661,14 @@ AC_DEFUN([gl_INIT],
     gl_PREREQ_GETLOADAVG
   ])
   gl_STDLIB_MODULE_INDICATOR([getloadavg])
+  gl_FUNC_GETLOCALENAME_L_UNSAFE
+  gl_PREREQ_GETLOCALENAME_L_UNSAFE
+  gl_LOCALE_MODULE_INDICATOR([getlocalename_l-unsafe])
+  gl_FUNC_GETLOCALENAME_L_UNSAFE
+  gl_PREREQ_GETLOCALENAME_L_UNSAFE
+  AC_REQUIRE([AC_CANONICAL_HOST])
+  gl_CONDITIONAL([GL_COND_OBJ_GETLOCALENAME_L_UNSAFE_LIMITED],
+                 [case "$host_os" in openbsd* | aix* | *-android*) false;; *) true;; esac])
   gl_FUNC_GETPAGESIZE
   gl_CONDITIONAL([GL_COND_OBJ_GETPAGESIZE],
                  [test $HAVE_GETPAGESIZE = 0 || test $REPLACE_GETPAGESIZE = 1])
@@ -792,6 +811,16 @@ AC_DEFUN([gl_INIT],
   ])
   gl_LOCALE_MODULE_INDICATOR([localeconv])
   gl_MODULE_INDICATOR([localeconv])
+  gl_LOCALENAME_ENVIRON
+  gl_LOCALE_MODULE_INDICATOR([localename-environ])
+  gl_LOCALENAME_UNSAFE
+  gl_LOCALE_MODULE_INDICATOR([localename-unsafe])
+  gl_MUSL_LIBC
+  gl_LOCALENAME_UNSAFE_LIMITED
+  AC_REQUIRE([AC_CANONICAL_HOST])
+  gl_CONDITIONAL([GL_COND_OBJ_LOCALENAME_UNSAFE_LIMITED],
+                 [case "$host_os" in openbsd* | aix* | *-android*) false;; *) true;; esac])
+  gl_MUSL_LIBC
   gl_FUNC_LOCALTIME
   gl_CONDITIONAL([GL_COND_OBJ_LOCALTIME], [test $REPLACE_LOCALTIME = 1])
   gl_TIME_MODULE_INDICATOR([localtime])
@@ -1006,6 +1035,15 @@ AC_DEFUN([gl_INIT],
   gl_CONDITIONAL([GL_COND_OBJ_SETENV],
                  [test $HAVE_SETENV = 0 || test $REPLACE_SETENV = 1])
   gl_STDLIB_MODULE_INDICATOR([setenv])
+  gl_FUNC_SETLOCALE
+  gl_CONDITIONAL([GL_COND_OBJ_SETLOCALE], [test $REPLACE_SETLOCALE = 1])
+  AM_COND_IF([GL_COND_OBJ_SETLOCALE], [
+    gl_PREREQ_SETLOCALE
+  ])
+  gl_LOCALE_MODULE_INDICATOR([setlocale])
+  AC_REQUIRE([AC_CANONICAL_HOST])
+  gl_CONDITIONAL([GL_COND_OBJ_SETLOCALE_FIXES],
+                 [case "$host_os" in mingw* | windows* | *-android*) true;; *) false;; esac])
   gl_FUNC_SETLOCALE_NULL
   gl_CONDITIONAL([GL_COND_OBJ_SETLOCALE_LOCK],
                  [test $SETLOCALE_NULL_ALL_MTSAFE = 0 || test $SETLOCALE_NULL_ONE_MTSAFE = 0])
@@ -1064,6 +1102,8 @@ AC_DEFUN([gl_INIT],
   AC_PROG_MKDIR_P
   AC_REQUIRE([gl_STDBIT_H])
   gl_STDBIT_MODULE_INDICATOR([stdc_memreverse8u])
+  AC_REQUIRE([gl_STDBIT_H])
+  gl_STDBIT_MODULE_INDICATOR([stdc_rotate_left])
   gl_STDCKDINT_H
   gl_CONDITIONAL_HEADER([stdckdint.h])
   AC_PROG_MKDIR_P
@@ -1233,6 +1273,13 @@ AC_DEFUN([gl_INIT],
   AC_PROG_MKDIR_P
   gl_FUNC_GEN_TEMPNAME
   gl_MODULE_INDICATOR([tempname])
+  AC_CHECK_HEADERS([sys/single_threaded.h])
+  AC_CHECK_HEADERS([link.h])
+  dnl Solaris 10 has dl_iterate_phdr in a separate library libdl.
+  dnl Haiku has dl_iterate_phdr in a separate library libbsd.
+  dnl We don't want a link dependency here.
+  AC_CHECK_FUNCS([dl_iterate_phdr])
+  gl_MUSL_LIBC
   AC_REQUIRE([gl_THREADLIB])
   gl_TIME_H
   gl_TIME_H_REQUIRE_DEFAULTS
@@ -1631,6 +1678,8 @@ AC_DEFUN([gl_FILE_LIST], [
   lib/gethostname.c
   lib/getline.c
   lib/getloadavg.c
+  lib/getlocalename_l-unsafe.c
+  lib/getlocalename_l-unsafe.h
   lib/getpagesize.c
   lib/getpeername.c
   lib/getrandom.c
@@ -1682,6 +1731,12 @@ AC_DEFUN([gl_FILE_LIST], [
   lib/localeconv.c
   lib/localeinfo.c
   lib/localeinfo.h
+  lib/localename-environ.c
+  lib/localename-table.c
+  lib/localename-table.h
+  lib/localename-unsafe.c
+  lib/localename.c
+  lib/localename.h
   lib/localtime.c
   lib/lstat.c
   lib/malloc.c
@@ -1752,7 +1807,10 @@ AC_DEFUN([gl_FILE_LIST], [
   lib/sendto.c
   lib/servent.c
   lib/setenv.c
+  lib/setlocale-fixes.c
+  lib/setlocale-fixes.h
   lib/setlocale-lock.c
+  lib/setlocale.c
   lib/setlocale_null-unlocked.c
   lib/setlocale_null.c
   lib/setlocale_null.h
@@ -1775,6 +1833,7 @@ AC_DEFUN([gl_FILE_LIST], [
   lib/stat.c
   lib/stdbit.in.h
   lib/stdc_memreverse8u.c
+  lib/stdc_rotate_left.c
   lib/stdckdint.in.h
   lib/stdcountof.in.h
   lib/stddef.in.h
@@ -1804,6 +1863,7 @@ AC_DEFUN([gl_FILE_LIST], [
   lib/strnul.c
   lib/strptime.c
   lib/strtod.c
+  lib/struniq.h
   lib/strverscmp.c
   lib/sys_ioctl.in.h
   lib/sys_random.in.h
@@ -1818,6 +1878,10 @@ AC_DEFUN([gl_FILE_LIST], [
   lib/sys_wait.in.h
   lib/tempname.c
   lib/tempname.h
+  lib/thread-creators.gperf
+  lib/thread-optim-proto.c
+  lib/thread-optim.c
+  lib/thread-optim.h
   lib/time.in.h
   lib/time_r.c
   lib/tzsanitize.c
@@ -1956,6 +2020,7 @@ AC_DEFUN([gl_FILE_LIST], [
   m4/gethostname.m4
   m4/getline.m4
   m4/getloadavg.m4
+  m4/getlocalename_l.m4
   m4/getpagesize.m4
   m4/getrandom.m4
   m4/gettext.m4
@@ -1987,6 +2052,7 @@ AC_DEFUN([gl_FILE_LIST], [
   m4/iswxdigit.m4
   m4/langinfo_h.m4
   m4/largefile.m4
+  m4/lcmessage.m4
   m4/ldexp.m4
   m4/lib-ld.m4
   m4/lib-link.m4
@@ -2004,6 +2070,7 @@ AC_DEFUN([gl_FILE_LIST], [
   m4/locale-zh.m4
   m4/locale_h.m4
   m4/localeconv.m4
+  m4/localename.m4
   m4/localtime.m4
   m4/lock.m4
   m4/lstat.m4
@@ -2060,6 +2127,7 @@ AC_DEFUN([gl_FILE_LIST], [
   m4/select.m4
   m4/servent.m4
   m4/setenv.m4
+  m4/setlocale.m4
   m4/setlocale_null.m4
   m4/sha1.m4
   m4/signal_h.m4

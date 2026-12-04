@@ -525,6 +525,10 @@
 /* Define to 1 when the gnulib module getloadavg should be tested. */
 #undef GNULIB_TEST_GETLOADAVG
 
+/* Define to 1 when the gnulib module getlocalename_l-unsafe should be tested.
+   */
+#undef GNULIB_TEST_GETLOCALENAME_L_UNSAFE
+
 /* Define to 1 when the gnulib module getpagesize should be tested. */
 #undef GNULIB_TEST_GETPAGESIZE
 
@@ -569,6 +573,12 @@
 
 /* Define to 1 when the gnulib module localeconv should be tested. */
 #undef GNULIB_TEST_LOCALECONV
+
+/* Define to 1 when the gnulib module localename-environ should be tested. */
+#undef GNULIB_TEST_LOCALENAME_ENVIRON
+
+/* Define to 1 when the gnulib module localename-unsafe should be tested. */
+#undef GNULIB_TEST_LOCALENAME_UNSAFE
 
 /* Define to 1 when the gnulib module localtime should be tested. */
 #undef GNULIB_TEST_LOCALTIME
@@ -681,6 +691,9 @@
 /* Define to 1 when the gnulib module setenv should be tested. */
 #undef GNULIB_TEST_SETENV
 
+/* Define to 1 when the gnulib module setlocale should be tested. */
+#undef GNULIB_TEST_SETLOCALE
+
 /* Define to 1 when the gnulib module setlocale_null should be tested. */
 #undef GNULIB_TEST_SETLOCALE_NULL
 
@@ -701,6 +714,9 @@
 
 /* Define to 1 when the gnulib module stdc_memreverse8u should be tested. */
 #undef GNULIB_TEST_STDC_MEMREVERSE8U
+
+/* Define to 1 when the gnulib module stdc_rotate_left should be tested. */
+#undef GNULIB_TEST_STDC_ROTATE_LEFT
 
 /* Define to 1 when the gnulib module strdup should be tested. */
 #undef GNULIB_TEST_STRDUP
@@ -755,6 +771,10 @@
 
 /* Define to 1 when the gnulib module wmempcpy should be tested. */
 #undef GNULIB_TEST_WMEMPCPY
+
+/* Define if the __locale_t type contains the name of the LC_MESSAGES
+   category. */
+#undef HAVE_AIX72_LOCALES
 
 /* Define to 1 if you have 'alloca', as a function or macro. */
 #undef HAVE_ALLOCA
@@ -1030,8 +1050,18 @@
 /* Define to 1 if you have the 'dlvsym' function. */
 #undef HAVE_DLVSYM
 
+/* Define to 1 if you have the 'dl_iterate_phdr' function. */
+#undef HAVE_DL_ITERATE_PHDR
+
+/* Define to 1 if you have the `duplocale' function. */
+#undef HAVE_DUPLOCALE
+
 /* Define if you have the declaration of environ. */
 #undef HAVE_ENVIRON_DECL
+
+/* Define if the locale_t type contains insufficient information, as on
+   OpenBSD. */
+#undef HAVE_FAKE_LOCALES
 
 /* Define to 1 if you have the 'fchmod' function. */
 #undef HAVE_FCHMOD
@@ -1059,6 +1089,9 @@
 
 /* Define to 1 if you have the 'fork' function. */
 #undef HAVE_FORK
+
+/* Define to 1 if you have the `freelocale' function. */
+#undef HAVE_FREELOCALE
 
 /* Define if the 'free' function is guaranteed to preserve errno. */
 #undef HAVE_FREE_POSIX
@@ -1102,6 +1135,9 @@
 /* Define to 1 if you have the `getloadavg' function. */
 #undef HAVE_GETLOADAVG
 
+/* Define to 1 if you have the 'getlocalename_l' function. */
+#undef HAVE_GETLOCALENAME_L
+
 /* Define to 1 if you have the `getrandom' function. */
 #undef HAVE_GETRANDOM
 
@@ -1129,6 +1165,10 @@
 
 /* Define to 1 if you have the 'gettimeofday' function. */
 #undef HAVE_GETTIMEOFDAY
+
+/* Define if the uselocale function exists, may be safely called, and returns
+   sufficient information. */
+#undef HAVE_GOOD_USELOCALE
 
 /* Define if you have the iconv() function and it works. */
 #undef HAVE_ICONV
@@ -1183,6 +1223,9 @@
 /* Define to 1 if you have the <langinfo.h> header file. */
 #undef HAVE_LANGINFO_H
 
+/* Define if your <locale.h> file defines LC_MESSAGES. */
+#undef HAVE_LC_MESSAGES
+
 /* Define if the ldexp function is available in libc. */
 #undef HAVE_LDEXP_IN_LIBC
 
@@ -1212,6 +1255,9 @@
 
 /* Define to 1 if you have the <limits.h> header file. */
 #undef HAVE_LIMITS_H
+
+/* Define to 1 if you have the <link.h> header file. */
+#undef HAVE_LINK_H
 
 /* Define to 1 if you have the 'localtime_r' function. */
 #undef HAVE_LOCALTIME_R
@@ -1310,6 +1356,10 @@
 /* Define to 1 if you have the 'munmap' function. */
 #undef HAVE_MUNMAP
 
+/* Define if the locale_t type does not contain the name of each locale
+   category. */
+#undef HAVE_NAMELESS_LOCALES
+
 /* Define to 1 if you have the <netdb.h> header file. */
 #undef HAVE_NETDB_H
 
@@ -1318,6 +1368,9 @@
 
 /* Define to 1 if you have the <netinet/tcp.h> header file. */
 #undef HAVE_NETINET_TCP_H
+
+/* Define to 1 if you have the `newlocale' function. */
+#undef HAVE_NEWLOCALE
 
 /* Define to 1 if you have the 'nice' function. */
 #undef HAVE_NICE
@@ -1479,6 +1532,9 @@
 /* `struct sockaddr_un' from <sys/un.h> has a `sun_len' field */
 #undef HAVE_SOCKADDR_UN_LEN
 
+/* Define if the locale_t type is as on Solaris 11.4. */
+#undef HAVE_SOLARIS114_LOCALES
+
 /* Define to 1 if you have the <stdbit.h> header file. */
 #undef HAVE_STDBIT_H
 
@@ -1613,6 +1669,9 @@
 
 /* have <sys/select.h>? */
 #undef HAVE_SYS_SELECT_H
+
+/* Define to 1 if you have the <sys/single_threaded.h> header file. */
+#undef HAVE_SYS_SINGLE_THREADED_H
 
 /* Define to 1 if you have the <sys/socket.h> header file. */
 #undef HAVE_SYS_SOCKET_H
@@ -1926,6 +1985,9 @@
    unknown. */
 #undef LINK_FOLLOWS_SYMLINKS
 
+/* Define if localename.c overrides newlocale(), duplocale(), freelocale(). */
+#undef LOCALENAME_ENHANCE_LOCALE_FUNCS
+
 /* longjmp() may return */
 #undef LONGJMP_RETURNS
 
@@ -2012,6 +2074,12 @@
 
 /* Define to 1 if realloc should abort upon undefined behaviour. */
 #undef NEED_SANITIZED_REALLOC
+
+/* Define to 1 to enable general improvements of setlocale. */
+#undef NEED_SETLOCALE_IMPROVED
+
+/* Define to 1 to enable a thread safety fix of setlocale. */
+#undef NEED_SETLOCALE_MTSAFE
 
 /* need <sys/filio.h> for using ioctl() FIONREAD */
 #undef NEED_SYS_FILIO_H

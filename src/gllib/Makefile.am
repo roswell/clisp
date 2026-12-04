@@ -88,6 +88,7 @@
 #  sendto \
 #  servent \
 #  setenv \
+#  setlocale \
 #  setsockopt \
 #  shutdown \
 #  socket \
@@ -932,6 +933,27 @@ endif
 
 ## end   gnulib module getloadavg
 
+## begin gnulib module getlocalename_l-unsafe
+
+if !GL_COND_OBJ_GETLOCALENAME_L_UNSAFE_LIMITED
+libgnu_a_SOURCES += getlocalename_l-unsafe.c
+endif
+libgnu_a_SOURCES += localename-table.c
+
+EXTRA_DIST += getlocalename_l-unsafe.h localename-table.h struniq.h
+
+## end   gnulib module getlocalename_l-unsafe
+
+## begin gnulib module getlocalename_l-unsafe-limited
+
+if GL_COND_OBJ_GETLOCALENAME_L_UNSAFE_LIMITED
+libgnu_a_SOURCES += getlocalename_l-unsafe.c
+endif
+
+EXTRA_DIST += getlocalename_l-unsafe.h
+
+## end   gnulib module getlocalename_l-unsafe-limited
+
 ## begin gnulib module getpagesize
 
 if GL_COND_OBJ_GETPAGESIZE
@@ -1044,6 +1066,15 @@ EXTRA_libgnu_a_SOURCES += malloc/dynarray-skeleton.c
 #endif
 
 ## end   gnulib module gnu-make
+
+## begin gnulib module gperf
+
+GPERF = gperf
+V_GPERF = $(V_GPERF_@AM_V@)
+V_GPERF_ = $(V_GPERF_@AM_DEFAULT_V@)
+V_GPERF_0 = @echo "  GPERF   " $@;
+
+## end   gnulib module gperf
 
 ## begin gnulib module hard-locale
 
@@ -1379,6 +1410,42 @@ libgnu_a_SOURCES += localeinfo.c
 EXTRA_DIST += localeinfo.h
 
 ## end   gnulib module localeinfo
+
+## begin gnulib module localename
+
+libgnu_a_SOURCES += localename.c
+
+EXTRA_DIST += localename.h struniq.h
+
+## end   gnulib module localename
+
+## begin gnulib module localename-environ
+
+libgnu_a_SOURCES += localename-environ.c
+
+EXTRA_DIST += localename.h
+
+## end   gnulib module localename-environ
+
+## begin gnulib module localename-unsafe
+
+if !GL_COND_OBJ_LOCALENAME_UNSAFE_LIMITED
+libgnu_a_SOURCES += localename-unsafe.c
+endif
+
+EXTRA_DIST += localename.h
+
+## end   gnulib module localename-unsafe
+
+## begin gnulib module localename-unsafe-limited
+
+if GL_COND_OBJ_LOCALENAME_UNSAFE_LIMITED
+libgnu_a_SOURCES += localename-unsafe.c
+endif
+
+EXTRA_DIST += localename.h
+
+## end   gnulib module localename-unsafe-limited
 
 ## begin gnulib module localtime
 
@@ -2343,6 +2410,24 @@ endif
 
 ## end   gnulib module setenv
 
+## begin gnulib module setlocale
+
+if GL_COND_OBJ_SETLOCALE
+libgnu_a_SOURCES += setlocale.c
+endif
+
+## end   gnulib module setlocale
+
+## begin gnulib module setlocale-fixes
+
+if GL_COND_OBJ_SETLOCALE_FIXES
+libgnu_a_SOURCES += setlocale-fixes.c
+endif
+
+EXTRA_DIST += setlocale-fixes.h
+
+## end   gnulib module setlocale-fixes
+
 ## begin gnulib module setlocale-null
 
 libgnu_a_SOURCES += setlocale_null.c
@@ -2577,6 +2662,14 @@ libgnu_a_SOURCES += stdc_memreverse8u.c
 endif
 
 ## end   gnulib module stdc_memreverse8u
+
+## begin gnulib module stdc_rotate_left
+
+if GL_GENERATE_STDBIT_H
+libgnu_a_SOURCES += stdc_rotate_left.c
+endif
+
+## end   gnulib module stdc_rotate_left
 
 ## begin gnulib module stdckdint-h
 
@@ -3704,6 +3797,28 @@ libgnu_a_SOURCES += tempname.c
 EXTRA_DIST += tempname.h
 
 ## end   gnulib module tempname
+
+## begin gnulib module thread-optim
+
+libgnu_a_SOURCES += thread-optim.c
+
+$(srcdir)/thread-creators.h: $(srcdir)/thread-creators.gperf
+	$(V_GPERF)$(GPERF) -m 10 $(srcdir)/thread-creators.gperf > $(srcdir)/thread-creators.h-t1 \
+	&& sed -e 's/^const/static const/' \
+	       -e 's|\([ "]\)[^ "]*/thread-creators\.gperf\([ "]\)|\1thread-creators.gperf\2|' \
+	       < $(srcdir)/thread-creators.h-t1 > $(srcdir)/thread-creators.h-t2 \
+	&& rm -f $(srcdir)/thread-creators.h-t1 \
+	&& mv $(srcdir)/thread-creators.h-t2 $(srcdir)/thread-creators.h
+BUILT_SOURCES        += thread-creators.h
+MOSTLYCLEANFILES     += thread-creators.h-t1 thread-creators.h-t2
+MAINTAINERCLEANFILES += thread-creators.h
+EXTRA_DIST           += thread-creators.h
+
+EXTRA_DIST += thread-creators.gperf thread-optim-proto.c thread-optim.h
+
+EXTRA_libgnu_a_SOURCES += thread-optim-proto.c
+
+## end   gnulib module thread-optim
 
 ## begin gnulib module threadlib
 

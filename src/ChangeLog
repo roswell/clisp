@@ -1,3 +1,19 @@
+2026-12-04  Bruno Haible  <bruno@clisp.org>
+
+	i18n: Fix a crash in I18N:SET-LOCALE on MSVC without libintl.
+	Since gnulib's <locale.h> defines LC_MESSAGES and the native setlocale()
+	crashes on it, setlocale() needs to support LC_MESSAGES as well.
+	* Makefile.devel (GNULIB_I18N): New variable.
+	(GNULIB_IMPORTS): Include it.
+	* modules/i18n/configure.in: Invoke gl_FUNC_SETLOCALE.
+	Then update to the newest gnulib.
+	Ran "make -f Makefile.devel gnulib-imported \
+	&& make -f Makefile.devel build-prerequisites".
+	* gllib/*: Update from gnulib.
+	* glm4/*: Likewise.
+	* aclocal.m4, src/configure, src/config.h.in: Regenerated.
+	* modules/i18n/config*: Regenerated.
+
 2026-12-03  Bruno Haible  <bruno@clisp.org>
 
 	MSVC port: Change the default linking set to "base".
