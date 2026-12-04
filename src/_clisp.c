@@ -8,7 +8,7 @@
  * Since we are at it, this driver program also implements the "-K" option.
  * All other options are passed to the main program.
  *
- * Bruno Haible 31.3.1997-2024
+ * Bruno Haible 31.3.1997-2026
  * Sam Steingold 1998-2009, 2011
  */
 
@@ -92,11 +92,7 @@ int main (int argc, char* argv[])
   char* lisplibdir;
   char* localedir;
   char* argv_lisplibdir = NULL;
-#if defined(WIN32_NATIVE) && !defined(__MINGW32__)
-  char* argv_linkingset = (char*)"";
-#else
   char* argv_linkingset = (char*)"base";
-#endif
   char* argv_memfile = NULL;
   char* argv_localedir = NULL;
   char* program_name;
