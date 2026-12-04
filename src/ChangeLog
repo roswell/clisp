@@ -1,5 +1,16 @@
 2026-12-04  Bruno Haible  <bruno@clisp.org>
 
+	build: Make "make install" work also on native Windows.
+	* makemake.in (PREFIX, EXEC_PREFIX, BINDIR, LIBDIR, INCLUDEDIR,
+	DATAROOTDIR, LOCALEDIR, DOCDIR, MANDIR, HTMLDIR, DVIDIR, PSDIR, PDFDIR,
+	ELISPDIR, VIMDIR, ACLOCALDIR): Define Unix-like on all platforms.
+	(install, installdirs, installcheck, uninstall): Enable on all
+	platforms. When building $(bindir)/clisp, convert $(lisplibdir) and
+	$(localedir) to the host syntax, use ${DRIVER_RES} and ${DRIVER_LIBS},
+	and remove unnecessary .ilk and .pdb files.
+
+2026-12-04  Bruno Haible  <bruno@clisp.org>
+
 	Fix result of SYS::DEFAULT-TIME-ZONE on mingw, when TZ is set by Cygwin.
 	* spvw.d (main): Call tzsanitize() even earlier.
 

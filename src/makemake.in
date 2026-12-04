@@ -675,60 +675,27 @@ HERE='./'
 
 # PREFIX = prefix for installation directories
 # (This should not end in a backslash. Add a space to avoid this.)
-if [ $HOS = unix ] ; then
-  test -n "$prefix" ||
-    prefix='@prefix@' # usually '/usr/local'
-  PREFIX="${prefix}"
-else
-  PREFIX=''
-fi
+test -n "$prefix" ||
+  prefix='@prefix@' # usually '/usr/local'
+PREFIX="${prefix}"
 
 # EXEC_PREFIX = prefix for architecture dependent installation directories
 brace_to_paren='s,\${\([^{}]*\)},$(\1),g'
-if [ $HOS = unix ] ; then
-  test -n "$exec_prefix" ||
-    exec_prefix='@exec_prefix@' # usually '${prefix}'
-  EXEC_PREFIX=`echo "$exec_prefix" | sed -e "$brace_to_paren"`
-else
-  EXEC_PREFIX='$(prefix)'
-fi
+test -n "$exec_prefix" ||
+  exec_prefix='@exec_prefix@' # usually '${prefix}'
+EXEC_PREFIX=`echo "$exec_prefix" | sed -e "$brace_to_paren"`
 
 # Various other installation directories.
-if [ $HOS = unix ] ; then
-  test -n "$bindir" || bindir='@bindir@' # usually '${exec_prefix}/bin'
-  BINDIR=`echo "$bindir" | sed -e "$brace_to_paren"`
-else
-  bindir="\$(exec_prefix)/bin"
-  BINDIR="$bindir"
-fi
-if [ $HOS = unix ] ; then
-  test -n "$libdir" || libdir='@libdir@' # usually '${exec_prefix}/lib'
-  LIBDIR=`echo "$libdir" | sed -e "$brace_to_paren"`
-else
-  libdir="\$(exec_prefix)/lib"
-  LIBDIR="$libdir"
-fi
-if [ $HOS = unix ] ; then
-  test -n "$includedir" || includedir='@includedir@' # '${prefix}/include'
-  INCLUDEDIR=`echo "$includedir" | sed -e "$brace_to_paren"`
-else
-  includedir="\$(prefix)/include"
-  INCLUDEDIR="$includedir"
-fi
-if [ $HOS = unix ] ; then
-  test -n "$datarootdir" || datarootdir='@datarootdir@' # '${prefix}/share'
-  DATAROOTDIR=`echo "$datarootdir" | sed -e "$brace_to_paren"`
-else
-  datarootdir="\$(prefix)/share"
-  DATAROOTDIR="$datarootdir"
-fi
-if [ $HOS = unix ] ; then
-  test -n "$localedir" || localedir='@localedir@' # '${datarootdir}/locale'
-  LOCALEDIR=`echo "$localedir" | sed -e "$brace_to_paren"`
-else
-  localedir="\$(datarootdir)/locale"
-  LOCALEDIR="$localedir"
-fi
+test -n "$bindir" || bindir='@bindir@' # usually '${exec_prefix}/bin'
+BINDIR=`echo "$bindir" | sed -e "$brace_to_paren"`
+test -n "$libdir" || libdir='@libdir@' # usually '${exec_prefix}/lib'
+LIBDIR=`echo "$libdir" | sed -e "$brace_to_paren"`
+test -n "$includedir" || includedir='@includedir@' # '${prefix}/include'
+INCLUDEDIR=`echo "$includedir" | sed -e "$brace_to_paren"`
+test -n "$datarootdir" || datarootdir='@datarootdir@' # '${prefix}/share'
+DATAROOTDIR=`echo "$datarootdir" | sed -e "$brace_to_paren"`
+test -n "$localedir" || localedir='@localedir@' # '${datarootdir}/locale'
+LOCALEDIR=`echo "$localedir" | sed -e "$brace_to_paren"`
 if [ -z "$fsstnd" ]; then       # default fsstnd depends on the OS
   case ${HSYSOS} in
     cygwin | win32gcc )  fsstnd=redhat; ;; # cygwin == redhat!
@@ -756,15 +723,13 @@ fi
 # An explicitly given --docdir overrides the implied value from fsstnd,
 # and the implied value from fsstnd overrides the default.
 if [ -z "$docdir" ] ; then
-  if [ $HOS = unix ] ; then
-    docdir='@docdir@' # usually '${datarootdir}/doc/${PACKAGE_TARNAME}'
-    if [ "$docdir" = '${datarootdir}/doc/${PACKAGE_TARNAME}' ] ; then
-      docdir=
-    else
-      PACKAGE_TARNAME=clisp ; eval docdir=\"$docdir\"
-    fi
-    DOCDIR=`echo "$docdir" | sed -e "$brace_to_paren"`
+  docdir='@docdir@' # usually '${datarootdir}/doc/${PACKAGE_TARNAME}'
+  if [ "$docdir" = '${datarootdir}/doc/${PACKAGE_TARNAME}' ] ; then
+    docdir=
+  else
+    PACKAGE_TARNAME=clisp ; eval docdir=\"$docdir\"
   fi
+  DOCDIR=`echo "$docdir" | sed -e "$brace_to_paren"`
   if [ -z "$docdir" ] ; then
     case "$fsstnd" in
       suse)
@@ -782,64 +747,24 @@ if [ -z "$docdir" ] ; then
 else
   DOCDIR="$docdir"
 fi
-if [ $HOS = unix ] ; then
-  test -n "$mandir" || mandir='@mandir@' # usually '${datarootdir}/man'
-  MANDIR=`echo "$mandir" | sed -e "$brace_to_paren"`
-else
-  mandir="\$(datarootdir)/man"
-  MANDIR="$mandir"
-fi
-if [ $HOS = unix ] ; then
-  test -n "$htmldir" || htmldir='@htmldir@' # usually '${docdir}'
-  HTMLDIR=`echo "$htmldir" | sed -e "$brace_to_paren"`
-else
-  htmldir="\$(docdir)"
-  HTMLDIR="$htmldir"
-fi
-if [ $HOS = unix ] ; then
-  test -n "$dvidir" || dvidir='@dvidir@'
-  DVIDIR=`echo "$dvidir" | sed -e "$brace_to_paren"`
-else
-  dvidir="\$(docdir)"
-  DVIDIR="$dvidir"
-fi
-if [ $HOS = unix ] ; then
-  test -n "$psdir" || psdir='@psdir@' # usually '${docdir}'
-  PSDIR=`echo "$psdir" | sed -e "$brace_to_paren"`
-else
-  psdir="\$(docdir)"
-  PSDIR="$psdir"
-fi
-if [ $HOS = unix ] ; then
-  test -n "$pdfdir" || pdfdir='@pdfdir@' # usually '${docdir}'
-  PDFDIR=`echo "$pdfdir" | sed -e "$brace_to_paren"`
-else
-  pdfdir="\$(docdir)"
-  PDFDIR="$pdfdir"
-fi
-if [ $HOS = unix ] ; then
-  test -n "$elispdir" || elispdir='${datarootdir}/emacs/site-lisp'
-  ELISPDIR=`echo "$elispdir" | sed -e "$brace_to_paren"`
-else
-  elispdir="\$(datarootdir)/emacs/site-lisp"
-  ELISPDIR="$elispdir"
-fi
+test -n "$mandir" || mandir='@mandir@' # usually '${datarootdir}/man'
+MANDIR=`echo "$mandir" | sed -e "$brace_to_paren"`
+test -n "$htmldir" || htmldir='@htmldir@' # usually '${docdir}'
+HTMLDIR=`echo "$htmldir" | sed -e "$brace_to_paren"`
+test -n "$dvidir" || dvidir='@dvidir@'
+DVIDIR=`echo "$dvidir" | sed -e "$brace_to_paren"`
+test -n "$psdir" || psdir='@psdir@' # usually '${docdir}'
+PSDIR=`echo "$psdir" | sed -e "$brace_to_paren"`
+test -n "$pdfdir" || pdfdir='@pdfdir@' # usually '${docdir}'
+PDFDIR=`echo "$pdfdir" | sed -e "$brace_to_paren"`
+test -n "$elispdir" || elispdir='${datarootdir}/emacs/site-lisp'
+ELISPDIR=`echo "$elispdir" | sed -e "$brace_to_paren"`
 vimdir_default='vim/vimfiles/after/syntax'
-if [ $HOS = unix ] ; then
-  test -n "$vimdir" || vimdir='${datarootdir}/'${vimdir_default}
-  VIMDIR=`echo "$vimdir" | sed -e "$brace_to_paren"`
-else
-  vimdir="\$(datarootdir)/${vimdir_default}"
-  VIMDIR="$vimdir"
-fi
+test -n "$vimdir" || vimdir='${datarootdir}/'${vimdir_default}
+VIMDIR=`echo "$vimdir" | sed -e "$brace_to_paren"`
 aclocaldir_default='aclocal'
-if [ $HOS = unix ] ; then
-  test -n "$aclocaldir" || aclocaldir='${datarootdir}/'${aclocaldir_default}
-  ACLOCALDIR=`echo "$aclocaldir" | sed -e "$brace_to_paren"`
-else
-  aclocaldir="\$(datarootdir)/${aclocaldir_default}"
-  ACLOCALDIR="$aclocaldir"
-fi
+test -n "$aclocaldir" || aclocaldir='${datarootdir}/'${aclocaldir_default}
+ACLOCALDIR=`echo "$aclocaldir" | sed -e "$brace_to_paren"`
 
 UTILDIR="${SRCTOPDIR}utils/"
 SRCDOCDIR="${SRCTOPDIR}doc/"
@@ -3626,216 +3551,227 @@ fi
 echol "clisp${TEXE} : clisp.c${DRIVER_DEP}"
 echotab "\$(CC) \$(CPPFLAGS) \$(CFLAGS) \$(LDFLAGS) -DENABLE_RELOCATABLE clisp.c${DRIVER_RES}${DRIVER_LIBS} -o clisp${TEXE}"
 echol
-if [ $HOS = unix ] ; then
-  echol "install : install-bin install-man install-doc"
-  echodummyrule install
-  echol
-  echol "installdirs : force"
-  echotab "mkdir -p \$(DESTDIR)\$(prefix)"
-  echotab "mkdir -p \$(DESTDIR)\$(exec_prefix)"
-  echotab "mkdir -p \$(DESTDIR)\$(libdir)"
-  echotab "mkdir -p \$(DESTDIR)\$(lisplibdir)"
-  echotab "mkdir -p \$(DESTDIR)\$(lisplibdir)/data"
-  echotab "mkdir -p \$(DESTDIR)\$(lisplibdir)/linkkit"
-  echotab "mkdir -p \$(DESTDIR)\$(lisplibdir)/base"
-  echotab "mkdir -p \$(DESTDIR)\$(lisplibdir)/full"
-  echotab "mkdir -p \$(DESTDIR)\$(bindir)"
-  if test -n "$USE_GETTEXT"; then
-    echotab "cd po && \$(MAKE) installdirs DESTDIR='\$(DESTDIR)' prefix='\$(prefix)' exec_prefix='\$(exec_prefix)'"
-    case "$host_os" in
-      solaris*)
-        # The non-GNU dgettext() function in Solaris libc needs symbolic links.
-        # For the list of locale names, see spvw_language:init_language().
-        echotab "mkdir -p \$(DESTDIR)\$(prefix)/share/locale"
-        for localename in en_US de_DE fr_FR es_ES nl_NL ru_RU da_DK sv_SE; do
-          ll=`echo "${localename}" | sed -e 's/_.*//'`
-          echotab "test -d '\$(DESTDIR)\$(prefix)/share/locale/${localename}.UTF-8/LC_MESSAGES' || ln -s '${ll}' '\$(DESTDIR)\$(prefix)/share/locale/${localename}.UTF-8'"
-        done
-        ;;
-    esac
-  fi
-  echotab "mkdir -p \$(DESTDIR)\$(datarootdir)"
-  echotab "mkdir -p \$(DESTDIR)\$(elispdir)"
-  echotab "mkdir -p \$(DESTDIR)\$(vimdir)"
-  echotab "mkdir -p \$(DESTDIR)\$(aclocaldir)"
-  echotab "mkdir -p \$(DESTDIR)\$(mandir)"
-  echotab "mkdir -p \$(DESTDIR)\$(mandir)/man1"
-  case "$fsstnd" in
-    gnu_ext)
-      echotab "mkdir -p \$(DESTDIR)\$(htmldir)"
-      echotab "mkdir -p \$(DESTDIR)\$(psdir)"
-      echotab "mkdir -p \$(DESTDIR)\$(pdfdir)"
-      ;;
-    *bsd)
-      echotab "mkdir -p \$(DESTDIR)\$(docdir)"
-      ;;
-  esac
-  echotab "mkdir -p \$(DESTDIR)\$(docdir)"
-  case "$fsstnd" in
-    *bsd)
-      ;;
-    *)
-      echotab "mkdir -p \$(DESTDIR)\$(docdir)/doc"
-      ;;
-  esac
-  echol
-  if [ "${with_dynamic_modules}" != no ]; then
-    depends="full install-modules force"
-    line='linkkit base'
-    echol "install-modules : full force"
-    echotab "mkdir -p \$(DESTDIR)\$(lisplibdir)/dynmod"
-    echotab "DESTDIR=\`cd \"\$(DESTDIR)\$(lisplibdir)\"; pwd\` CLISP='./clisp -q -norc' ./clisp-link install \$(MODULES)"
-    echol
-  else
-    depends="full force"
-    line='linkkit base full'
-  fi
-  echol "install-bin : ${depends}"
-  echotab "mkdir -p \$(DESTDIR)\$(prefix)"
-  echotab "mkdir -p \$(DESTDIR)\$(exec_prefix)"
-  echotab "mkdir -p \$(DESTDIR)\$(libdir)"
-  echotab "mkdir -p \$(DESTDIR)\$(lisplibdir)"
-  echotab "mkdir -p \$(DESTDIR)\$(lisplibdir)/data"
-  for f in ${DATA_FILES}; do
-    echotab "\$(INSTALL_DATA) data/${f} \$(DESTDIR)\$(lisplibdir)/data/${f}"
-  done
-  echotab "(cd \$(DESTDIR)\$(lisplibdir) && \$(RMRF) base full)"
-  echotab "mkdir -p \$(DESTDIR)\$(lisplibdir)/build-aux"
-  echotab "for f in ${BUILD_AUX}; do \$(INSTALL_DATA) build-aux/\$\$f \$(DESTDIR)\$(lisplibdir)/build-aux/\$\$f; done"
-  echotab "for d in ${line}; do for f in \$\$d/*; do \\"
-  echotab "  mkdir -p \$(DESTDIR)\$(lisplibdir)/\$\$d; \\"
-  echotab "  case \$\$f in \\"
-  echotab "    */lisp${LEXE}) \$(INSTALL_PROGRAM) \$\$f \$(DESTDIR)\$(lisplibdir)/\$\$f;; \\"
-  echotab "    *) \$(INSTALL_DATA) \$\$f \$(DESTDIR)\$(lisplibdir)/\$\$f;; \\"
-  echotab "  esac; \\"
-  echotab "done; done"
-  echotab "mkdir -p \$(DESTDIR)\$(bindir)"
-  echotab "\$(INSTALL_SCRIPT) clisp-link \$(DESTDIR)\$(bindir)/clisp-link"
-  # Don't strip the executables, otherwise (disassemble #'cons)
-  # and saveinitmem/:executable won't work.
-  # echotab "strip \$(DESTDIR)\$(lisplibdir)/base/lisp${LEXE}"
-  if test -n "$USE_GETTEXT"; then
-    echotab "cd po && \$(MAKE) install DESTDIR='\$(DESTDIR)' prefix='\$(prefix)' exec_prefix='\$(exec_prefix)'"
-    case "$host_os" in
-      solaris*)
-        # The non-GNU dgettext() function in Solaris libc needs symbolic links.
-        # For the list of locale names, see spvw_language:init_language().
-        echotab "mkdir -p \$(DESTDIR)\$(prefix)/share/locale"
-        for localename in en_US de_DE fr_FR es_ES nl_NL ru_RU da_DK sv_SE; do
-          ll=`echo "${localename}" | sed -e 's/_.*//'`
-          echotab "test -d '\$(DESTDIR)\$(prefix)/share/locale/${localename}.UTF-8/LC_MESSAGES' || ln -s '${ll}' '\$(DESTDIR)\$(prefix)/share/locale/${localename}.UTF-8'"
-        done
-        ;;
-    esac
-  fi
-  echotab "\$(CC) \$(CPPFLAGS) \$(CFLAGS) \$(LDFLAGS) -DLISPLIBDIR='\"\$(lisplibdir)\"' -DLOCALEDIR='\"\$(localedir)\"' clisp.c -o \$(DESTDIR)\$(bindir)/clisp"
-  echotab "mkdir -p \$(DESTDIR)\$(elispdir)"
-  for f in ${EMACS_FILES}; do
-    echotab "\$(INSTALL_DATA) ${SRCTOPDIR}emacs/$f \$(DESTDIR)\$(elispdir)/$f"
-  done
-  echotab "mkdir -p \$(DESTDIR)\$(vimdir)"
-  for f in ${VIM_FILES}; do
-    echotab "\$(INSTALL_DATA) ${SRCTOPDIR}emacs/$f \$(DESTDIR)\$(vimdir)/$f"
-  done
-  echotab "mkdir -p \$(DESTDIR)\$(aclocaldir)"
-  for f in ${ACLOCAL_FILES}; do
-    echotab "\$(INSTALL_DATA) ${SRCDIR}m4/$f \$(DESTDIR)\$(aclocaldir)/$f"
-  done
-  echol
-  echol "install-man : ${manpages1html} ${manual_print} force"
-  echotab "mkdir -p \$(DESTDIR)\$(prefix)"
-  echotab "mkdir -p \$(DESTDIR)\$(exec_prefix)"
-  echotab "mkdir -p \$(DESTDIR)\$(datarootdir)"
-  echotab "mkdir -p \$(DESTDIR)\$(mandir)"
-  echotab "mkdir -p \$(DESTDIR)\$(mandir)/man1"
-  for f in ${MANPAGES}; do
-    echotab "\$(INSTALL_DATA) $f.1 \$(DESTDIR)\$(mandir)/man1/$f.1"
-  done
-  case "$fsstnd" in
-    gnu_ext)
-      echotab "mkdir -p \$(DESTDIR)\$(htmldir)"
-      echotab "mkdir -p \$(DESTDIR)\$(psdir)"
-      echotab "mkdir -p \$(DESTDIR)\$(pdfdir)"
-      for f in ${MANPAGES}; do
-        echotab "\$(INSTALL_DATA) $f.html \$(DESTDIR)\$(htmldir)/$f.html"
-        if test -n "$GROFF"; then
-          echotab "\$(INSTALL_DATA) $f.ps  \$(DESTDIR)\$(psdir)/$f.ps"
-          test -n "$PS2PDF" && \
-            echotab "\$(INSTALL_DATA) $f.pdf \$(DESTDIR)\$(pdfdir)/$f.pdf"
-        fi
-      done
-      ;;
-    *bsd)
-      echotab "mkdir -p \$(DESTDIR)\$(docdir)"
-      for f in ${MANPAGES}; do
-        echotab "\$(INSTALL_DATA) $f.html \$(DESTDIR)\$(docdir)/$f.html"
+echol "install : install-bin install-man install-doc"
+echodummyrule install
+echol
+echol "installdirs : force"
+echotab "mkdir -p \$(DESTDIR)\$(prefix)"
+echotab "mkdir -p \$(DESTDIR)\$(exec_prefix)"
+echotab "mkdir -p \$(DESTDIR)\$(libdir)"
+echotab "mkdir -p \$(DESTDIR)\$(lisplibdir)"
+echotab "mkdir -p \$(DESTDIR)\$(lisplibdir)/data"
+echotab "mkdir -p \$(DESTDIR)\$(lisplibdir)/linkkit"
+echotab "mkdir -p \$(DESTDIR)\$(lisplibdir)/base"
+echotab "mkdir -p \$(DESTDIR)\$(lisplibdir)/full"
+echotab "mkdir -p \$(DESTDIR)\$(bindir)"
+if test -n "$USE_GETTEXT"; then
+  echotab "cd po && \$(MAKE) installdirs DESTDIR='\$(DESTDIR)' prefix='\$(prefix)' exec_prefix='\$(exec_prefix)'"
+  case "$host_os" in
+    solaris*)
+      # The non-GNU dgettext() function in Solaris libc needs symbolic links.
+      # For the list of locale names, see spvw_language:init_language().
+      echotab "mkdir -p \$(DESTDIR)\$(prefix)/share/locale"
+      for localename in en_US de_DE fr_FR es_ES nl_NL ru_RU da_DK sv_SE; do
+        ll=`echo "${localename}" | sed -e 's/_.*//'`
+        echotab "test -d '\$(DESTDIR)\$(prefix)/share/locale/${localename}.UTF-8/LC_MESSAGES' || ln -s '${ll}' '\$(DESTDIR)\$(prefix)/share/locale/${localename}.UTF-8'"
       done
       ;;
   esac
-  echol
-  echol "install-doc : \$(READMES) \$(MANUALS) ${manual_print} force"
-  echotab "mkdir -p \$(DESTDIR)\$(prefix)"
-  echotab "mkdir -p \$(DESTDIR)\$(exec_prefix)"
-  echotab "mkdir -p \$(DESTDIR)\$(docdir)"
-  echotab "\$(INSTALL_DATA) \$(READMES) \$(DESTDIR)\$(docdir)/"
-  case "$fsstnd" in
-    *bsd)
-      echotab "\$(INSTALL_DATA) \$(MANUALS) ${manual_print} \$(DESTDIR)\$(docdir)/"
-      ;;
-    *)
-      echotab "mkdir -p \$(DESTDIR)\$(docdir)/doc"
-      echotab "\$(INSTALL_DATA) \$(MANUALS) ${manual_print} \$(DESTDIR)\$(docdir)/doc/"
-      ;;
-  esac
-  if [ ${HSYSOS} = cygwin ]; then
-    echotab "mkdir -p \$(DESTDIR)\$(docdir)/../Cygwin"
-    echotab "\$(INSTALL_DATA) cygwin.README \$(DESTDIR)\$(docdir)/../Cygwin/clisp-\$(VERSION).README"
-  fi
-  echol
-  echol
-  echol "installcheck : ${TESTSDIR} force"
-  echotab "cd ${TESTSDIR} && \$(MAKE) LISP=\"\$(bindir)/clisp ${someflags}\""
-  echol
-  echol
-  echol "uninstall : uninstall-bin uninstall-man"
-  echodummyrule uninstall
-  echol
-  echol "uninstall-bin : force"
-  echotab "\$(RMRF) \$(DESTDIR)\$(lisplibdir)"
-  if [ ${HSYSOS} = cygwin ]; then
-    echotab "\$(RM) \$(DESTDIR)\$(docdir)/Cygwin/clisp-\$(VERSION).README"
-    echotab "\$(RM) \$(DESTDIR)\$(bindir)/clisp.exe"
-  else
-    echotab "\$(RM) \$(DESTDIR)\$(bindir)/clisp"
-  fi
-  echotab "\$(RM) \$(DESTDIR)\$(bindir)/clisp-link"
-  test -n "$USE_GETTEXT" && \
-    echotab "cd po && \$(MAKE) uninstall DESTDIR='\$(DESTDIR)' prefix='\$(prefix)' exec_prefix='\$(exec_prefix)'"
-  echol
-  echol "uninstall-man : force"
-  for f in ${MANPAGES}; do
-    echotab "\$(RM) \$(DESTDIR)\$(mandir)/man1/$f.1"
-    case "$fsstnd" in
-      gnu_ext)
-        echotab "\$(RM) \$(DESTDIR)\$(htmldir)/$f.html"
-        echotab "\$(RM) \$(DESTDIR)\$(psdir)/$f.ps"
-        echotab "\$(RM) \$(DESTDIR)\$(pdfdir)/$f.pdf"
-        ;;
-    esac
-  done
-  echotab "\$(RMRF) \$(DESTDIR)\$(docdir)"
-  for f in ${EMACS_FILES}; do
-    echotab "\$(RMRF) \$(DESTDIR)\$(elispdir)/$f*"
-  done
-  for f in ${VIM_FILES}; do
-    echotab "\$(RMRF) \$(DESTDIR)\$(vimdir)/$f"
-  done
-  for f in ${ACLOCAL_FILES}; do
-    echotab "\$(RMRF) \$(DESTDIR)\$(aclocaldir)/$f"
-  done
-  echol
-  echol
 fi
+echotab "mkdir -p \$(DESTDIR)\$(datarootdir)"
+echotab "mkdir -p \$(DESTDIR)\$(elispdir)"
+echotab "mkdir -p \$(DESTDIR)\$(vimdir)"
+echotab "mkdir -p \$(DESTDIR)\$(aclocaldir)"
+echotab "mkdir -p \$(DESTDIR)\$(mandir)"
+echotab "mkdir -p \$(DESTDIR)\$(mandir)/man1"
+case "$fsstnd" in
+  gnu_ext)
+    echotab "mkdir -p \$(DESTDIR)\$(htmldir)"
+    echotab "mkdir -p \$(DESTDIR)\$(psdir)"
+    echotab "mkdir -p \$(DESTDIR)\$(pdfdir)"
+    ;;
+  *bsd)
+    echotab "mkdir -p \$(DESTDIR)\$(docdir)"
+    ;;
+esac
+echotab "mkdir -p \$(DESTDIR)\$(docdir)"
+case "$fsstnd" in
+  *bsd)
+    ;;
+  *)
+    echotab "mkdir -p \$(DESTDIR)\$(docdir)/doc"
+    ;;
+esac
+echol
+if [ "${with_dynamic_modules}" != no ]; then
+  depends="full install-modules force"
+  line='linkkit base'
+  echol "install-modules : full force"
+  echotab "mkdir -p \$(DESTDIR)\$(lisplibdir)/dynmod"
+  echotab "DESTDIR=\`cd \"\$(DESTDIR)\$(lisplibdir)\"; pwd\` CLISP='./clisp -q -norc' ./clisp-link install \$(MODULES)"
+  echol
+else
+  depends="full force"
+  line='linkkit base full'
+fi
+echol "install-bin : ${depends}"
+echotab "mkdir -p \$(DESTDIR)\$(prefix)"
+echotab "mkdir -p \$(DESTDIR)\$(exec_prefix)"
+echotab "mkdir -p \$(DESTDIR)\$(libdir)"
+echotab "mkdir -p \$(DESTDIR)\$(lisplibdir)"
+echotab "mkdir -p \$(DESTDIR)\$(lisplibdir)/data"
+for f in ${DATA_FILES}; do
+  echotab "\$(INSTALL_DATA) data/${f} \$(DESTDIR)\$(lisplibdir)/data/${f}"
+done
+echotab "(cd \$(DESTDIR)\$(lisplibdir) && \$(RMRF) base full)"
+echotab "mkdir -p \$(DESTDIR)\$(lisplibdir)/build-aux"
+echotab "for f in ${BUILD_AUX}; do \$(INSTALL_DATA) build-aux/\$\$f \$(DESTDIR)\$(lisplibdir)/build-aux/\$\$f; done"
+echotab "for d in ${line}; do \\"
+echotab "  for f in \$\$d/*; do \\"
+echotab "    mkdir -p \$(DESTDIR)\$(lisplibdir)/\$\$d; \\"
+echotab "    case \$\$f in \\"
+echotab "      */lisp${LEXE}) \$(INSTALL_PROGRAM) \$\$f \$(DESTDIR)\$(lisplibdir)/\$\$f;; \\"
+echotab "      *) \$(INSTALL_DATA) \$\$f \$(DESTDIR)\$(lisplibdir)/\$\$f;; \\"
+echotab "    esac; \\"
+echotab "  done; \\"
+echotab "done"
+echotab "mkdir -p \$(DESTDIR)\$(bindir)"
+echotab "\$(INSTALL_SCRIPT) clisp-link \$(DESTDIR)\$(bindir)/clisp-link"
+# Don't strip the executables, otherwise (disassemble #'cons)
+# and saveinitmem/:executable won't work.
+# echotab "strip \$(DESTDIR)\$(lisplibdir)/base/lisp${LEXE}"
+if test -n "$USE_GETTEXT"; then
+  echotab "cd po && \$(MAKE) install DESTDIR='\$(DESTDIR)' prefix='\$(prefix)' exec_prefix='\$(exec_prefix)'"
+  case "$host_os" in
+    solaris*)
+      # The non-GNU dgettext() function in Solaris libc needs symbolic links.
+      # For the list of locale names, see spvw_language:init_language().
+      echotab "mkdir -p \$(DESTDIR)\$(prefix)/share/locale"
+      for localename in en_US de_DE fr_FR es_ES nl_NL ru_RU da_DK sv_SE; do
+        ll=`echo "${localename}" | sed -e 's/_.*//'`
+        echotab "test -d '\$(DESTDIR)\$(prefix)/share/locale/${localename}.UTF-8/LC_MESSAGES' || ln -s '${ll}' '\$(DESTDIR)\$(prefix)/share/locale/${localename}.UTF-8'"
+      done
+      ;;
+  esac
+fi
+if [ $HOS = win32 ] ; then
+  echotab "sed_double_backslashes='s/\\\\/\\\\\\\\/g'; sed_escape_doublequotes='s/\"/\\\\\"/g'; \\"
+  echotab "lisplibdir_c=\`cygpath -w '\$(lisplibdir)' | sed -e \"\$\$sed_double_backslashes\" -e \"\$\$sed_escape_doublequotes\" | tr -d '\\r'\`; \\"
+  echotab "localedir_c=\`cygpath -w '\$(localedir)' | sed -e \"\$\$sed_double_backslashes\" -e \"\$\$sed_escape_doublequotes\" | tr -d '\\r'\`; \\"
+  echotab "\$(CC) \$(CPPFLAGS) \$(CFLAGS) \$(LDFLAGS) -DLISPLIBDIR=\"\\\"\$\$lisplibdir_c\\\"\" -DLOCALEDIR=\"\\\"\$\$localedir_c\\\"\" clisp.c${DRIVER_RES}${DRIVER_LIBS} -o \$(DESTDIR)\$(bindir)/clisp"
+else
+  echotab "\$(CC) \$(CPPFLAGS) \$(CFLAGS) \$(LDFLAGS) -DLISPLIBDIR='\"\$(lisplibdir)\"' -DLOCALEDIR='\"\$(localedir)\"' clisp.c${DRIVER_RES}${DRIVER_LIBS} -o \$(DESTDIR)\$(bindir)/clisp"
+fi
+if [ $HSYS = win32msvc ] ; then
+  echotab "\$(RM) \$(DESTDIR)\$(bindir)/clisp.ilk"
+  echotab "\$(RM) \$(DESTDIR)\$(bindir)/clisp.pdb"
+fi
+echotab "mkdir -p \$(DESTDIR)\$(elispdir)"
+for f in ${EMACS_FILES}; do
+  echotab "\$(INSTALL_DATA) ${SRCTOPDIR}emacs/$f \$(DESTDIR)\$(elispdir)/$f"
+done
+echotab "mkdir -p \$(DESTDIR)\$(vimdir)"
+for f in ${VIM_FILES}; do
+  echotab "\$(INSTALL_DATA) ${SRCTOPDIR}emacs/$f \$(DESTDIR)\$(vimdir)/$f"
+done
+echotab "mkdir -p \$(DESTDIR)\$(aclocaldir)"
+for f in ${ACLOCAL_FILES}; do
+  echotab "\$(INSTALL_DATA) ${SRCDIR}m4/$f \$(DESTDIR)\$(aclocaldir)/$f"
+done
+echol
+echol "install-man : ${manpages1html} ${manual_print} force"
+echotab "mkdir -p \$(DESTDIR)\$(prefix)"
+echotab "mkdir -p \$(DESTDIR)\$(exec_prefix)"
+echotab "mkdir -p \$(DESTDIR)\$(datarootdir)"
+echotab "mkdir -p \$(DESTDIR)\$(mandir)"
+echotab "mkdir -p \$(DESTDIR)\$(mandir)/man1"
+for f in ${MANPAGES}; do
+  echotab "\$(INSTALL_DATA) $f.1 \$(DESTDIR)\$(mandir)/man1/$f.1"
+done
+case "$fsstnd" in
+  gnu_ext)
+    echotab "mkdir -p \$(DESTDIR)\$(htmldir)"
+    echotab "mkdir -p \$(DESTDIR)\$(psdir)"
+    echotab "mkdir -p \$(DESTDIR)\$(pdfdir)"
+    for f in ${MANPAGES}; do
+      echotab "\$(INSTALL_DATA) $f.html \$(DESTDIR)\$(htmldir)/$f.html"
+      if test -n "$GROFF"; then
+        echotab "\$(INSTALL_DATA) $f.ps  \$(DESTDIR)\$(psdir)/$f.ps"
+        test -n "$PS2PDF" && \
+          echotab "\$(INSTALL_DATA) $f.pdf \$(DESTDIR)\$(pdfdir)/$f.pdf"
+      fi
+    done
+    ;;
+  *bsd)
+    echotab "mkdir -p \$(DESTDIR)\$(docdir)"
+    for f in ${MANPAGES}; do
+      echotab "\$(INSTALL_DATA) $f.html \$(DESTDIR)\$(docdir)/$f.html"
+    done
+    ;;
+esac
+echol
+echol "install-doc : \$(READMES) \$(MANUALS) ${manual_print} force"
+echotab "mkdir -p \$(DESTDIR)\$(prefix)"
+echotab "mkdir -p \$(DESTDIR)\$(exec_prefix)"
+echotab "mkdir -p \$(DESTDIR)\$(docdir)"
+echotab "\$(INSTALL_DATA) \$(READMES) \$(DESTDIR)\$(docdir)/"
+case "$fsstnd" in
+  *bsd)
+    echotab "\$(INSTALL_DATA) \$(MANUALS) ${manual_print} \$(DESTDIR)\$(docdir)/"
+    ;;
+  *)
+    echotab "mkdir -p \$(DESTDIR)\$(docdir)/doc"
+    echotab "\$(INSTALL_DATA) \$(MANUALS) ${manual_print} \$(DESTDIR)\$(docdir)/doc/"
+    ;;
+esac
+if [ ${HSYSOS} = cygwin ]; then
+  echotab "mkdir -p \$(DESTDIR)\$(docdir)/../Cygwin"
+  echotab "\$(INSTALL_DATA) cygwin.README \$(DESTDIR)\$(docdir)/../Cygwin/clisp-\$(VERSION).README"
+fi
+echol
+echol
+echol "installcheck : ${TESTSDIR} force"
+echotab "cd ${TESTSDIR} && \$(MAKE) LISP=\"\$(bindir)/clisp ${someflags}\""
+echol
+echol
+echol "uninstall : uninstall-bin uninstall-man"
+echodummyrule uninstall
+echol
+echol "uninstall-bin : force"
+echotab "\$(RMRF) \$(DESTDIR)\$(lisplibdir)"
+if [ ${HSYSOS} = cygwin ]; then
+  echotab "\$(RM) \$(DESTDIR)\$(docdir)/Cygwin/clisp-\$(VERSION).README"
+  echotab "\$(RM) \$(DESTDIR)\$(bindir)/clisp.exe"
+else
+  echotab "\$(RM) \$(DESTDIR)\$(bindir)/clisp"
+fi
+echotab "\$(RM) \$(DESTDIR)\$(bindir)/clisp-link"
+test -n "$USE_GETTEXT" && \
+  echotab "cd po && \$(MAKE) uninstall DESTDIR='\$(DESTDIR)' prefix='\$(prefix)' exec_prefix='\$(exec_prefix)'"
+echol
+echol "uninstall-man : force"
+for f in ${MANPAGES}; do
+  echotab "\$(RM) \$(DESTDIR)\$(mandir)/man1/$f.1"
+  case "$fsstnd" in
+    gnu_ext)
+      echotab "\$(RM) \$(DESTDIR)\$(htmldir)/$f.html"
+      echotab "\$(RM) \$(DESTDIR)\$(psdir)/$f.ps"
+      echotab "\$(RM) \$(DESTDIR)\$(pdfdir)/$f.pdf"
+      ;;
+  esac
+done
+echotab "\$(RMRF) \$(DESTDIR)\$(docdir)"
+for f in ${EMACS_FILES}; do
+  echotab "\$(RMRF) \$(DESTDIR)\$(elispdir)/$f*"
+done
+for f in ${VIM_FILES}; do
+  echotab "\$(RMRF) \$(DESTDIR)\$(vimdir)/$f"
+done
+for f in ${ACLOCAL_FILES}; do
+  echotab "\$(RMRF) \$(DESTDIR)\$(aclocaldir)/$f"
+done
+echol
+echol
 
 echo_dist_modules () {
   echotab "for module in '' \$(BASE_MODULES) \$(MODULES); do if test -n \"\$\$module\"; then \\"
