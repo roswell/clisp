@@ -63,10 +63,6 @@
   head of function bodies (for functions marked with
   the <literal>maygc</literal> pseudo-keyword).
 </simpara></listitem></varlistentry>
-<varlistentry><term><filename role="clisp-cvs">utils/deema.c</filename></term>
-<listitem><simpara>When &cpp; cannot handle empty macro arguments,
-  insert <literal>_EMA_</literal> instead.
-</simpara></listitem></varlistentry>
 <varlistentry><term><filename role="clisp-cvs">utils/ccmp2c.c</filename></term>
 <listitem><simpara>For the &new-clx; module only.
   Allows &cpp;-style preprocessing &before-e; &modprep; processing.

@@ -1,5 +1,13 @@
 2026-12-04  Bruno Haible  <bruno@clisp.org>
 
+	build: Assume a working 'sed' program.
+	* makemake.in (DEEMA): Use 'sed' always.
+	(UTILS): Don't add deema.
+	* utils/deema.c: Remove file.
+	* doc/impbyte.xml: Update.
+
+2026-12-04  Bruno Haible  <bruno@clisp.org>
+
 	build: Make "make install" work also on native Windows.
 	* makemake.in (PREFIX, EXEC_PREFIX, BINDIR, LIBDIR, INCLUDEDIR,
 	DATAROOTDIR, LOCALEDIR, DOCDIR, MANDIR, HTMLDIR, DVIDIR, PSDIR, PDFDIR,

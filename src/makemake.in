@@ -2160,12 +2160,7 @@ else
   XASMCCPAUX_FILTER=''
 fi
 if [ $CC_NEED_DEEMA = true ] ; then
-  if [ $HOS = unix ] ; then
-    echol "DEEMA = sed -e 's/, *)/,_EMA_)/g' -e 's/, *,/,_EMA_,/g'"
-  else
-    echol "DEEMA = deema"
-    XDECL_DEPENDENCIES="${XDECL_DEPENDENCIES} deema${HEXE}"
-  fi
+  echol "DEEMA = sed -e 's/, *)/,_EMA_)/g' -e 's/, *,/,_EMA_,/g'"
   XDECL_FILTER="${XDECL_FILTER} | \$(DEEMA)"
 fi
 
@@ -2283,7 +2278,6 @@ test $NEED_CCPAUX = true && UTILS=$UTILS' ccpaux'
 UTILS=$UTILS' comment5'
 UTILS=$UTILS' gctrigger'
 UTILS=$UTILS' varbrace'
-test $CC_NEED_DEEMA = true -a $HOS != unix && UTILS=$UTILS' deema'
 UTILS=$UTILS' txt2c'
 UTILS=$UTILS' ccmp2c' # needed by clx module
 LUTILS='modprep'
