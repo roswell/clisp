@@ -686,7 +686,6 @@ localedir_c_make
 localedir_c
 POSUB
 INTLLIBS
-INTL_MACOSX_LIBS
 DESIRED_LINGUAS
 XGETTEXT_EXTRA_OPTIONS
 MSGMERGE_FOR_MSGFMT_OPTION
@@ -1090,6 +1089,12 @@ GL_COND_OBJ_SETSOCKOPT_FALSE
 GL_COND_OBJ_SETSOCKOPT_TRUE
 GL_COND_OBJ_SETLOCALE_LOCK_FALSE
 GL_COND_OBJ_SETLOCALE_LOCK_TRUE
+GL_COND_OBJ_SETLOCALE_FIXES_FALSE
+GL_COND_OBJ_SETLOCALE_FIXES_TRUE
+GL_COND_OBJ_SETLOCALE_FALSE
+GL_COND_OBJ_SETLOCALE_TRUE
+LIB_SETLOCALE
+SETLOCALE_LIB
 GL_COND_OBJ_SETENV_FALSE
 GL_COND_OBJ_SETENV_TRUE
 GL_COND_OBJ_SERVENT_FALSE
@@ -1416,22 +1421,14 @@ LIBTHREAD
 LIBSTDTHREAD
 GL_COND_OBJ_LOCALTIME_FALSE
 GL_COND_OBJ_LOCALTIME_TRUE
+GL_COND_OBJ_LOCALENAME_UNSAFE_LIMITED_FALSE
+GL_COND_OBJ_LOCALENAME_UNSAFE_LIMITED_TRUE
+INTL_MACOSX_LIBS
 GL_COND_OBJ_LOCALECONV_FALSE
 GL_COND_OBJ_LOCALECONV_TRUE
-GL_GNULIB_LOCALENAME_UNSAFE
-GL_GNULIB_GETLOCALENAME_L_UNSAFE
-GL_GNULIB_GETLOCALENAME_L
-GL_GNULIB_FREELOCALE
-GL_GNULIB_DUPLOCALE
-GL_GNULIB_NEWLOCALE
-GL_GNULIB_SETLOCALE_NULL
-GL_GNULIB_SETLOCALE
-GL_GNULIB_LOCALECONV
 NEXT_AS_FIRST_DIRECTIVE_LOCALE_H
 NEXT_LOCALE_H
 HAVE_WINDOWS_LOCALE_T
-HAVE_LOCALE_T
-HAVE_XLOCALE_H
 NEXT_AS_FIRST_DIRECTIVE_STDDEF_H
 NEXT_STDDEF_H
 HAVE_C_UNREACHABLE
@@ -1439,18 +1436,6 @@ HAVE_MAX_ALIGN_T
 REPLACE_NULL
 STDDEF_NOT_IDEMPOTENT
 NULLPTR_T_NEEDS_STDDEF
-LOCALENAME_ENHANCE_LOCALE_FUNCS
-REPLACE_STRUCT_LCONV
-REPLACE_GETLOCALENAME_L
-REPLACE_FREELOCALE
-REPLACE_DUPLOCALE
-REPLACE_NEWLOCALE
-REPLACE_SETLOCALE
-REPLACE_LOCALECONV
-HAVE_GETLOCALENAME_L
-HAVE_FREELOCALE
-HAVE_DUPLOCALE
-HAVE_NEWLOCALE
 LOCALCHARSET_TESTS_ENVIRONMENT
 GL_COND_OBJ_LISTEN_FALSE
 GL_COND_OBJ_LISTEN_TRUE
@@ -1902,12 +1887,6 @@ HOST_CPU_C_ABI
 HOST_CPU
 LIB_HARD_LOCALE
 HARD_LOCALE_LIB
-LIB_SETLOCALE_NULL
-SETLOCALE_NULL_LIB
-LIB_SCHED_YIELD
-SCHED_YIELD_LIB
-LIBPMULTITHREAD
-LIBPTHREAD
 GNULIB_LOCALEDIR_c_make
 GNULIB_LOCALEDIR_c
 GNULIB_LOCALEDIR
@@ -1940,6 +1919,38 @@ GL_COND_OBJ_GETPEERNAME_FALSE
 GL_COND_OBJ_GETPEERNAME_TRUE
 GL_COND_OBJ_GETPAGESIZE_FALSE
 GL_COND_OBJ_GETPAGESIZE_TRUE
+GL_COND_OBJ_GETLOCALENAME_L_UNSAFE_LIMITED_FALSE
+GL_COND_OBJ_GETLOCALENAME_L_UNSAFE_LIMITED_TRUE
+GL_GNULIB_LOCALENAME_UNSAFE
+GL_GNULIB_GETLOCALENAME_L_UNSAFE
+GL_GNULIB_GETLOCALENAME_L
+GL_GNULIB_FREELOCALE
+GL_GNULIB_DUPLOCALE
+GL_GNULIB_NEWLOCALE
+GL_GNULIB_SETLOCALE_NULL
+GL_GNULIB_SETLOCALE
+GL_GNULIB_LOCALECONV
+HAVE_LOCALE_T
+HAVE_XLOCALE_H
+GETLOCALENAME_L_LIB
+LIB_SETLOCALE_NULL
+SETLOCALE_NULL_LIB
+LIB_SCHED_YIELD
+SCHED_YIELD_LIB
+LIBPMULTITHREAD
+LIBPTHREAD
+LOCALENAME_ENHANCE_LOCALE_FUNCS
+REPLACE_STRUCT_LCONV
+REPLACE_GETLOCALENAME_L
+REPLACE_FREELOCALE
+REPLACE_DUPLOCALE
+REPLACE_NEWLOCALE
+REPLACE_SETLOCALE
+REPLACE_LOCALECONV
+HAVE_GETLOCALENAME_L
+HAVE_FREELOCALE
+HAVE_DUPLOCALE
+HAVE_NEWLOCALE
 GL_COND_OBJ_GETLOADAVG_FALSE
 GL_COND_OBJ_GETLOADAVG_TRUE
 GETLOADAVG_LIBS
@@ -5288,16 +5299,17 @@ as_fn_append ac_func_c_list " getdate HAVE_GETDATE"
 as_fn_append ac_header_c_list " netdb.h netdb_h HAVE_NETDB_H"
 as_fn_append ac_func_c_list " getdtablesize HAVE_GETDTABLESIZE"
 as_fn_append ac_header_c_list " sys/param.h sys_param_h HAVE_SYS_PARAM_H"
+as_fn_append ac_header_c_list " threads.h threads_h HAVE_THREADS_H"
+as_fn_append ac_func_c_list " getlocalename_l HAVE_GETLOCALENAME_L"
+as_fn_append ac_header_c_list " langinfo.h langinfo_h HAVE_LANGINFO_H"
 as_fn_append ac_header_c_list " sys/time.h sys_time_h HAVE_SYS_TIME_H"
 as_fn_append ac_func_c_list " gettimeofday HAVE_GETTIMEOFDAY"
-as_fn_append ac_header_c_list " threads.h threads_h HAVE_THREADS_H"
 as_fn_append ac_header_c_list " netinet/in.h netinet_in_h HAVE_NETINET_IN_H"
 as_fn_append ac_header_c_list " limits.h limits_h HAVE_LIMITS_H"
 as_fn_append ac_func_c_list " isblank HAVE_ISBLANK"
 as_fn_append ac_func_c_list " iswcntrl HAVE_ISWCNTRL"
 as_fn_append ac_header_c_list " crtdefs.h crtdefs_h HAVE_CRTDEFS_H"
 as_fn_append ac_header_c_list " wctype.h wctype_h HAVE_WCTYPE_H"
-as_fn_append ac_header_c_list " langinfo.h langinfo_h HAVE_LANGINFO_H"
 as_fn_append ac_func_c_list " readlink HAVE_READLINK"
 as_fn_append ac_func_c_list " lstat HAVE_LSTAT"
 as_fn_append ac_header_c_list " math.h math_h HAVE_MATH_H"
@@ -9219,6 +9231,8 @@ esac
   # Code from module gethostname:
   # Code from module getline:
   # Code from module getloadavg:
+  # Code from module getlocalename_l-unsafe:
+  # Code from module getlocalename_l-unsafe-limited:
   # Code from module getpagesize:
   # Code from module getpeername:
   # Code from module getrandom:
@@ -9230,6 +9244,7 @@ esac
   # Code from module glibc-internal/dynarray:
   # Code from module gnu-make:
   # Code from module gnulib-i18n:
+  # Code from module gperf:
   # Code from module hard-locale:
   # Code from module havelib:
   # Code from module host-cpu-c-abi:
@@ -9265,6 +9280,10 @@ esac
   # Code from module locale-h:
   # Code from module localeconv:
   # Code from module localeinfo:
+  # Code from module localename:
+  # Code from module localename-environ:
+  # Code from module localename-unsafe:
+  # Code from module localename-unsafe-limited:
   # Code from module localtime:
   # Code from module lock:
   # Code from module lstat:
@@ -9332,6 +9351,8 @@ esac
   # Code from module sendto:
   # Code from module servent:
   # Code from module setenv:
+  # Code from module setlocale:
+  # Code from module setlocale-fixes:
   # Code from module setlocale-null:
   # Code from module setlocale-null-unlocked:
   # Code from module setsockopt:
@@ -9352,6 +9373,7 @@ esac
   # Code from module std-gnu11:
   # Code from module stdbit-h:
   # Code from module stdc_memreverse8u:
+  # Code from module stdc_rotate_left:
   # Code from module stdckdint-h:
   # Code from module stdcountof-h:
   # Code from module stddef-h:
@@ -9393,6 +9415,7 @@ esac
   # Code from module sys_utsname-h:
   # Code from module sys_wait-h:
   # Code from module tempname:
+  # Code from module thread-optim:
   # Code from module threadlib:
 
 
@@ -25819,245 +25842,18 @@ fi
 printf '%s\n' "#define HAVE_DECL_GETLINE $ac_have_decl" >>confdefs.h
 
 
-    HAVE_GETRANDOM=1;
-  REPLACE_GETRANDOM=0;
-
-
-
-  GL_GNULIB_GETRANDOM=0
-
-
-
-
-
-
-
-
-
-    HAVE_GETTIMEOFDAY=1;
-  HAVE_STRUCT_TIMEVAL=1;
-  HAVE_SYS_TIME_H=1;
-  REPLACE_GETTIMEOFDAY=0;
-  REPLACE_STRUCT_TIMEVAL=0;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-     if test $gl_cv_have_include_next = yes; then
-       gl_cv_next_sys_time_h='<'sys/time.h'>'
-     else
-       { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking absolute name of <sys/time.h>" >&5
-printf %s "checking absolute name of <sys/time.h>... " >&6; }
-if test ${gl_cv_next_sys_time_h+y}
-then :
-  printf %s "(cached) " >&6
-else case e in #(
-  e)
-             if test $ac_cv_header_sys_time_h = yes; then
-
-
-
-
-  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
-/* end confdefs.h.  */
-#include <sys/time.h>
-_ACEOF
-                case "$host_os" in
-    aix*) gl_absname_cpp="$ac_cpp -C" ;;
-    *)    gl_absname_cpp="$ac_cpp" ;;
-  esac
-
-  case "$host_os" in
-    mingw* | windows*)
-                                          gl_dirsep_regex='[/\\]'
-      ;;
-    *)
-      gl_dirsep_regex='\/'
-      ;;
-  esac
-      gl_make_literal_regex_sed='s,[]$^\\.*/[],\\&,g'
-  gl_header_literal_regex=`echo 'sys/time.h' \
-                           | sed -e "$gl_make_literal_regex_sed"`
-  gl_absolute_header_sed="/${gl_dirsep_regex}${gl_header_literal_regex}/"'{
-      s/.*"\(.*'"${gl_dirsep_regex}${gl_header_literal_regex}"'\)".*/\1/
-      s|^/[^/]|//&|
-      p
-      q
-    }'
-
-        gl_cv_absolute_sys_time_h=`(eval "$gl_absname_cpp conftest.$ac_ext") 2>&5 |
-  sed -n "$gl_absolute_header_sed"`
-
-          gl_header=$gl_cv_absolute_sys_time_h
-          gl_cv_next_sys_time_h='"'$gl_header'"'
-          else
-               gl_cv_next_sys_time_h='<'sys/time.h'>'
-             fi
-
-          ;;
-esac
-fi
-{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $gl_cv_next_sys_time_h" >&5
-printf '%s\n' "$gl_cv_next_sys_time_h" >&6; }
-     fi
-     NEXT_SYS_TIME_H=$gl_cv_next_sys_time_h
-
-     if test $gl_cv_have_include_next = yes || test $gl_cv_have_include_next = buggy; then
-       # INCLUDE_NEXT_AS_FIRST_DIRECTIVE='include_next'
-       gl_next_as_first_directive='<'sys/time.h'>'
-     else
-       # INCLUDE_NEXT_AS_FIRST_DIRECTIVE='include'
-       gl_next_as_first_directive=$gl_cv_next_sys_time_h
-     fi
-     NEXT_AS_FIRST_DIRECTIVE_SYS_TIME_H=$gl_next_as_first_directive
-
-
-
-
-
-  if test $ac_cv_header_sys_time_h != yes; then
-    HAVE_SYS_TIME_H=0
-  fi
-
-
-
-
-
-  if test $ac_cv_header_sys_socket_h != yes; then
-                    ac_fn_c_check_header_compile "$LINENO" "winsock2.h" "ac_cv_header_winsock2_h" "$ac_includes_default"
-if test "x$ac_cv_header_winsock2_h" = xyes
-then :
-  printf '%s\n' "#define HAVE_WINSOCK2_H 1" >>confdefs.h
-
-fi
-
-  fi
-  if test "$ac_cv_header_winsock2_h" = yes; then
-    HAVE_WINSOCK2_H=1
-    UNISTD_H_HAVE_WINSOCK2_H=1
-    SYS_IOCTL_H_HAVE_WINSOCK2_H=1
-  else
-    HAVE_WINSOCK2_H=0
-  fi
-
-
-  { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for struct timeval" >&5
-printf %s "checking for struct timeval... " >&6; }
-if test ${gl_cv_sys_struct_timeval+y}
-then :
-  printf %s "(cached) " >&6
-else case e in #(
-  e) cat confdefs.h - <<_ACEOF >conftest.$ac_ext
-/* end confdefs.h.  */
-#if HAVE_SYS_TIME_H
-             #include <sys/time.h>
-            #endif
-            #include <time.h>
-            #if HAVE_WINSOCK2_H
-            # include <winsock2.h>
-            #endif
-
-int
-main (void)
-{
-static struct timeval x; x.tv_sec = x.tv_usec;
-  ;
-  return 0;
-}
-_ACEOF
-if ac_fn_c_try_compile "$LINENO"
-then :
-  gl_cv_sys_struct_timeval=yes
-else case e in #(
-  e) gl_cv_sys_struct_timeval=no ;;
-esac
-fi
-rm -f core conftest.err conftest.$ac_objext conftest.beam conftest.$ac_ext
-     ;;
-esac
-fi
-{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $gl_cv_sys_struct_timeval" >&5
-printf '%s\n' "$gl_cv_sys_struct_timeval" >&6; }
-  if test $gl_cv_sys_struct_timeval != yes; then
-    HAVE_STRUCT_TIMEVAL=0
-  else
-                            { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for wide-enough struct timeval.tv_sec member" >&5
-printf %s "checking for wide-enough struct timeval.tv_sec member... " >&6; }
-if test ${gl_cv_sys_struct_timeval_tv_sec+y}
-then :
-  printf %s "(cached) " >&6
-else case e in #(
-  e) cat confdefs.h - <<_ACEOF >conftest.$ac_ext
-/* end confdefs.h.  */
-#if HAVE_SYS_TIME_H
-               #include <sys/time.h>
-              #endif
-              #include <time.h>
-              #if HAVE_WINSOCK2_H
-              # include <winsock2.h>
-              #endif
-
-int
-main (void)
-{
-static struct timeval x;
-              typedef int verify_tv_sec_type[
-                sizeof (time_t) <= sizeof x.tv_sec ? 1 : -1
-              ];
-
-  ;
-  return 0;
-}
-_ACEOF
-if ac_fn_c_try_compile "$LINENO"
-then :
-  gl_cv_sys_struct_timeval_tv_sec=yes
-else case e in #(
-  e) gl_cv_sys_struct_timeval_tv_sec=no ;;
-esac
-fi
-rm -f core conftest.err conftest.$ac_objext conftest.beam conftest.$ac_ext
-       ;;
-esac
-fi
-{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $gl_cv_sys_struct_timeval_tv_sec" >&5
-printf '%s\n' "$gl_cv_sys_struct_timeval_tv_sec" >&6; }
-    if test $gl_cv_sys_struct_timeval_tv_sec != yes; then
-      REPLACE_STRUCT_TIMEVAL=1
-    fi
-  fi
-
-
-
-
-
-
-
-
-  GL_GNULIB_GETTIMEOFDAY=0
-
-
-
-
-  gl_sed_double_backslashes='s/\\/\\\\/g'
-  gl_sed_escape_doublequotes='s/"/\\"/g'
-  gl_sed_escape_for_make_1="s,\\([ \"&'();<>\\\\\`|]\\),\\\\\\1,g"
-  gl_sed_escape_for_make_2='s,\$,\\$$,g'
-      case `echo r | tr -d '\r'` in
-    '') gl_tr_cr='\015' ;;
-    *)  gl_tr_cr='\r' ;;
-  esac
+    HAVE_NEWLOCALE=1;
+  HAVE_DUPLOCALE=1;
+  HAVE_FREELOCALE=1;
+  HAVE_GETLOCALENAME_L=1;
+  REPLACE_LOCALECONV=0;
+  REPLACE_SETLOCALE=0;
+  REPLACE_NEWLOCALE=0;
+  REPLACE_DUPLOCALE=0;
+  REPLACE_FREELOCALE=0;
+  REPLACE_GETLOCALENAME_L=0;
+  REPLACE_STRUCT_LCONV=0;
+  LOCALENAME_ENHANCE_LOCALE_FUNCS=0;
 
 
 
@@ -26116,8 +25912,8 @@ rm -f core conftest.err conftest.$ac_objext conftest.beam \
         LIBS="$saved_LIBS"
         test $gl_pthread_api = yes && break
       done
-      echo "$as_me:26119: gl_pthread_api=$gl_pthread_api" >&5
-      echo "$as_me:26120: LIBPTHREAD=$LIBPTHREAD" >&5
+      echo "$as_me:25915: gl_pthread_api=$gl_pthread_api" >&5
+      echo "$as_me:25916: LIBPTHREAD=$LIBPTHREAD" >&5
 
       gl_pthread_in_glibc=no
       # On Linux with glibc >= 2.34, libc contains the fully functional
@@ -26146,7 +25942,7 @@ rm -rf conftest*
   *) :
      ;;
 esac
-      echo "$as_me:26149: gl_pthread_in_glibc=$gl_pthread_in_glibc" >&5
+      echo "$as_me:25945: gl_pthread_in_glibc=$gl_pthread_in_glibc" >&5
 
       # Test for libpthread by looking for pthread_kill.
       if test $gl_pthread_api = yes && test -z "$LIBPTHREAD"
@@ -26398,7 +26194,7 @@ fi
 fi
 
 fi
-      echo "$as_me:26401: LIBPMULTITHREAD=$LIBPMULTITHREAD" >&5
+      echo "$as_me:26197: LIBPMULTITHREAD=$LIBPMULTITHREAD" >&5
 
 fi
     { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking whether POSIX threads API is available" >&5
@@ -26802,6 +26598,758 @@ esac
 
     LIB_SETLOCALE_NULL="$SETLOCALE_NULL_LIB"
 
+
+
+
+
+
+
+  if test $ac_cv_func_getlocalename_l = yes; then
+
+    { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking whether getlocalename_l works" >&5
+printf %s "checking whether getlocalename_l works... " >&6; }
+if test ${gl_cv_func_getlocalename_l_works+y}
+then :
+  printf %s "(cached) " >&6
+else case e in #(
+  e) if test "$cross_compiling" = yes
+then :
+  case "$host_os" in
+            cygwin*) # Guess no on Cygwin.
+              gl_cv_func_getlocalename_l_works="guessing no" ;;
+            haiku*)  # Guess no on Haiku.
+              gl_cv_func_getlocalename_l_works="guessing no" ;;
+            *)       # Guess yes otherwise.
+              gl_cv_func_getlocalename_l_works="guessing yes" ;;
+          esac
+
+else case e in #(
+  e) cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+/* end confdefs.h.  */
+
+#include <locale.h>
+#include <string.h>
+int main ()
+{
+  int result = 0;
+  /* Check against the Cygwin bug.  */
+  {
+    const char *ret = getlocalename_l (LC_COLLATE, LC_GLOBAL_LOCALE);
+    if (strlen (ret) == 0)
+      result |= 1;
+  }
+  /* Check against the Haiku oddity.  */
+  {
+    const char *ret =
+      getlocalename_l (LC_COLLATE, newlocale (LC_ALL_MASK, "C", NULL));
+    if (strcmp (ret, "C") != 0)
+      result |= 2;
+  }
+  return result;
+}
+_ACEOF
+if ac_fn_c_try_run "$LINENO"
+then :
+  gl_cv_func_getlocalename_l_works=yes
+else case e in #(
+  e) gl_cv_func_getlocalename_l_works=no ;;
+esac
+fi
+rm -f core *.core core.conftest.* gmon.out bb.out conftest$ac_exeext \
+  conftest.$ac_objext conftest.beam conftest.$ac_ext ;;
+esac
+fi
+
+       ;;
+esac
+fi
+{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $gl_cv_func_getlocalename_l_works" >&5
+printf '%s\n' "$gl_cv_func_getlocalename_l_works" >&6; }
+    case "$gl_cv_func_getlocalename_l_works" in
+      *yes) ;;
+      *) REPLACE_GETLOCALENAME_L=1 ;;
+    esac
+  else
+    HAVE_GETLOCALENAME_L=0
+  fi
+  if test $HAVE_GETLOCALENAME_L = 0 || test $REPLACE_GETLOCALENAME_L = 1; then
+    GETLOCALENAME_L_LIB="$SETLOCALE_NULL_LIB"
+  else
+    GETLOCALENAME_L_LIB=
+  fi
+
+
+
+
+
+        { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking whether locale.h defines locale_t" >&5
+printf %s "checking whether locale.h defines locale_t... " >&6; }
+if test ${gl_cv_header_locale_has_locale_t+y}
+then :
+  printf %s "(cached) " >&6
+else case e in #(
+  e) cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+/* end confdefs.h.  */
+#include <locale.h>
+            locale_t x;
+int
+main (void)
+{
+
+  ;
+  return 0;
+}
+_ACEOF
+if ac_fn_c_try_compile "$LINENO"
+then :
+  gl_cv_header_locale_has_locale_t=yes
+else case e in #(
+  e) gl_cv_header_locale_has_locale_t=no ;;
+esac
+fi
+rm -f core conftest.err conftest.$ac_objext conftest.beam conftest.$ac_ext
+     ;;
+esac
+fi
+{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $gl_cv_header_locale_has_locale_t" >&5
+printf '%s\n' "$gl_cv_header_locale_has_locale_t" >&6; }
+
+
+  if test $ac_cv_header_xlocale_h = yes; then
+    HAVE_XLOCALE_H=1
+    if test $gl_cv_header_locale_has_locale_t = yes; then
+      gl_cv_header_locale_h_needs_xlocale_h=no
+    else
+      gl_cv_header_locale_h_needs_xlocale_h=yes
+    fi
+    HAVE_LOCALE_T=1
+  else
+    HAVE_XLOCALE_H=0
+    gl_cv_header_locale_h_needs_xlocale_h=no
+    if test $gl_cv_header_locale_has_locale_t = yes; then
+      HAVE_LOCALE_T=1
+    else
+      HAVE_LOCALE_T=0
+    fi
+  fi
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for uselocale" >&5
+printf %s "checking for uselocale... " >&6; }
+if test ${gl_cv_onwards_func_uselocale+y}
+then :
+  printf %s "(cached) " >&6
+else case e in #(
+  e)
+  exec 9>&6 6>/dev/null
+
+       case "$host_os" in
+
+         linux*-android*)
+           ac_fn_check_decl "$LINENO" "uselocale" "ac_cv_have_decl_uselocale" "#include <locale.h>
+" "$ac_c_undeclared_builtin_options$ac_c_future_darwin_options" "CFLAGS"
+if test "x$ac_cv_have_decl_uselocale" = xyes
+then :
+
+fi
+           if test $ac_cv_have_decl_uselocale = yes; then
+             ac_fn_c_check_func "$LINENO" "uselocale" "ac_cv_func_uselocale"
+if test "x$ac_cv_func_uselocale" = xyes
+then :
+
+fi
+
+             if test $ac_cv_func_uselocale = yes; then
+               gl_cv_onwards_func_uselocale=yes
+             else
+                                                            gl_cv_onwards_func_uselocale='future OS version'
+             fi
+           else
+             gl_cv_onwards_func_uselocale='future OS version'
+           fi
+           ;;
+
+
+         *)
+           ac_fn_c_check_func "$LINENO" "uselocale" "ac_cv_func_uselocale"
+if test "x$ac_cv_func_uselocale" = xyes
+then :
+
+fi
+
+           gl_cv_onwards_func_uselocale=$ac_cv_func_uselocale
+           ;;
+
+       esac
+
+  exec 6>&9 9>&-
+
+     ;;
+esac
+fi
+{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $gl_cv_onwards_func_uselocale" >&5
+printf '%s\n' "$gl_cv_onwards_func_uselocale" >&6; }
+
+  case "$gl_cv_onwards_func_uselocale" in
+    future*) ac_cv_func_uselocale=no ;;
+    *)       ac_cv_func_uselocale=$gl_cv_onwards_func_uselocale ;;
+  esac
+  if test $ac_cv_func_uselocale = yes; then
+
+printf '%s\n' "#define HAVE_USELOCALE 1" >>confdefs.h
+
+  fi
+
+
+
+          if test $ac_cv_func_uselocale = yes; then
+
+    { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking whether uselocale works" >&5
+printf %s "checking whether uselocale works... " >&6; }
+if test ${gt_cv_func_uselocale_works+y}
+then :
+  printf %s "(cached) " >&6
+else case e in #(
+  e) if test "$cross_compiling" = yes
+then :
+  # Guess no on AIX and z/OS, yes otherwise.
+          case "$host_os" in
+            aix* | openedition*) gt_cv_func_uselocale_works="guessing no" ;;
+            *)                   gt_cv_func_uselocale_works="guessing yes" ;;
+          esac
+
+else case e in #(
+  e) cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+/* end confdefs.h.  */
+
+#include <locale.h>
+#if HAVE_XLOCALE_H
+# include <xlocale.h>
+#endif
+locale_t loc1;
+int main ()
+{
+  uselocale (NULL);
+  setlocale (LC_ALL, "en_US.UTF-8");
+  return 0;
+}
+_ACEOF
+if ac_fn_c_try_run "$LINENO"
+then :
+  gt_cv_func_uselocale_works=yes
+else case e in #(
+  e) gt_cv_func_uselocale_works=no ;;
+esac
+fi
+rm -f core *.core core.conftest.* gmon.out bb.out conftest$ac_exeext \
+  conftest.$ac_objext conftest.beam conftest.$ac_ext ;;
+esac
+fi
+
+       ;;
+esac
+fi
+{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $gt_cv_func_uselocale_works" >&5
+printf '%s\n' "$gt_cv_func_uselocale_works" >&6; }
+  else
+    gt_cv_func_uselocale_works=no
+  fi
+  case "$gt_cv_func_uselocale_works" in
+    *yes)
+      gt_working_uselocale=yes
+
+printf '%s\n' "#define HAVE_WORKING_USELOCALE 1" >>confdefs.h
+
+      ;;
+    *)
+      gt_working_uselocale=no
+      ;;
+  esac
+
+
+                                      case "$gt_cv_func_uselocale_works" in
+    *yes)
+
+      { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for fake locale system (OpenBSD, Android)" >&5
+printf %s "checking for fake locale system (OpenBSD, Android)... " >&6; }
+if test ${gt_cv_locale_fake+y}
+then :
+  printf %s "(cached) " >&6
+else case e in #(
+  e) case "$host_os" in
+           *-android*) gt_cv_locale_fake=yes ;;
+           *)
+             if test "$cross_compiling" = yes
+then :
+                  case "$host_os" in
+                  openbsd*) gt_cv_locale_fake="guessing yes" ;;
+                  *)        gt_cv_locale_fake="guessing no" ;;
+                esac
+
+else case e in #(
+  e) cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+/* end confdefs.h.  */
+
+#include <locale.h>
+#if HAVE_XLOCALE_H
+# include <xlocale.h>
+#endif
+int main ()
+{
+  locale_t loc1, loc2;
+  if (setlocale (LC_ALL, "de_DE.UTF-8") == NULL) return 1;
+  if (setlocale (LC_ALL, "fr_FR.UTF-8") == NULL) return 1;
+  loc1 = newlocale (LC_ALL_MASK, "de_DE.UTF-8", (locale_t)0);
+  loc2 = newlocale (LC_ALL_MASK, "fr_FR.UTF-8", (locale_t)0);
+  return !(loc1 == loc2);
+}
+_ACEOF
+if ac_fn_c_try_run "$LINENO"
+then :
+  gt_cv_locale_fake=yes
+else case e in #(
+  e) gt_cv_locale_fake=no ;;
+esac
+fi
+rm -f core *.core core.conftest.* gmon.out bb.out conftest$ac_exeext \
+  conftest.$ac_objext conftest.beam conftest.$ac_ext ;;
+esac
+fi
+
+             ;;
+         esac
+         ;;
+esac
+fi
+{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $gt_cv_locale_fake" >&5
+printf '%s\n' "$gt_cv_locale_fake" >&6; }
+      ;;
+    *) gt_cv_locale_fake=no ;;
+  esac
+  case "$gt_cv_locale_fake" in
+    *yes)
+      gt_fake_locales=yes
+
+printf '%s\n' "#define HAVE_FAKE_LOCALES 1" >>confdefs.h
+
+      ;;
+    *)
+      gt_fake_locales=no
+      ;;
+  esac
+
+    case "$gt_cv_func_uselocale_works" in
+    *yes)
+      { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for Solaris 11.4 locale system" >&5
+printf %s "checking for Solaris 11.4 locale system... " >&6; }
+if test ${gt_cv_locale_solaris114+y}
+then :
+  printf %s "(cached) " >&6
+else case e in #(
+  e) case "$host_os" in
+           solaris*)
+                                                                                           cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+/* end confdefs.h.  */
+
+                  #include <locale.h>
+                  struct _LC_locale_t *x;
+                  locale_t y;
+
+int
+main (void)
+{
+*y = x;
+  ;
+  return 0;
+}
+_ACEOF
+if ac_fn_c_try_compile "$LINENO"
+then :
+  gt_cv_locale_solaris114=yes
+else case e in #(
+  e) gt_cv_locale_solaris114=no ;;
+esac
+fi
+rm -f core conftest.err conftest.$ac_objext conftest.beam conftest.$ac_ext
+             ;;
+           *) gt_cv_locale_solaris114=no ;;
+         esac
+         ;;
+esac
+fi
+{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $gt_cv_locale_solaris114" >&5
+printf '%s\n' "$gt_cv_locale_solaris114" >&6; }
+      ;;
+    *) gt_cv_locale_solaris114=no ;;
+  esac
+  if test $gt_cv_locale_solaris114 = yes; then
+
+printf '%s\n' "#define HAVE_SOLARIS114_LOCALES 1" >>confdefs.h
+
+  fi
+
+                    gt_nameless_locales=$gt_fake_locales
+  case "$host_os" in
+        aix*)
+      gt_nameless_locales=yes
+                  { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for AIX locales with LC_MESSAGES name" >&5
+printf %s "checking for AIX locales with LC_MESSAGES name... " >&6; }
+if test ${gt_cv_locale_aix72+y}
+then :
+  printf %s "(cached) " >&6
+else case e in #(
+  e) cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+/* end confdefs.h.  */
+
+              #include <locale.h>
+              /* Include <sys/localedef.h>, which defines __locale_t.  */
+              #include <stdlib.h>
+              locale_t x;
+
+int
+main (void)
+{
+return ((__locale_t) x)->locale_name[0];
+  ;
+  return 0;
+}
+_ACEOF
+if ac_fn_c_try_compile "$LINENO"
+then :
+  gt_cv_locale_aix72=yes
+else case e in #(
+  e) gt_cv_locale_aix72=no ;;
+esac
+fi
+rm -f core conftest.err conftest.$ac_objext conftest.beam conftest.$ac_ext
+         ;;
+esac
+fi
+{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $gt_cv_locale_aix72" >&5
+printf '%s\n' "$gt_cv_locale_aix72" >&6; }
+      if test $gt_cv_locale_aix72 = yes; then
+
+printf '%s\n' "#define HAVE_AIX72_LOCALES 1" >>confdefs.h
+
+      fi
+      ;;
+  esac
+  if test $gt_nameless_locales = yes; then
+
+printf '%s\n' "#define HAVE_NAMELESS_LOCALES 1" >>confdefs.h
+
+  fi
+
+              if test $gt_working_uselocale = yes && test $gt_fake_locales = no; then
+    gt_good_uselocale=yes
+
+printf '%s\n' "#define HAVE_GOOD_USELOCALE 1" >>confdefs.h
+
+  else
+    gt_good_uselocale=no
+  fi
+
+            if test $gt_working_uselocale = yes && test $gt_nameless_locales = yes; then
+    gt_localename_enhances_locale_funcs=yes
+    LOCALENAME_ENHANCE_LOCALE_FUNCS=1
+
+printf '%s\n' "#define LOCALENAME_ENHANCE_LOCALE_FUNCS 1" >>confdefs.h
+
+  else
+    gt_localename_enhances_locale_funcs=no
+  fi
+
+
+
+
+  GL_GNULIB_LOCALECONV=0
+
+
+
+  GL_GNULIB_SETLOCALE=0
+
+
+
+  GL_GNULIB_SETLOCALE_NULL=0
+
+
+
+  GL_GNULIB_NEWLOCALE=0
+
+
+
+  GL_GNULIB_DUPLOCALE=0
+
+
+
+  GL_GNULIB_FREELOCALE=0
+
+
+
+  GL_GNULIB_GETLOCALENAME_L=0
+
+
+
+  GL_GNULIB_GETLOCALENAME_L_UNSAFE=0
+
+
+
+  GL_GNULIB_LOCALENAME_UNSAFE=0
+
+
+
+
+    HAVE_GETRANDOM=1;
+  REPLACE_GETRANDOM=0;
+
+
+
+  GL_GNULIB_GETRANDOM=0
+
+
+
+
+
+
+
+
+
+    HAVE_GETTIMEOFDAY=1;
+  HAVE_STRUCT_TIMEVAL=1;
+  HAVE_SYS_TIME_H=1;
+  REPLACE_GETTIMEOFDAY=0;
+  REPLACE_STRUCT_TIMEVAL=0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+     if test $gl_cv_have_include_next = yes; then
+       gl_cv_next_sys_time_h='<'sys/time.h'>'
+     else
+       { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking absolute name of <sys/time.h>" >&5
+printf %s "checking absolute name of <sys/time.h>... " >&6; }
+if test ${gl_cv_next_sys_time_h+y}
+then :
+  printf %s "(cached) " >&6
+else case e in #(
+  e)
+             if test $ac_cv_header_sys_time_h = yes; then
+
+
+
+
+  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+/* end confdefs.h.  */
+#include <sys/time.h>
+_ACEOF
+                case "$host_os" in
+    aix*) gl_absname_cpp="$ac_cpp -C" ;;
+    *)    gl_absname_cpp="$ac_cpp" ;;
+  esac
+
+  case "$host_os" in
+    mingw* | windows*)
+                                          gl_dirsep_regex='[/\\]'
+      ;;
+    *)
+      gl_dirsep_regex='\/'
+      ;;
+  esac
+      gl_make_literal_regex_sed='s,[]$^\\.*/[],\\&,g'
+  gl_header_literal_regex=`echo 'sys/time.h' \
+                           | sed -e "$gl_make_literal_regex_sed"`
+  gl_absolute_header_sed="/${gl_dirsep_regex}${gl_header_literal_regex}/"'{
+      s/.*"\(.*'"${gl_dirsep_regex}${gl_header_literal_regex}"'\)".*/\1/
+      s|^/[^/]|//&|
+      p
+      q
+    }'
+
+        gl_cv_absolute_sys_time_h=`(eval "$gl_absname_cpp conftest.$ac_ext") 2>&5 |
+  sed -n "$gl_absolute_header_sed"`
+
+          gl_header=$gl_cv_absolute_sys_time_h
+          gl_cv_next_sys_time_h='"'$gl_header'"'
+          else
+               gl_cv_next_sys_time_h='<'sys/time.h'>'
+             fi
+
+          ;;
+esac
+fi
+{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $gl_cv_next_sys_time_h" >&5
+printf '%s\n' "$gl_cv_next_sys_time_h" >&6; }
+     fi
+     NEXT_SYS_TIME_H=$gl_cv_next_sys_time_h
+
+     if test $gl_cv_have_include_next = yes || test $gl_cv_have_include_next = buggy; then
+       # INCLUDE_NEXT_AS_FIRST_DIRECTIVE='include_next'
+       gl_next_as_first_directive='<'sys/time.h'>'
+     else
+       # INCLUDE_NEXT_AS_FIRST_DIRECTIVE='include'
+       gl_next_as_first_directive=$gl_cv_next_sys_time_h
+     fi
+     NEXT_AS_FIRST_DIRECTIVE_SYS_TIME_H=$gl_next_as_first_directive
+
+
+
+
+
+  if test $ac_cv_header_sys_time_h != yes; then
+    HAVE_SYS_TIME_H=0
+  fi
+
+
+
+
+
+  if test $ac_cv_header_sys_socket_h != yes; then
+                    ac_fn_c_check_header_compile "$LINENO" "winsock2.h" "ac_cv_header_winsock2_h" "$ac_includes_default"
+if test "x$ac_cv_header_winsock2_h" = xyes
+then :
+  printf '%s\n' "#define HAVE_WINSOCK2_H 1" >>confdefs.h
+
+fi
+
+  fi
+  if test "$ac_cv_header_winsock2_h" = yes; then
+    HAVE_WINSOCK2_H=1
+    UNISTD_H_HAVE_WINSOCK2_H=1
+    SYS_IOCTL_H_HAVE_WINSOCK2_H=1
+  else
+    HAVE_WINSOCK2_H=0
+  fi
+
+
+  { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for struct timeval" >&5
+printf %s "checking for struct timeval... " >&6; }
+if test ${gl_cv_sys_struct_timeval+y}
+then :
+  printf %s "(cached) " >&6
+else case e in #(
+  e) cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+/* end confdefs.h.  */
+#if HAVE_SYS_TIME_H
+             #include <sys/time.h>
+            #endif
+            #include <time.h>
+            #if HAVE_WINSOCK2_H
+            # include <winsock2.h>
+            #endif
+
+int
+main (void)
+{
+static struct timeval x; x.tv_sec = x.tv_usec;
+  ;
+  return 0;
+}
+_ACEOF
+if ac_fn_c_try_compile "$LINENO"
+then :
+  gl_cv_sys_struct_timeval=yes
+else case e in #(
+  e) gl_cv_sys_struct_timeval=no ;;
+esac
+fi
+rm -f core conftest.err conftest.$ac_objext conftest.beam conftest.$ac_ext
+     ;;
+esac
+fi
+{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $gl_cv_sys_struct_timeval" >&5
+printf '%s\n' "$gl_cv_sys_struct_timeval" >&6; }
+  if test $gl_cv_sys_struct_timeval != yes; then
+    HAVE_STRUCT_TIMEVAL=0
+  else
+                            { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for wide-enough struct timeval.tv_sec member" >&5
+printf %s "checking for wide-enough struct timeval.tv_sec member... " >&6; }
+if test ${gl_cv_sys_struct_timeval_tv_sec+y}
+then :
+  printf %s "(cached) " >&6
+else case e in #(
+  e) cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+/* end confdefs.h.  */
+#if HAVE_SYS_TIME_H
+               #include <sys/time.h>
+              #endif
+              #include <time.h>
+              #if HAVE_WINSOCK2_H
+              # include <winsock2.h>
+              #endif
+
+int
+main (void)
+{
+static struct timeval x;
+              typedef int verify_tv_sec_type[
+                sizeof (time_t) <= sizeof x.tv_sec ? 1 : -1
+              ];
+
+  ;
+  return 0;
+}
+_ACEOF
+if ac_fn_c_try_compile "$LINENO"
+then :
+  gl_cv_sys_struct_timeval_tv_sec=yes
+else case e in #(
+  e) gl_cv_sys_struct_timeval_tv_sec=no ;;
+esac
+fi
+rm -f core conftest.err conftest.$ac_objext conftest.beam conftest.$ac_ext
+       ;;
+esac
+fi
+{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $gl_cv_sys_struct_timeval_tv_sec" >&5
+printf '%s\n' "$gl_cv_sys_struct_timeval_tv_sec" >&6; }
+    if test $gl_cv_sys_struct_timeval_tv_sec != yes; then
+      REPLACE_STRUCT_TIMEVAL=1
+    fi
+  fi
+
+
+
+
+
+
+
+
+  GL_GNULIB_GETTIMEOFDAY=0
+
+
+
+
+  gl_sed_double_backslashes='s/\\/\\\\/g'
+  gl_sed_escape_doublequotes='s/"/\\"/g'
+  gl_sed_escape_for_make_1="s,\\([ \"&'();<>\\\\\`|]\\),\\\\\\1,g"
+  gl_sed_escape_for_make_2='s,\$,\\$$,g'
+      case `echo r | tr -d '\r'` in
+    '') gl_tr_cr='\015' ;;
+    *)  gl_tr_cr='\r' ;;
+  esac
 
 
 
@@ -31650,7 +32198,6 @@ printf '%s\n' "$gl_cv_func_wctype_works" >&6; }
 
 
 
-
      if test $gl_cv_have_include_next = yes; then
        gl_cv_next_langinfo_h='<'langinfo.h'>'
      else
@@ -33805,20 +34352,6 @@ printf '%s\n' "$gl_cv_libunistring_version" >&6; }
 
 
 
-    HAVE_NEWLOCALE=1;
-  HAVE_DUPLOCALE=1;
-  HAVE_FREELOCALE=1;
-  HAVE_GETLOCALENAME_L=1;
-  REPLACE_LOCALECONV=0;
-  REPLACE_SETLOCALE=0;
-  REPLACE_NEWLOCALE=0;
-  REPLACE_DUPLOCALE=0;
-  REPLACE_FREELOCALE=0;
-  REPLACE_GETLOCALENAME_L=0;
-  REPLACE_STRUCT_LCONV=0;
-  LOCALENAME_ENHANCE_LOCALE_FUNCS=0;
-
-
     NULLPTR_T_NEEDS_STDDEF=1;
   STDDEF_NOT_IDEMPOTENT=0;
   REPLACE_NULL=0;
@@ -34106,62 +34639,6 @@ printf '%s\n' "$gl_cv_next_stddef_h" >&6; }
 
 
 
-        { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking whether locale.h defines locale_t" >&5
-printf %s "checking whether locale.h defines locale_t... " >&6; }
-if test ${gl_cv_header_locale_has_locale_t+y}
-then :
-  printf %s "(cached) " >&6
-else case e in #(
-  e) cat confdefs.h - <<_ACEOF >conftest.$ac_ext
-/* end confdefs.h.  */
-#include <locale.h>
-            locale_t x;
-int
-main (void)
-{
-
-  ;
-  return 0;
-}
-_ACEOF
-if ac_fn_c_try_compile "$LINENO"
-then :
-  gl_cv_header_locale_has_locale_t=yes
-else case e in #(
-  e) gl_cv_header_locale_has_locale_t=no ;;
-esac
-fi
-rm -f core conftest.err conftest.$ac_objext conftest.beam conftest.$ac_ext
-     ;;
-esac
-fi
-{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $gl_cv_header_locale_has_locale_t" >&5
-printf '%s\n' "$gl_cv_header_locale_has_locale_t" >&6; }
-
-
-  if test $ac_cv_header_xlocale_h = yes; then
-    HAVE_XLOCALE_H=1
-    if test $gl_cv_header_locale_has_locale_t = yes; then
-      gl_cv_header_locale_h_needs_xlocale_h=no
-    else
-      gl_cv_header_locale_h_needs_xlocale_h=yes
-    fi
-    HAVE_LOCALE_T=1
-  else
-    HAVE_XLOCALE_H=0
-    gl_cv_header_locale_h_needs_xlocale_h=no
-    if test $gl_cv_header_locale_has_locale_t = yes; then
-      HAVE_LOCALE_T=1
-    else
-      HAVE_LOCALE_T=0
-    fi
-  fi
-
-
-
-
-
-
 
 
 
@@ -34389,42 +34866,125 @@ printf '%s\n' "$gl_cv_next_locale_h" >&6; }
 
 
 
+    { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for CFPreferencesCopyAppValue" >&5
+printf %s "checking for CFPreferencesCopyAppValue... " >&6; }
+if test ${gt_cv_func_CFPreferencesCopyAppValue+y}
+then :
+  printf %s "(cached) " >&6
+else case e in #(
+  e) gt_saved_LIBS="$LIBS"
+     LIBS="$LIBS -Wl,-framework -Wl,CoreFoundation"
+     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+/* end confdefs.h.  */
+#include <CoreFoundation/CFPreferences.h>
+int
+main (void)
+{
+CFPreferencesCopyAppValue(NULL, NULL)
+  ;
+  return 0;
+}
+_ACEOF
+if ac_fn_c_try_link "$LINENO"
+then :
+  gt_cv_func_CFPreferencesCopyAppValue=yes
+else case e in #(
+  e) gt_cv_func_CFPreferencesCopyAppValue=no ;;
+esac
+fi
+rm -f core conftest.err conftest.$ac_objext conftest.beam \
+    conftest$ac_exeext conftest.$ac_ext
+     LIBS="$gt_saved_LIBS" ;;
+esac
+fi
+{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $gt_cv_func_CFPreferencesCopyAppValue" >&5
+printf '%s\n' "$gt_cv_func_CFPreferencesCopyAppValue" >&6; }
+  if test $gt_cv_func_CFPreferencesCopyAppValue = yes; then
 
-  GL_GNULIB_LOCALECONV=0
+printf '%s\n' "#define HAVE_CFPREFERENCESCOPYAPPVALUE 1" >>confdefs.h
+
+  fi
+                    { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for CFLocaleCopyPreferredLanguages" >&5
+printf %s "checking for CFLocaleCopyPreferredLanguages... " >&6; }
+if test ${gt_cv_func_CFLocaleCopyPreferredLanguages+y}
+then :
+  printf %s "(cached) " >&6
+else case e in #(
+  e) gt_saved_LIBS="$LIBS"
+     LIBS="$LIBS -Wl,-framework -Wl,CoreFoundation"
+     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+/* end confdefs.h.  */
+#include <CoreFoundation/CFLocale.h>
+int
+main (void)
+{
+CFLocaleCopyPreferredLanguages();
+  ;
+  return 0;
+}
+_ACEOF
+if ac_fn_c_try_link "$LINENO"
+then :
+  gt_cv_func_CFLocaleCopyPreferredLanguages=yes
+else case e in #(
+  e) gt_cv_func_CFLocaleCopyPreferredLanguages=no ;;
+esac
+fi
+rm -f core conftest.err conftest.$ac_objext conftest.beam \
+    conftest$ac_exeext conftest.$ac_ext
+     LIBS="$gt_saved_LIBS" ;;
+esac
+fi
+{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $gt_cv_func_CFLocaleCopyPreferredLanguages" >&5
+printf '%s\n' "$gt_cv_func_CFLocaleCopyPreferredLanguages" >&6; }
+  if test $gt_cv_func_CFLocaleCopyPreferredLanguages = yes; then
+
+printf '%s\n' "#define HAVE_CFLOCALECOPYPREFERREDLANGUAGES 1" >>confdefs.h
+
+  fi
+  INTL_MACOSX_LIBS=
+  if test $gt_cv_func_CFPreferencesCopyAppValue = yes \
+     || test $gt_cv_func_CFLocaleCopyPreferredLanguages = yes; then
+                    INTL_MACOSX_LIBS="-Wl,-framework -Wl,CoreFoundation -Wl,-framework -Wl,CoreServices"
+  fi
 
 
 
-  GL_GNULIB_SETLOCALE=0
+  { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for LC_MESSAGES" >&5
+printf %s "checking for LC_MESSAGES... " >&6; }
+if test ${gt_cv_val_LC_MESSAGES+y}
+then :
+  printf %s "(cached) " >&6
+else case e in #(
+  e) cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+/* end confdefs.h.  */
+#include <locale.h>
+int
+main (void)
+{
+return LC_MESSAGES
+  ;
+  return 0;
+}
+_ACEOF
+if ac_fn_c_try_link "$LINENO"
+then :
+  gt_cv_val_LC_MESSAGES=yes
+else case e in #(
+  e) gt_cv_val_LC_MESSAGES=no ;;
+esac
+fi
+rm -f core conftest.err conftest.$ac_objext conftest.beam \
+    conftest$ac_exeext conftest.$ac_ext ;;
+esac
+fi
+{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $gt_cv_val_LC_MESSAGES" >&5
+printf '%s\n' "$gt_cv_val_LC_MESSAGES" >&6; }
+  if test $gt_cv_val_LC_MESSAGES = yes; then
 
+printf '%s\n' "#define HAVE_LC_MESSAGES 1" >>confdefs.h
 
-
-  GL_GNULIB_SETLOCALE_NULL=0
-
-
-
-  GL_GNULIB_NEWLOCALE=0
-
-
-
-  GL_GNULIB_DUPLOCALE=0
-
-
-
-  GL_GNULIB_FREELOCALE=0
-
-
-
-  GL_GNULIB_GETLOCALENAME_L=0
-
-
-
-  GL_GNULIB_GETLOCALENAME_L_UNSAFE=0
-
-
-
-  GL_GNULIB_LOCALENAME_UNSAFE=0
-
-
+  fi
 
 
 
@@ -34649,8 +35209,8 @@ rm -f core conftest.err conftest.$ac_objext conftest.beam \
         LIBS="$saved_LIBS"
         test $gl_pthread_api = yes && break
       done
-      echo "$as_me:34652: gl_pthread_api=$gl_pthread_api" >&5
-      echo "$as_me:34653: LIBPTHREAD=$LIBPTHREAD" >&5
+      echo "$as_me:35212: gl_pthread_api=$gl_pthread_api" >&5
+      echo "$as_me:35213: LIBPTHREAD=$LIBPTHREAD" >&5
 
       gl_pthread_in_glibc=no
       # On Linux with glibc >= 2.34, libc contains the fully functional
@@ -34679,7 +35239,7 @@ rm -rf conftest*
   *) :
      ;;
 esac
-      echo "$as_me:34682: gl_pthread_in_glibc=$gl_pthread_in_glibc" >&5
+      echo "$as_me:35242: gl_pthread_in_glibc=$gl_pthread_in_glibc" >&5
 
       # Test for libpthread by looking for pthread_kill.
       if test $gl_pthread_api = yes && test -z "$LIBPTHREAD"
@@ -34931,7 +35491,7 @@ fi
 fi
 
 fi
-      echo "$as_me:34934: LIBPMULTITHREAD=$LIBPMULTITHREAD" >&5
+      echo "$as_me:35494: LIBPMULTITHREAD=$LIBPMULTITHREAD" >&5
 
 fi
     { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking whether POSIX threads API is available" >&5
@@ -35221,8 +35781,8 @@ rm -f core conftest.err conftest.$ac_objext conftest.beam \
         LIBS="$saved_LIBS"
         test $gl_pthread_api = yes && break
       done
-      echo "$as_me:35224: gl_pthread_api=$gl_pthread_api" >&5
-      echo "$as_me:35225: LIBPTHREAD=$LIBPTHREAD" >&5
+      echo "$as_me:35784: gl_pthread_api=$gl_pthread_api" >&5
+      echo "$as_me:35785: LIBPTHREAD=$LIBPTHREAD" >&5
 
       gl_pthread_in_glibc=no
       # On Linux with glibc >= 2.34, libc contains the fully functional
@@ -35251,7 +35811,7 @@ rm -rf conftest*
   *) :
      ;;
 esac
-      echo "$as_me:35254: gl_pthread_in_glibc=$gl_pthread_in_glibc" >&5
+      echo "$as_me:35814: gl_pthread_in_glibc=$gl_pthread_in_glibc" >&5
 
       # Test for libpthread by looking for pthread_kill.
       if test $gl_pthread_api = yes && test -z "$LIBPTHREAD"
@@ -35503,7 +36063,7 @@ fi
 fi
 
 fi
-      echo "$as_me:35506: LIBPMULTITHREAD=$LIBPMULTITHREAD" >&5
+      echo "$as_me:36066: LIBPMULTITHREAD=$LIBPMULTITHREAD" >&5
 
 fi
     { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking whether POSIX threads API is available" >&5
@@ -47878,6 +48438,538 @@ printf '%s\n' "#define GNULIB_TEST_GETLOADAVG 1" >>confdefs.h
 
 
 
+
+
+  if test $HAVE_LOCALE_T = 1; then
+
+
+  { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for newlocale" >&5
+printf %s "checking for newlocale... " >&6; }
+if test ${gl_cv_onwards_func_newlocale+y}
+then :
+  printf %s "(cached) " >&6
+else case e in #(
+  e)
+  exec 9>&6 6>/dev/null
+
+       case "$host_os" in
+
+         linux*-android*)
+           ac_fn_check_decl "$LINENO" "newlocale" "ac_cv_have_decl_newlocale" "#include <locale.h>
+" "$ac_c_undeclared_builtin_options$ac_c_future_darwin_options" "CFLAGS"
+if test "x$ac_cv_have_decl_newlocale" = xyes
+then :
+
+fi
+           if test $ac_cv_have_decl_newlocale = yes; then
+             ac_fn_c_check_func "$LINENO" "newlocale" "ac_cv_func_newlocale"
+if test "x$ac_cv_func_newlocale" = xyes
+then :
+
+fi
+
+             if test $ac_cv_func_newlocale = yes; then
+               gl_cv_onwards_func_newlocale=yes
+             else
+                                                            gl_cv_onwards_func_newlocale='future OS version'
+             fi
+           else
+             gl_cv_onwards_func_newlocale='future OS version'
+           fi
+           ;;
+
+
+         *)
+           ac_fn_c_check_func "$LINENO" "newlocale" "ac_cv_func_newlocale"
+if test "x$ac_cv_func_newlocale" = xyes
+then :
+
+fi
+
+           gl_cv_onwards_func_newlocale=$ac_cv_func_newlocale
+           ;;
+
+       esac
+
+  exec 6>&9 9>&-
+
+     ;;
+esac
+fi
+{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $gl_cv_onwards_func_newlocale" >&5
+printf '%s\n' "$gl_cv_onwards_func_newlocale" >&6; }
+
+  case "$gl_cv_onwards_func_newlocale" in
+    future*) ac_cv_func_newlocale=no ;;
+    *)       ac_cv_func_newlocale=$gl_cv_onwards_func_newlocale ;;
+  esac
+  if test $ac_cv_func_newlocale = yes; then
+
+printf '%s\n' "#define HAVE_NEWLOCALE 1" >>confdefs.h
+
+  fi
+
+
+
+
+  { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for duplocale" >&5
+printf %s "checking for duplocale... " >&6; }
+if test ${gl_cv_onwards_func_duplocale+y}
+then :
+  printf %s "(cached) " >&6
+else case e in #(
+  e)
+  exec 9>&6 6>/dev/null
+
+       case "$host_os" in
+
+         linux*-android*)
+           ac_fn_check_decl "$LINENO" "duplocale" "ac_cv_have_decl_duplocale" "#include <locale.h>
+" "$ac_c_undeclared_builtin_options$ac_c_future_darwin_options" "CFLAGS"
+if test "x$ac_cv_have_decl_duplocale" = xyes
+then :
+
+fi
+           if test $ac_cv_have_decl_duplocale = yes; then
+             ac_fn_c_check_func "$LINENO" "duplocale" "ac_cv_func_duplocale"
+if test "x$ac_cv_func_duplocale" = xyes
+then :
+
+fi
+
+             if test $ac_cv_func_duplocale = yes; then
+               gl_cv_onwards_func_duplocale=yes
+             else
+                                                            gl_cv_onwards_func_duplocale='future OS version'
+             fi
+           else
+             gl_cv_onwards_func_duplocale='future OS version'
+           fi
+           ;;
+
+
+         *)
+           ac_fn_c_check_func "$LINENO" "duplocale" "ac_cv_func_duplocale"
+if test "x$ac_cv_func_duplocale" = xyes
+then :
+
+fi
+
+           gl_cv_onwards_func_duplocale=$ac_cv_func_duplocale
+           ;;
+
+       esac
+
+  exec 6>&9 9>&-
+
+     ;;
+esac
+fi
+{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $gl_cv_onwards_func_duplocale" >&5
+printf '%s\n' "$gl_cv_onwards_func_duplocale" >&6; }
+
+  case "$gl_cv_onwards_func_duplocale" in
+    future*) ac_cv_func_duplocale=no ;;
+    *)       ac_cv_func_duplocale=$gl_cv_onwards_func_duplocale ;;
+  esac
+  if test $ac_cv_func_duplocale = yes; then
+
+printf '%s\n' "#define HAVE_DUPLOCALE 1" >>confdefs.h
+
+  fi
+
+
+
+
+  { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for freelocale" >&5
+printf %s "checking for freelocale... " >&6; }
+if test ${gl_cv_onwards_func_freelocale+y}
+then :
+  printf %s "(cached) " >&6
+else case e in #(
+  e)
+  exec 9>&6 6>/dev/null
+
+       case "$host_os" in
+
+         linux*-android*)
+           ac_fn_check_decl "$LINENO" "freelocale" "ac_cv_have_decl_freelocale" "#include <locale.h>
+" "$ac_c_undeclared_builtin_options$ac_c_future_darwin_options" "CFLAGS"
+if test "x$ac_cv_have_decl_freelocale" = xyes
+then :
+
+fi
+           if test $ac_cv_have_decl_freelocale = yes; then
+             ac_fn_c_check_func "$LINENO" "freelocale" "ac_cv_func_freelocale"
+if test "x$ac_cv_func_freelocale" = xyes
+then :
+
+fi
+
+             if test $ac_cv_func_freelocale = yes; then
+               gl_cv_onwards_func_freelocale=yes
+             else
+                                                            gl_cv_onwards_func_freelocale='future OS version'
+             fi
+           else
+             gl_cv_onwards_func_freelocale='future OS version'
+           fi
+           ;;
+
+
+         *)
+           ac_fn_c_check_func "$LINENO" "freelocale" "ac_cv_func_freelocale"
+if test "x$ac_cv_func_freelocale" = xyes
+then :
+
+fi
+
+           gl_cv_onwards_func_freelocale=$ac_cv_func_freelocale
+           ;;
+
+       esac
+
+  exec 6>&9 9>&-
+
+     ;;
+esac
+fi
+{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $gl_cv_onwards_func_freelocale" >&5
+printf '%s\n' "$gl_cv_onwards_func_freelocale" >&6; }
+
+  case "$gl_cv_onwards_func_freelocale" in
+    future*) ac_cv_func_freelocale=no ;;
+    *)       ac_cv_func_freelocale=$gl_cv_onwards_func_freelocale ;;
+  esac
+  if test $ac_cv_func_freelocale = yes; then
+
+printf '%s\n' "#define HAVE_FREELOCALE 1" >>confdefs.h
+
+  fi
+
+
+    gl_func_newlocale="$ac_cv_func_newlocale"
+    gl_func_duplocale="$ac_cv_func_duplocale"
+    gl_func_freelocale="$ac_cv_func_freelocale"
+  else
+            gl_cv_onwards_func_newlocale='future OS version'
+    gl_cv_onwards_func_duplocale='future OS version'
+    gl_cv_onwards_func_freelocale='future OS version'
+    gl_func_newlocale=no
+    gl_func_duplocale=no
+    gl_func_freelocale=no
+  fi
+  if test $gl_func_newlocale != yes; then
+    HAVE_NEWLOCALE=0
+    case "$gl_cv_onwards_func_newlocale" in
+      future*) REPLACE_NEWLOCALE=1 ;;
+    esac
+  fi
+  if test $gl_func_duplocale != yes; then
+    HAVE_DUPLOCALE=0
+    case "$gl_cv_onwards_func_duplocale" in
+      future*) REPLACE_DUPLOCALE=1 ;;
+    esac
+  fi
+  if test $gl_func_freelocale != yes; then
+    HAVE_FREELOCALE=0
+    case "$gl_cv_onwards_func_freelocale" in
+      future*) REPLACE_FREELOCALE=1 ;;
+    esac
+  fi
+  if test $gt_localename_enhances_locale_funcs = yes; then
+    REPLACE_NEWLOCALE=1
+    REPLACE_DUPLOCALE=1
+    REPLACE_FREELOCALE=1
+  fi
+
+
+
+
+
+
+
+
+
+
+          GL_GNULIB_GETLOCALENAME_L_UNSAFE=1
+
+
+
+
+
+printf '%s\n' "#define GNULIB_TEST_GETLOCALENAME_L_UNSAFE 1" >>confdefs.h
+
+
+
+
+
+
+
+
+
+  if test $HAVE_LOCALE_T = 1; then
+
+
+  { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for newlocale" >&5
+printf %s "checking for newlocale... " >&6; }
+if test ${gl_cv_onwards_func_newlocale+y}
+then :
+  printf %s "(cached) " >&6
+else case e in #(
+  e)
+  exec 9>&6 6>/dev/null
+
+       case "$host_os" in
+
+         linux*-android*)
+           ac_fn_check_decl "$LINENO" "newlocale" "ac_cv_have_decl_newlocale" "#include <locale.h>
+" "$ac_c_undeclared_builtin_options$ac_c_future_darwin_options" "CFLAGS"
+if test "x$ac_cv_have_decl_newlocale" = xyes
+then :
+
+fi
+           if test $ac_cv_have_decl_newlocale = yes; then
+             ac_fn_c_check_func "$LINENO" "newlocale" "ac_cv_func_newlocale"
+if test "x$ac_cv_func_newlocale" = xyes
+then :
+
+fi
+
+             if test $ac_cv_func_newlocale = yes; then
+               gl_cv_onwards_func_newlocale=yes
+             else
+                                                            gl_cv_onwards_func_newlocale='future OS version'
+             fi
+           else
+             gl_cv_onwards_func_newlocale='future OS version'
+           fi
+           ;;
+
+
+         *)
+           ac_fn_c_check_func "$LINENO" "newlocale" "ac_cv_func_newlocale"
+if test "x$ac_cv_func_newlocale" = xyes
+then :
+
+fi
+
+           gl_cv_onwards_func_newlocale=$ac_cv_func_newlocale
+           ;;
+
+       esac
+
+  exec 6>&9 9>&-
+
+     ;;
+esac
+fi
+{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $gl_cv_onwards_func_newlocale" >&5
+printf '%s\n' "$gl_cv_onwards_func_newlocale" >&6; }
+
+  case "$gl_cv_onwards_func_newlocale" in
+    future*) ac_cv_func_newlocale=no ;;
+    *)       ac_cv_func_newlocale=$gl_cv_onwards_func_newlocale ;;
+  esac
+  if test $ac_cv_func_newlocale = yes; then
+
+printf '%s\n' "#define HAVE_NEWLOCALE 1" >>confdefs.h
+
+  fi
+
+
+
+
+  { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for duplocale" >&5
+printf %s "checking for duplocale... " >&6; }
+if test ${gl_cv_onwards_func_duplocale+y}
+then :
+  printf %s "(cached) " >&6
+else case e in #(
+  e)
+  exec 9>&6 6>/dev/null
+
+       case "$host_os" in
+
+         linux*-android*)
+           ac_fn_check_decl "$LINENO" "duplocale" "ac_cv_have_decl_duplocale" "#include <locale.h>
+" "$ac_c_undeclared_builtin_options$ac_c_future_darwin_options" "CFLAGS"
+if test "x$ac_cv_have_decl_duplocale" = xyes
+then :
+
+fi
+           if test $ac_cv_have_decl_duplocale = yes; then
+             ac_fn_c_check_func "$LINENO" "duplocale" "ac_cv_func_duplocale"
+if test "x$ac_cv_func_duplocale" = xyes
+then :
+
+fi
+
+             if test $ac_cv_func_duplocale = yes; then
+               gl_cv_onwards_func_duplocale=yes
+             else
+                                                            gl_cv_onwards_func_duplocale='future OS version'
+             fi
+           else
+             gl_cv_onwards_func_duplocale='future OS version'
+           fi
+           ;;
+
+
+         *)
+           ac_fn_c_check_func "$LINENO" "duplocale" "ac_cv_func_duplocale"
+if test "x$ac_cv_func_duplocale" = xyes
+then :
+
+fi
+
+           gl_cv_onwards_func_duplocale=$ac_cv_func_duplocale
+           ;;
+
+       esac
+
+  exec 6>&9 9>&-
+
+     ;;
+esac
+fi
+{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $gl_cv_onwards_func_duplocale" >&5
+printf '%s\n' "$gl_cv_onwards_func_duplocale" >&6; }
+
+  case "$gl_cv_onwards_func_duplocale" in
+    future*) ac_cv_func_duplocale=no ;;
+    *)       ac_cv_func_duplocale=$gl_cv_onwards_func_duplocale ;;
+  esac
+  if test $ac_cv_func_duplocale = yes; then
+
+printf '%s\n' "#define HAVE_DUPLOCALE 1" >>confdefs.h
+
+  fi
+
+
+
+
+  { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for freelocale" >&5
+printf %s "checking for freelocale... " >&6; }
+if test ${gl_cv_onwards_func_freelocale+y}
+then :
+  printf %s "(cached) " >&6
+else case e in #(
+  e)
+  exec 9>&6 6>/dev/null
+
+       case "$host_os" in
+
+         linux*-android*)
+           ac_fn_check_decl "$LINENO" "freelocale" "ac_cv_have_decl_freelocale" "#include <locale.h>
+" "$ac_c_undeclared_builtin_options$ac_c_future_darwin_options" "CFLAGS"
+if test "x$ac_cv_have_decl_freelocale" = xyes
+then :
+
+fi
+           if test $ac_cv_have_decl_freelocale = yes; then
+             ac_fn_c_check_func "$LINENO" "freelocale" "ac_cv_func_freelocale"
+if test "x$ac_cv_func_freelocale" = xyes
+then :
+
+fi
+
+             if test $ac_cv_func_freelocale = yes; then
+               gl_cv_onwards_func_freelocale=yes
+             else
+                                                            gl_cv_onwards_func_freelocale='future OS version'
+             fi
+           else
+             gl_cv_onwards_func_freelocale='future OS version'
+           fi
+           ;;
+
+
+         *)
+           ac_fn_c_check_func "$LINENO" "freelocale" "ac_cv_func_freelocale"
+if test "x$ac_cv_func_freelocale" = xyes
+then :
+
+fi
+
+           gl_cv_onwards_func_freelocale=$ac_cv_func_freelocale
+           ;;
+
+       esac
+
+  exec 6>&9 9>&-
+
+     ;;
+esac
+fi
+{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $gl_cv_onwards_func_freelocale" >&5
+printf '%s\n' "$gl_cv_onwards_func_freelocale" >&6; }
+
+  case "$gl_cv_onwards_func_freelocale" in
+    future*) ac_cv_func_freelocale=no ;;
+    *)       ac_cv_func_freelocale=$gl_cv_onwards_func_freelocale ;;
+  esac
+  if test $ac_cv_func_freelocale = yes; then
+
+printf '%s\n' "#define HAVE_FREELOCALE 1" >>confdefs.h
+
+  fi
+
+
+    gl_func_newlocale="$ac_cv_func_newlocale"
+    gl_func_duplocale="$ac_cv_func_duplocale"
+    gl_func_freelocale="$ac_cv_func_freelocale"
+  else
+            gl_cv_onwards_func_newlocale='future OS version'
+    gl_cv_onwards_func_duplocale='future OS version'
+    gl_cv_onwards_func_freelocale='future OS version'
+    gl_func_newlocale=no
+    gl_func_duplocale=no
+    gl_func_freelocale=no
+  fi
+  if test $gl_func_newlocale != yes; then
+    HAVE_NEWLOCALE=0
+    case "$gl_cv_onwards_func_newlocale" in
+      future*) REPLACE_NEWLOCALE=1 ;;
+    esac
+  fi
+  if test $gl_func_duplocale != yes; then
+    HAVE_DUPLOCALE=0
+    case "$gl_cv_onwards_func_duplocale" in
+      future*) REPLACE_DUPLOCALE=1 ;;
+    esac
+  fi
+  if test $gl_func_freelocale != yes; then
+    HAVE_FREELOCALE=0
+    case "$gl_cv_onwards_func_freelocale" in
+      future*) REPLACE_FREELOCALE=1 ;;
+    esac
+  fi
+  if test $gt_localename_enhances_locale_funcs = yes; then
+    REPLACE_NEWLOCALE=1
+    REPLACE_DUPLOCALE=1
+    REPLACE_FREELOCALE=1
+  fi
+
+
+
+     if case "$host_os" in openbsd* | aix* | *-android*) false;; *) true;; esac; then
+  GL_COND_OBJ_GETLOCALENAME_L_UNSAFE_LIMITED_TRUE=
+  GL_COND_OBJ_GETLOCALENAME_L_UNSAFE_LIMITED_FALSE='#'
+else
+  GL_COND_OBJ_GETLOCALENAME_L_UNSAFE_LIMITED_TRUE='#'
+  GL_COND_OBJ_GETLOCALENAME_L_UNSAFE_LIMITED_FALSE=
+fi
+:
+    if test -z "${GL_COND_OBJ_GETLOCALENAME_L_UNSAFE_LIMITED_TRUE}" && test -z "${GL_COND_OBJ_GETLOCALENAME_L_UNSAFE_LIMITED_FALSE}"; then
+    GL_COND_OBJ_GETLOCALENAME_L_UNSAFE_LIMITED_TRUE='#'
+    GL_COND_OBJ_GETLOCALENAME_L_UNSAFE_LIMITED_FALSE='#'
+  fi
+
+
+
+
+
       { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for getpagesize" >&5
 printf %s "checking for getpagesize... " >&6; }
 if test ${gl_cv_func_getpagesize+y}
@@ -51375,6 +52467,72 @@ printf '%s\n' "#define GNULIB_TEST_LOCALECONV 1" >>confdefs.h
 
 
 printf '%s\n' "#define GNULIB_LOCALECONV 1" >>confdefs.h
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          GL_GNULIB_LOCALENAME_ENVIRON=1
+
+
+
+
+
+printf '%s\n' "#define GNULIB_TEST_LOCALENAME_ENVIRON 1" >>confdefs.h
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          GL_GNULIB_LOCALENAME_UNSAFE=1
+
+
+
+
+
+printf '%s\n' "#define GNULIB_TEST_LOCALENAME_UNSAFE 1" >>confdefs.h
+
+
+
+
+
+
+
+
+
+
+     if case "$host_os" in openbsd* | aix* | *-android*) false;; *) true;; esac; then
+  GL_COND_OBJ_LOCALENAME_UNSAFE_LIMITED_TRUE=
+  GL_COND_OBJ_LOCALENAME_UNSAFE_LIMITED_FALSE='#'
+else
+  GL_COND_OBJ_LOCALENAME_UNSAFE_LIMITED_TRUE='#'
+  GL_COND_OBJ_LOCALENAME_UNSAFE_LIMITED_FALSE=
+fi
+:
+    if test -z "${GL_COND_OBJ_LOCALENAME_UNSAFE_LIMITED_TRUE}" && test -z "${GL_COND_OBJ_LOCALENAME_UNSAFE_LIMITED_FALSE}"; then
+    GL_COND_OBJ_LOCALENAME_UNSAFE_LIMITED_TRUE='#'
+    GL_COND_OBJ_LOCALENAME_UNSAFE_LIMITED_FALSE='#'
+  fi
 
 
 
@@ -57472,6 +58630,101 @@ printf '%s\n' "#define GNULIB_TEST_SETENV 1" >>confdefs.h
 
 
 
+
+
+
+    NEED_SETLOCALE_IMPROVED=0
+  case "$host_os" in
+            mingw* | windows*) NEED_SETLOCALE_IMPROVED=1 ;;
+            *-android*) NEED_SETLOCALE_IMPROVED=1 ;;
+            cygwin*)
+      case `uname -r` in
+        1.5.*) NEED_SETLOCALE_IMPROVED=1 ;;
+      esac
+      ;;
+  esac
+
+printf '%s\n' "#define NEED_SETLOCALE_IMPROVED $NEED_SETLOCALE_IMPROVED" >>confdefs.h
+
+
+    NEED_SETLOCALE_MTSAFE=0
+  if test $SETLOCALE_NULL_ALL_MTSAFE = 0 || test $SETLOCALE_NULL_ONE_MTSAFE = 0; then
+    NEED_SETLOCALE_MTSAFE=1
+  fi
+
+printf '%s\n' "#define NEED_SETLOCALE_MTSAFE $NEED_SETLOCALE_MTSAFE" >>confdefs.h
+
+
+  if test $NEED_SETLOCALE_IMPROVED = 1 || test $NEED_SETLOCALE_MTSAFE = 1; then
+    REPLACE_SETLOCALE=1
+  fi
+
+  if test $NEED_SETLOCALE_MTSAFE = 1; then
+    SETLOCALE_LIB="$SETLOCALE_NULL_LIB"
+  else
+    SETLOCALE_LIB=
+  fi
+
+    LIB_SETLOCALE="$SETLOCALE_LIB"
+
+
+
+     if test $REPLACE_SETLOCALE = 1; then
+  GL_COND_OBJ_SETLOCALE_TRUE=
+  GL_COND_OBJ_SETLOCALE_FALSE='#'
+else
+  GL_COND_OBJ_SETLOCALE_TRUE='#'
+  GL_COND_OBJ_SETLOCALE_FALSE=
+fi
+:
+    if test -z "${GL_COND_OBJ_SETLOCALE_TRUE}" && test -z "${GL_COND_OBJ_SETLOCALE_FALSE}"; then
+    GL_COND_OBJ_SETLOCALE_TRUE='#'
+    GL_COND_OBJ_SETLOCALE_FALSE='#'
+  fi
+
+  if test -z "$GL_COND_OBJ_SETLOCALE_TRUE"; then :
+
+
+        :
+
+
+fi
+
+
+
+
+
+
+
+
+
+          GL_GNULIB_SETLOCALE=1
+
+
+
+
+
+printf '%s\n' "#define GNULIB_TEST_SETLOCALE 1" >>confdefs.h
+
+
+
+
+
+     if case "$host_os" in mingw* | windows* | *-android*) true;; *) false;; esac; then
+  GL_COND_OBJ_SETLOCALE_FIXES_TRUE=
+  GL_COND_OBJ_SETLOCALE_FIXES_FALSE='#'
+else
+  GL_COND_OBJ_SETLOCALE_FIXES_TRUE='#'
+  GL_COND_OBJ_SETLOCALE_FIXES_FALSE=
+fi
+:
+    if test -z "${GL_COND_OBJ_SETLOCALE_FIXES_TRUE}" && test -z "${GL_COND_OBJ_SETLOCALE_FIXES_FALSE}"; then
+    GL_COND_OBJ_SETLOCALE_FIXES_TRUE='#'
+    GL_COND_OBJ_SETLOCALE_FIXES_FALSE='#'
+  fi
+
+
+
      if test $SETLOCALE_NULL_ALL_MTSAFE = 0 || test $SETLOCALE_NULL_ONE_MTSAFE = 0; then
   GL_COND_OBJ_SETLOCALE_LOCK_TRUE=
   GL_COND_OBJ_SETLOCALE_LOCK_FALSE='#'
@@ -59025,6 +60278,26 @@ fi
 
 
 printf '%s\n' "#define GNULIB_TEST_STDC_MEMREVERSE8U 1" >>confdefs.h
+
+
+
+
+
+
+
+
+
+
+
+
+
+          GL_GNULIB_STDC_ROTATE_LEFT=1
+
+
+
+
+
+printf '%s\n' "#define GNULIB_TEST_STDC_ROTATE_LEFT 1" >>confdefs.h
 
 
 
@@ -61262,6 +62535,28 @@ printf '%s\n' "#define GNULIB_TEST_STRVERSCMP 1" >>confdefs.h
 
 
 printf '%s\n' "#define GNULIB_TEMPNAME 1" >>confdefs.h
+
+
+  ac_fn_c_check_header_compile "$LINENO" "sys/single_threaded.h" "ac_cv_header_sys_single_threaded_h" "$ac_includes_default"
+if test "x$ac_cv_header_sys_single_threaded_h" = xyes
+then :
+  printf '%s\n' "#define HAVE_SYS_SINGLE_THREADED_H 1" >>confdefs.h
+
+fi
+
+  ac_fn_c_check_header_compile "$LINENO" "link.h" "ac_cv_header_link_h" "$ac_includes_default"
+if test "x$ac_cv_header_link_h" = xyes
+then :
+  printf '%s\n' "#define HAVE_LINK_H 1" >>confdefs.h
+
+fi
+
+        ac_fn_c_check_func "$LINENO" "dl_iterate_phdr" "ac_cv_func_dl_iterate_phdr"
+if test "x$ac_cv_func_dl_iterate_phdr" = xyes
+then :
+  printf '%s\n' "#define HAVE_DL_ITERATE_PHDR 1" >>confdefs.h
+
+fi
 
 
 

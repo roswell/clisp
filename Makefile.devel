@@ -370,9 +370,11 @@ GNULIB_CORE = no-c++ stdint-h bool attribute havelib gettext localcharset stdlib
 	localtime time_r tzsanitize vma-iter c-strtod noreturn getdomainname \
 	libunistring-optional \
 	crypto/sha1
+GNULIB_I18N = setlocale
 GNULIB_SYSCALLS = mktime strptime-gnu getdate strverscmp uname \
 	fnmatch-gnu servent
-GNULIB_IMPORTS = $(GNULIB_CORE) $(GNULIB_SYSCALLS) regex recvfrom sendto
+GNULIB_IMPORTS = $(GNULIB_CORE) $(GNULIB_I18N) $(GNULIB_SYSCALLS) \
+	regex recvfrom sendto
 GNULIB_IMPORTED_LOG = /tmp/gnulib-imported.log
 
 gnulib-imported : update-gnulib force

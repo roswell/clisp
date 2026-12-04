@@ -93,6 +93,7 @@
 #  sendto \
 #  servent \
 #  setenv \
+#  setlocale \
 #  setsockopt \
 #  shutdown \
 #  socket \
@@ -177,6 +178,7 @@ gl_MODULES([
   sendto
   servent
   setenv
+  setlocale
   setsockopt
   shutdown
   socket

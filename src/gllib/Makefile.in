@@ -102,6 +102,7 @@
 #  sendto \
 #  servent \
 #  setenv \
+#  setlocale \
 #  setsockopt \
 #  shutdown \
 #  socket \
@@ -232,90 +233,97 @@ host_triplet = @host@
 @GL_COND_OBJ_GETHOSTNAME_TRUE@am__append_22 = gethostname.c
 @GL_COND_OBJ_GETLINE_TRUE@am__append_23 = getline.c
 @GL_COND_OBJ_GETLOADAVG_TRUE@am__append_24 = getloadavg.c
-@GL_COND_OBJ_GETPAGESIZE_TRUE@am__append_25 = getpagesize.c
-@GL_COND_OBJ_GETPEERNAME_TRUE@am__append_26 = getpeername.c
-@GL_COND_OBJ_GETRANDOM_TRUE@am__append_27 = getrandom.c
-@GL_COND_OBJ_GETSOCKNAME_TRUE@am__append_28 = getsockname.c
-@GL_COND_OBJ_GETSOCKOPT_TRUE@am__append_29 = getsockopt.c
-@GL_COND_OBJ_GETTIMEOFDAY_TRUE@am__append_30 = gettimeofday.c
-@GL_COND_OBJ_INET_NTOP_TRUE@am__append_31 = inet_ntop.c
-@GL_COND_OBJ_INET_PTON_TRUE@am__append_32 = inet_pton.c
-@GL_COND_OBJ_IOCTL_TRUE@am__append_33 = ioctl.c
-@GL_COND_OBJ_ISBLANK_TRUE@am__append_34 = isblank.c
-@GL_COND_OBJ_ISINF_TRUE@am__append_35 = isinf.c
-@GL_COND_OBJ_ISWBLANK_TRUE@am__append_36 = iswblank.c
-@GL_COND_OBJ_ISWCTYPE_TRUE@am__append_37 = iswctype.c
-@GL_COND_OBJ_ISWDIGIT_TRUE@am__append_38 = iswdigit.c
-@GL_COND_OBJ_ISWPUNCT_TRUE@am__append_39 = iswpunct.c
-@GL_COND_OBJ_ISWXDIGIT_TRUE@am__append_40 = iswxdigit.c
-@GL_COND_OBJ_LISTEN_TRUE@am__append_41 = listen.c
-@GL_COND_OBJ_LOCALECONV_TRUE@am__append_42 = localeconv.c
-@GL_COND_OBJ_LOCALTIME_TRUE@am__append_43 = localtime.c
-@GL_COND_OBJ_LSTAT_TRUE@am__append_44 = lstat.c
-@GL_COND_OBJ_MBRTOC32_TRUE@am__append_45 = mbrtoc32.c
-@GL_COND_OBJ_MBRTOWC_TRUE@am__append_46 = mbrtowc.c
-@GL_COND_OBJ_MBSINIT_TRUE@am__append_47 = mbsinit.c
-@GL_COND_OBJ_MBSRTOWCS_TRUE@am__append_48 = mbsrtowcs.c
-@GL_COND_OBJ_MBTOWC_TRUE@am__append_49 = mbtowc.c
-@GL_COND_OBJ_MEMCHR_TRUE@am__append_50 = memchr.c
-@GL_COND_OBJ_MEMPCPY_TRUE@am__append_51 = mempcpy.c
-@GL_COND_OBJ_MKDIR_TRUE@am__append_52 = mkdir.c
-@GL_COND_OBJ_MKDTEMP_TRUE@am__append_53 = mkdtemp.c
-@GL_COND_OBJ_MKFIFO_TRUE@am__append_54 = mkfifo.c
-@GL_COND_OBJ_MKNOD_TRUE@am__append_55 = mknod.c
-@GL_COND_OBJ_MKSTEMP_TRUE@am__append_56 = mkstemp.c
-@GL_COND_OBJ_MSVC_INVAL_TRUE@am__append_57 = msvc-inval.c
-@GL_COND_OBJ_MSVC_NOTHROW_TRUE@am__append_58 = msvc-nothrow.c
-@GL_COND_OBJ_NL_LANGINFO_TRUE@am__append_59 = nl_langinfo.c
-@GL_COND_OBJ_NL_LANGINFO_LOCK_TRUE@am__append_60 = nl_langinfo-lock.c
-@GL_COND_OBJ_OPEN_TRUE@am__append_61 = open.c
-@GL_COND_OBJ_PTHREAD_ONCE_TRUE@am__append_62 = pthread-once.c
-@GL_COND_OBJ_READLINK_TRUE@am__append_63 = readlink.c
-@GL_COND_OBJ_REALLOC_POSIX_TRUE@am__append_64 = realloc.c
-@GL_COND_OBJ_RECV_TRUE@am__append_65 = recv.c
-@GL_COND_OBJ_RECVFROM_TRUE@am__append_66 = recvfrom.c
-@GL_COND_OBJ_REGEX_TRUE@am__append_67 = regex.c
-@GL_COND_OBJ_SELECT_TRUE@am__append_68 = select.c
-@GL_COND_OBJ_SEND_TRUE@am__append_69 = send.c
-@GL_COND_OBJ_SENDTO_TRUE@am__append_70 = sendto.c
-@GL_COND_OBJ_SERVENT_TRUE@am__append_71 = servent.c
-@GL_COND_OBJ_SETENV_TRUE@am__append_72 = setenv.c
-@GL_COND_OBJ_SETLOCALE_LOCK_TRUE@am__append_73 = setlocale-lock.c
-@GL_COND_OBJ_SETSOCKOPT_TRUE@am__append_74 = setsockopt.c
-@GL_COND_OBJ_SHUTDOWN_TRUE@am__append_75 = shutdown.c
-@GL_COND_OBJ_SIGNBIT3_TRUE@am__append_76 = signbitf.c signbitd.c signbitl.c
-@GL_COND_OBJ_SOCKET_TRUE@am__append_77 = socket.c
-@GL_COND_OBJ_STAT_TRUE@am__append_78 = stat.c
-@GL_GENERATE_STDBIT_H_TRUE@am__append_79 = stdc_memreverse8u.c
-@GL_COND_OBJ_STDIO_READ_TRUE@am__append_80 = stdio-read.c
-@GL_COND_OBJ_STDIO_WRITE_TRUE@am__append_81 = stdio-write.c
-@GL_COND_OBJ_STDIO_CONSOLESAFE_TRUE@am__append_82 = stdio-consolesafe.c
-@GL_COND_OBJ_STRDUP_TRUE@am__append_83 = strdup.c
-@GL_COND_OBJ_STRERROR_OVERRIDE_TRUE@am__append_84 = strerror-override.c
-@GL_COND_OBJ_STRNCASECMP_TRUE@am__append_85 = strncasecmp.c
-@GL_COND_OBJ_STRNCPY_TRUE@am__append_86 = strncpy.c
-@GL_COND_OBJ_STRNDUP_TRUE@am__append_87 = strndup.c
-@GL_COND_OBJ_STRNLEN_TRUE@am__append_88 = strnlen.c
-@GL_COND_OBJ_STRPTIME_TRUE@am__append_89 = strptime.c
-@GL_COND_OBJ_STRTOD_TRUE@am__append_90 = strtod.c
-@GL_COND_OBJ_STRVERSCMP_TRUE@am__append_91 = strverscmp.c
-@GL_COND_OBJ_TIME_R_TRUE@am__append_92 = time_r.c
-@GL_COND_OBJ_TZSANITIZE_TRUE@am__append_93 = tzsanitize.c
-@GL_COND_OBJ_UNAME_TRUE@am__append_94 = uname.c
-@LIBUNISTRING_COMPILE_UNICASE_TOLOWER_TRUE@am__append_95 = unicase/tolower.c
-@LIBUNISTRING_COMPILE_UNICASE_TOUPPER_TRUE@am__append_96 = unicase/toupper.c
-@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_ALNUM_TRUE@am__append_97 = unictype/ctype_alnum.c
-@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_ALPHA_TRUE@am__append_98 = unictype/ctype_alpha.c
-@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_BLANK_TRUE@am__append_99 = unictype/ctype_blank.c
-@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_CNTRL_TRUE@am__append_100 = unictype/ctype_cntrl.c
-@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_DIGIT_TRUE@am__append_101 = unictype/ctype_digit.c
-@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_GRAPH_TRUE@am__append_102 = unictype/ctype_graph.c
-@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_LOWER_TRUE@am__append_103 = unictype/ctype_lower.c
-@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_PRINT_TRUE@am__append_104 = unictype/ctype_print.c
-@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_PUNCT_TRUE@am__append_105 = unictype/ctype_punct.c
-@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_SPACE_TRUE@am__append_106 = unictype/ctype_space.c
-@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_UPPER_TRUE@am__append_107 = unictype/ctype_upper.c
-@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_XDIGIT_TRUE@am__append_108 = unictype/ctype_xdigit.c
+@GL_COND_OBJ_GETLOCALENAME_L_UNSAFE_LIMITED_FALSE@am__append_25 = getlocalename_l-unsafe.c
+@GL_COND_OBJ_GETLOCALENAME_L_UNSAFE_LIMITED_TRUE@am__append_26 = getlocalename_l-unsafe.c
+@GL_COND_OBJ_GETPAGESIZE_TRUE@am__append_27 = getpagesize.c
+@GL_COND_OBJ_GETPEERNAME_TRUE@am__append_28 = getpeername.c
+@GL_COND_OBJ_GETRANDOM_TRUE@am__append_29 = getrandom.c
+@GL_COND_OBJ_GETSOCKNAME_TRUE@am__append_30 = getsockname.c
+@GL_COND_OBJ_GETSOCKOPT_TRUE@am__append_31 = getsockopt.c
+@GL_COND_OBJ_GETTIMEOFDAY_TRUE@am__append_32 = gettimeofday.c
+@GL_COND_OBJ_INET_NTOP_TRUE@am__append_33 = inet_ntop.c
+@GL_COND_OBJ_INET_PTON_TRUE@am__append_34 = inet_pton.c
+@GL_COND_OBJ_IOCTL_TRUE@am__append_35 = ioctl.c
+@GL_COND_OBJ_ISBLANK_TRUE@am__append_36 = isblank.c
+@GL_COND_OBJ_ISINF_TRUE@am__append_37 = isinf.c
+@GL_COND_OBJ_ISWBLANK_TRUE@am__append_38 = iswblank.c
+@GL_COND_OBJ_ISWCTYPE_TRUE@am__append_39 = iswctype.c
+@GL_COND_OBJ_ISWDIGIT_TRUE@am__append_40 = iswdigit.c
+@GL_COND_OBJ_ISWPUNCT_TRUE@am__append_41 = iswpunct.c
+@GL_COND_OBJ_ISWXDIGIT_TRUE@am__append_42 = iswxdigit.c
+@GL_COND_OBJ_LISTEN_TRUE@am__append_43 = listen.c
+@GL_COND_OBJ_LOCALECONV_TRUE@am__append_44 = localeconv.c
+@GL_COND_OBJ_LOCALENAME_UNSAFE_LIMITED_FALSE@am__append_45 = localename-unsafe.c
+@GL_COND_OBJ_LOCALENAME_UNSAFE_LIMITED_TRUE@am__append_46 = localename-unsafe.c
+@GL_COND_OBJ_LOCALTIME_TRUE@am__append_47 = localtime.c
+@GL_COND_OBJ_LSTAT_TRUE@am__append_48 = lstat.c
+@GL_COND_OBJ_MBRTOC32_TRUE@am__append_49 = mbrtoc32.c
+@GL_COND_OBJ_MBRTOWC_TRUE@am__append_50 = mbrtowc.c
+@GL_COND_OBJ_MBSINIT_TRUE@am__append_51 = mbsinit.c
+@GL_COND_OBJ_MBSRTOWCS_TRUE@am__append_52 = mbsrtowcs.c
+@GL_COND_OBJ_MBTOWC_TRUE@am__append_53 = mbtowc.c
+@GL_COND_OBJ_MEMCHR_TRUE@am__append_54 = memchr.c
+@GL_COND_OBJ_MEMPCPY_TRUE@am__append_55 = mempcpy.c
+@GL_COND_OBJ_MKDIR_TRUE@am__append_56 = mkdir.c
+@GL_COND_OBJ_MKDTEMP_TRUE@am__append_57 = mkdtemp.c
+@GL_COND_OBJ_MKFIFO_TRUE@am__append_58 = mkfifo.c
+@GL_COND_OBJ_MKNOD_TRUE@am__append_59 = mknod.c
+@GL_COND_OBJ_MKSTEMP_TRUE@am__append_60 = mkstemp.c
+@GL_COND_OBJ_MSVC_INVAL_TRUE@am__append_61 = msvc-inval.c
+@GL_COND_OBJ_MSVC_NOTHROW_TRUE@am__append_62 = msvc-nothrow.c
+@GL_COND_OBJ_NL_LANGINFO_TRUE@am__append_63 = nl_langinfo.c
+@GL_COND_OBJ_NL_LANGINFO_LOCK_TRUE@am__append_64 = nl_langinfo-lock.c
+@GL_COND_OBJ_OPEN_TRUE@am__append_65 = open.c
+@GL_COND_OBJ_PTHREAD_ONCE_TRUE@am__append_66 = pthread-once.c
+@GL_COND_OBJ_READLINK_TRUE@am__append_67 = readlink.c
+@GL_COND_OBJ_REALLOC_POSIX_TRUE@am__append_68 = realloc.c
+@GL_COND_OBJ_RECV_TRUE@am__append_69 = recv.c
+@GL_COND_OBJ_RECVFROM_TRUE@am__append_70 = recvfrom.c
+@GL_COND_OBJ_REGEX_TRUE@am__append_71 = regex.c
+@GL_COND_OBJ_SELECT_TRUE@am__append_72 = select.c
+@GL_COND_OBJ_SEND_TRUE@am__append_73 = send.c
+@GL_COND_OBJ_SENDTO_TRUE@am__append_74 = sendto.c
+@GL_COND_OBJ_SERVENT_TRUE@am__append_75 = servent.c
+@GL_COND_OBJ_SETENV_TRUE@am__append_76 = setenv.c
+@GL_COND_OBJ_SETLOCALE_TRUE@am__append_77 = setlocale.c
+@GL_COND_OBJ_SETLOCALE_FIXES_TRUE@am__append_78 = setlocale-fixes.c
+@GL_COND_OBJ_SETLOCALE_LOCK_TRUE@am__append_79 = setlocale-lock.c
+@GL_COND_OBJ_SETSOCKOPT_TRUE@am__append_80 = setsockopt.c
+@GL_COND_OBJ_SHUTDOWN_TRUE@am__append_81 = shutdown.c
+@GL_COND_OBJ_SIGNBIT3_TRUE@am__append_82 = signbitf.c signbitd.c signbitl.c
+@GL_COND_OBJ_SOCKET_TRUE@am__append_83 = socket.c
+@GL_COND_OBJ_STAT_TRUE@am__append_84 = stat.c
+@GL_GENERATE_STDBIT_H_TRUE@am__append_85 = stdc_memreverse8u.c \
+@GL_GENERATE_STDBIT_H_TRUE@	stdc_rotate_left.c
+@GL_COND_OBJ_STDIO_READ_TRUE@am__append_86 = stdio-read.c
+@GL_COND_OBJ_STDIO_WRITE_TRUE@am__append_87 = stdio-write.c
+@GL_COND_OBJ_STDIO_CONSOLESAFE_TRUE@am__append_88 = stdio-consolesafe.c
+@GL_COND_OBJ_STRDUP_TRUE@am__append_89 = strdup.c
+@GL_COND_OBJ_STRERROR_OVERRIDE_TRUE@am__append_90 = strerror-override.c
+@GL_COND_OBJ_STRNCASECMP_TRUE@am__append_91 = strncasecmp.c
+@GL_COND_OBJ_STRNCPY_TRUE@am__append_92 = strncpy.c
+@GL_COND_OBJ_STRNDUP_TRUE@am__append_93 = strndup.c
+@GL_COND_OBJ_STRNLEN_TRUE@am__append_94 = strnlen.c
+@GL_COND_OBJ_STRPTIME_TRUE@am__append_95 = strptime.c
+@GL_COND_OBJ_STRTOD_TRUE@am__append_96 = strtod.c
+@GL_COND_OBJ_STRVERSCMP_TRUE@am__append_97 = strverscmp.c
+@GL_COND_OBJ_TIME_R_TRUE@am__append_98 = time_r.c
+@GL_COND_OBJ_TZSANITIZE_TRUE@am__append_99 = tzsanitize.c
+@GL_COND_OBJ_UNAME_TRUE@am__append_100 = uname.c
+@LIBUNISTRING_COMPILE_UNICASE_TOLOWER_TRUE@am__append_101 = unicase/tolower.c
+@LIBUNISTRING_COMPILE_UNICASE_TOUPPER_TRUE@am__append_102 = unicase/toupper.c
+@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_ALNUM_TRUE@am__append_103 = unictype/ctype_alnum.c
+@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_ALPHA_TRUE@am__append_104 = unictype/ctype_alpha.c
+@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_BLANK_TRUE@am__append_105 = unictype/ctype_blank.c
+@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_CNTRL_TRUE@am__append_106 = unictype/ctype_cntrl.c
+@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_DIGIT_TRUE@am__append_107 = unictype/ctype_digit.c
+@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_GRAPH_TRUE@am__append_108 = unictype/ctype_graph.c
+@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_LOWER_TRUE@am__append_109 = unictype/ctype_lower.c
+@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_PRINT_TRUE@am__append_110 = unictype/ctype_print.c
+@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_PUNCT_TRUE@am__append_111 = unictype/ctype_punct.c
+@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_SPACE_TRUE@am__append_112 = unictype/ctype_space.c
+@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_UPPER_TRUE@am__append_113 = unictype/ctype_upper.c
+@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_XDIGIT_TRUE@am__append_114 = unictype/ctype_xdigit.c
 
 # Note: Compilation of this file takes a long time with gcc ≥ 11, ≤ 13.2 and
 # option -fanalyzer. See <https://gcc.gnu.org/PR110112>.
@@ -324,22 +332,22 @@ host_triplet = @host@
 # An alternative workaround would be to pass the option -fno-analyzer, using
 # the technique from
 # https://www.gnu.org/software/automake/manual/html_node/Per_002dObject-Flags.html
-@LIBUNISTRING_COMPILE_UNINAME_UNINAME_TRUE@am__append_109 = uniname/uniname.c
-@LIBUNISTRING_COMPILE_UNISTR_U32_CHR_TRUE@am__append_110 = unistr/u32-chr.c
-@LIBUNISTRING_COMPILE_UNISTR_U32_CPY_TRUE@am__append_111 = unistr/u32-cpy.c
-@LIBUNISTRING_COMPILE_UNISTR_U32_PCPY_TRUE@am__append_112 = unistr/u32-pcpy.c
-@LIBUNISTRING_COMPILE_UNISTR_U32_STRCAT_TRUE@am__append_113 = unistr/u32-strcat.c
-@LIBUNISTRING_COMPILE_UNISTR_U32_STRLEN_TRUE@am__append_114 = unistr/u32-strlen.c
-@LIBUNISTRING_COMPILE_UNIWIDTH_WIDTH_TRUE@am__append_115 = uniwidth/width.c
-@GL_COND_OBJ_UNSETENV_TRUE@am__append_116 = unsetenv.c
-@GL_COND_OBJ_WCRTOMB_TRUE@am__append_117 = wcrtomb.c
-@GL_COND_OBJ_WCTYPE_TRUE@am__append_118 = wctype.c
-@GL_COND_OBJ_WINDOWS_MUTEX_TRUE@am__append_119 = windows-mutex.c
-@GL_COND_OBJ_WINDOWS_ONCE_TRUE@am__append_120 = windows-once.c
-@GL_COND_OBJ_WINDOWS_RECMUTEX_TRUE@am__append_121 = windows-recmutex.c
-@GL_COND_OBJ_WINDOWS_RWLOCK_TRUE@am__append_122 = windows-rwlock.c
-@GL_COND_OBJ_WMEMCHR_TRUE@am__append_123 = wmemchr.c
-@GL_COND_OBJ_WMEMPCPY_TRUE@am__append_124 = wmempcpy.c
+@LIBUNISTRING_COMPILE_UNINAME_UNINAME_TRUE@am__append_115 = uniname/uniname.c
+@LIBUNISTRING_COMPILE_UNISTR_U32_CHR_TRUE@am__append_116 = unistr/u32-chr.c
+@LIBUNISTRING_COMPILE_UNISTR_U32_CPY_TRUE@am__append_117 = unistr/u32-cpy.c
+@LIBUNISTRING_COMPILE_UNISTR_U32_PCPY_TRUE@am__append_118 = unistr/u32-pcpy.c
+@LIBUNISTRING_COMPILE_UNISTR_U32_STRCAT_TRUE@am__append_119 = unistr/u32-strcat.c
+@LIBUNISTRING_COMPILE_UNISTR_U32_STRLEN_TRUE@am__append_120 = unistr/u32-strlen.c
+@LIBUNISTRING_COMPILE_UNIWIDTH_WIDTH_TRUE@am__append_121 = uniwidth/width.c
+@GL_COND_OBJ_UNSETENV_TRUE@am__append_122 = unsetenv.c
+@GL_COND_OBJ_WCRTOMB_TRUE@am__append_123 = wcrtomb.c
+@GL_COND_OBJ_WCTYPE_TRUE@am__append_124 = wctype.c
+@GL_COND_OBJ_WINDOWS_MUTEX_TRUE@am__append_125 = windows-mutex.c
+@GL_COND_OBJ_WINDOWS_ONCE_TRUE@am__append_126 = windows-once.c
+@GL_COND_OBJ_WINDOWS_RECMUTEX_TRUE@am__append_127 = windows-recmutex.c
+@GL_COND_OBJ_WINDOWS_RWLOCK_TRUE@am__append_128 = windows-rwlock.c
+@GL_COND_OBJ_WMEMCHR_TRUE@am__append_129 = wmemchr.c
+@GL_COND_OBJ_WMEMPCPY_TRUE@am__append_130 = wmempcpy.c
 subdir = gllib
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
 am__aclocal_m4_deps = $(top_srcdir)/glm4/00gnulib.m4 \
@@ -376,6 +384,7 @@ am__aclocal_m4_deps = $(top_srcdir)/glm4/00gnulib.m4 \
 	$(top_srcdir)/glm4/getdtablesize.m4 \
 	$(top_srcdir)/glm4/gethostname.m4 \
 	$(top_srcdir)/glm4/getline.m4 $(top_srcdir)/glm4/getloadavg.m4 \
+	$(top_srcdir)/glm4/getlocalename_l.m4 \
 	$(top_srcdir)/glm4/getpagesize.m4 \
 	$(top_srcdir)/glm4/getrandom.m4 $(top_srcdir)/glm4/gettext.m4 \
 	$(top_srcdir)/glm4/gettext_h.m4 \
@@ -398,7 +407,8 @@ am__aclocal_m4_deps = $(top_srcdir)/glm4/00gnulib.m4 \
 	$(top_srcdir)/glm4/iswctype.m4 $(top_srcdir)/glm4/iswdigit.m4 \
 	$(top_srcdir)/glm4/iswpunct.m4 $(top_srcdir)/glm4/iswxdigit.m4 \
 	$(top_srcdir)/glm4/langinfo_h.m4 \
-	$(top_srcdir)/glm4/largefile.m4 $(top_srcdir)/glm4/ldexp.m4 \
+	$(top_srcdir)/glm4/largefile.m4 \
+	$(top_srcdir)/glm4/lcmessage.m4 $(top_srcdir)/glm4/ldexp.m4 \
 	$(top_srcdir)/glm4/lib-ld.m4 $(top_srcdir)/glm4/lib-link.m4 \
 	$(top_srcdir)/glm4/lib-prefix.m4 \
 	$(top_srcdir)/glm4/libsigsegv.m4 \
@@ -413,6 +423,7 @@ am__aclocal_m4_deps = $(top_srcdir)/glm4/00gnulib.m4 \
 	$(top_srcdir)/glm4/locale-ja.m4 \
 	$(top_srcdir)/glm4/locale-zh.m4 $(top_srcdir)/glm4/locale_h.m4 \
 	$(top_srcdir)/glm4/localeconv.m4 \
+	$(top_srcdir)/glm4/localename.m4 \
 	$(top_srcdir)/glm4/localtime.m4 $(top_srcdir)/glm4/lock.m4 \
 	$(top_srcdir)/glm4/lstat.m4 $(top_srcdir)/glm4/malloc.m4 \
 	$(top_srcdir)/glm4/malloca.m4 $(top_srcdir)/glm4/math_h.m4 \
@@ -445,7 +456,7 @@ am__aclocal_m4_deps = $(top_srcdir)/glm4/00gnulib.m4 \
 	$(top_srcdir)/glm4/readlink.m4 $(top_srcdir)/glm4/realloc.m4 \
 	$(top_srcdir)/glm4/regex.m4 $(top_srcdir)/glm4/sched_h.m4 \
 	$(top_srcdir)/glm4/select.m4 $(top_srcdir)/glm4/servent.m4 \
-	$(top_srcdir)/glm4/setenv.m4 \
+	$(top_srcdir)/glm4/setenv.m4 $(top_srcdir)/glm4/setlocale.m4 \
 	$(top_srcdir)/glm4/setlocale_null.m4 \
 	$(top_srcdir)/glm4/sha1.m4 $(top_srcdir)/glm4/signal_h.m4 \
 	$(top_srcdir)/glm4/signbit.m4 $(top_srcdir)/glm4/socketlib.m4 \
@@ -540,30 +551,33 @@ am__libgnu_a_SOURCES_DIST = accept.c arpa_inet.c basename-lgpl.c \
 	fd-hook.c filenamecat-lgpl.c float.c itold.c free.c fseterr.c \
 	fstat.c getcwd-lgpl.c getdate.c getdelim.c getdomainname.c \
 	getdtablesize.c gethostname.c getline.c getloadavg.c \
-	getpagesize.c getpeername.c getrandom.c getsockname.c \
-	getsockopt.c gettext.h gettimeofday.c \
-	malloc/dynarray_at_failure.c malloc/dynarray_emplace_enlarge.c \
-	malloc/dynarray_finalize.c malloc/dynarray_resize.c \
-	malloc/dynarray_resize_clear.c hard-locale.c idx.h inet_ntop.c \
-	inet_pton.c ioctl.c isblank.c isinf.c iswblank.c iswctype.c \
-	iswdigit.c iswpunct.c iswxdigit.c listen.c localcharset.c \
-	localeconv.c localeinfo.c localtime.c glthread/lock.h \
-	glthread/lock.c lstat.c malloca.c math.c mbrtoc32.c mbrtowc.c \
-	mbsinit.c mbsrtoc32s.c mbsrtowcs.c mbszero.c mbtowc.c memchr.c \
-	memeq.c mempcpy.c minmax.h mkdir.c mkdtemp.c mkfifo.c mknod.c \
-	mkstemp.c msvc-inval.c msvc-nothrow.c nl_langinfo.c \
-	nl_langinfo-lock.c glthread/once.h glthread/once.c open.c \
-	pthread-once.c readlink.c realloc.c recv.c recvfrom.c regex.c \
-	select.c send.c sendto.c servent.c setenv.c setlocale_null.c \
-	setlocale-lock.c setlocale_null-unlocked.c setsockopt.c \
-	shutdown.c signbitf.c signbitd.c signbitl.c socket.c sockets.h \
-	sockets.c stat.c stat-time.c stdc_memreverse8u.c stdio-read.c \
+	getlocalename_l-unsafe.c localename-table.c getpagesize.c \
+	getpeername.c getrandom.c getsockname.c getsockopt.c gettext.h \
+	gettimeofday.c malloc/dynarray_at_failure.c \
+	malloc/dynarray_emplace_enlarge.c malloc/dynarray_finalize.c \
+	malloc/dynarray_resize.c malloc/dynarray_resize_clear.c \
+	hard-locale.c idx.h inet_ntop.c inet_pton.c ioctl.c isblank.c \
+	isinf.c iswblank.c iswctype.c iswdigit.c iswpunct.c \
+	iswxdigit.c listen.c localcharset.c localeconv.c localeinfo.c \
+	localename.c localename-environ.c localename-unsafe.c \
+	localtime.c glthread/lock.h glthread/lock.c lstat.c malloca.c \
+	math.c mbrtoc32.c mbrtowc.c mbsinit.c mbsrtoc32s.c mbsrtowcs.c \
+	mbszero.c mbtowc.c memchr.c memeq.c mempcpy.c minmax.h mkdir.c \
+	mkdtemp.c mkfifo.c mknod.c mkstemp.c msvc-inval.c \
+	msvc-nothrow.c nl_langinfo.c nl_langinfo-lock.c \
+	glthread/once.h glthread/once.c open.c pthread-once.c \
+	readlink.c realloc.c recv.c recvfrom.c regex.c select.c send.c \
+	sendto.c servent.c setenv.c setlocale.c setlocale-fixes.c \
+	setlocale_null.c setlocale-lock.c setlocale_null-unlocked.c \
+	setsockopt.c shutdown.c signbitf.c signbitd.c signbitl.c \
+	socket.c sockets.h sockets.c stat.c stat-time.c \
+	stdc_memreverse8u.c stdc_rotate_left.c stdio-read.c \
 	stdio-write.c stdio-consolesafe.c stdlib.c strdup.c streq.c \
 	strerror-override.c strncasecmp.c strncpy.c strndup.c \
 	strnlen.c strnlen1.h strnlen1.c strnul.c strptime.c strtod.c \
-	strverscmp.c sys_socket.c tempname.c glthread/threadlib.c \
-	time_r.c tzsanitize.c uname.c unicase/tolower.c \
-	unicase/toupper.c unictype/ctype_alnum.c \
+	strverscmp.c sys_socket.c tempname.c thread-optim.c \
+	glthread/threadlib.c time_r.c tzsanitize.c uname.c \
+	unicase/tolower.c unicase/toupper.c unictype/ctype_alnum.c \
 	unictype/ctype_alpha.c unictype/ctype_blank.c \
 	unictype/ctype_cntrl.c unictype/ctype_digit.c \
 	unictype/ctype_graph.c unictype/ctype_lower.c \
@@ -605,142 +619,150 @@ am__libgnu_a_SOURCES_DIST = accept.c arpa_inet.c basename-lgpl.c \
 @GL_COND_OBJ_GETLINE_TRUE@am__objects_23 = libgnu_a-getline.$(OBJEXT)
 @GL_COND_OBJ_GETLOADAVG_TRUE@am__objects_24 =  \
 @GL_COND_OBJ_GETLOADAVG_TRUE@	libgnu_a-getloadavg.$(OBJEXT)
-@GL_COND_OBJ_GETPAGESIZE_TRUE@am__objects_25 =  \
+@GL_COND_OBJ_GETLOCALENAME_L_UNSAFE_LIMITED_FALSE@am__objects_25 = libgnu_a-getlocalename_l-unsafe.$(OBJEXT)
+@GL_COND_OBJ_GETLOCALENAME_L_UNSAFE_LIMITED_TRUE@am__objects_26 = libgnu_a-getlocalename_l-unsafe.$(OBJEXT)
+@GL_COND_OBJ_GETPAGESIZE_TRUE@am__objects_27 =  \
 @GL_COND_OBJ_GETPAGESIZE_TRUE@	libgnu_a-getpagesize.$(OBJEXT)
-@GL_COND_OBJ_GETPEERNAME_TRUE@am__objects_26 =  \
+@GL_COND_OBJ_GETPEERNAME_TRUE@am__objects_28 =  \
 @GL_COND_OBJ_GETPEERNAME_TRUE@	libgnu_a-getpeername.$(OBJEXT)
-@GL_COND_OBJ_GETRANDOM_TRUE@am__objects_27 =  \
+@GL_COND_OBJ_GETRANDOM_TRUE@am__objects_29 =  \
 @GL_COND_OBJ_GETRANDOM_TRUE@	libgnu_a-getrandom.$(OBJEXT)
-@GL_COND_OBJ_GETSOCKNAME_TRUE@am__objects_28 =  \
+@GL_COND_OBJ_GETSOCKNAME_TRUE@am__objects_30 =  \
 @GL_COND_OBJ_GETSOCKNAME_TRUE@	libgnu_a-getsockname.$(OBJEXT)
-@GL_COND_OBJ_GETSOCKOPT_TRUE@am__objects_29 =  \
+@GL_COND_OBJ_GETSOCKOPT_TRUE@am__objects_31 =  \
 @GL_COND_OBJ_GETSOCKOPT_TRUE@	libgnu_a-getsockopt.$(OBJEXT)
-@GL_COND_OBJ_GETTIMEOFDAY_TRUE@am__objects_30 = libgnu_a-gettimeofday.$(OBJEXT)
+@GL_COND_OBJ_GETTIMEOFDAY_TRUE@am__objects_32 = libgnu_a-gettimeofday.$(OBJEXT)
 am__dirstamp = $(am__leading_dot)dirstamp
-@GL_COND_OBJ_INET_NTOP_TRUE@am__objects_31 =  \
+@GL_COND_OBJ_INET_NTOP_TRUE@am__objects_33 =  \
 @GL_COND_OBJ_INET_NTOP_TRUE@	libgnu_a-inet_ntop.$(OBJEXT)
-@GL_COND_OBJ_INET_PTON_TRUE@am__objects_32 =  \
+@GL_COND_OBJ_INET_PTON_TRUE@am__objects_34 =  \
 @GL_COND_OBJ_INET_PTON_TRUE@	libgnu_a-inet_pton.$(OBJEXT)
-@GL_COND_OBJ_IOCTL_TRUE@am__objects_33 = libgnu_a-ioctl.$(OBJEXT)
-@GL_COND_OBJ_ISBLANK_TRUE@am__objects_34 = libgnu_a-isblank.$(OBJEXT)
-@GL_COND_OBJ_ISINF_TRUE@am__objects_35 = libgnu_a-isinf.$(OBJEXT)
-@GL_COND_OBJ_ISWBLANK_TRUE@am__objects_36 =  \
+@GL_COND_OBJ_IOCTL_TRUE@am__objects_35 = libgnu_a-ioctl.$(OBJEXT)
+@GL_COND_OBJ_ISBLANK_TRUE@am__objects_36 = libgnu_a-isblank.$(OBJEXT)
+@GL_COND_OBJ_ISINF_TRUE@am__objects_37 = libgnu_a-isinf.$(OBJEXT)
+@GL_COND_OBJ_ISWBLANK_TRUE@am__objects_38 =  \
 @GL_COND_OBJ_ISWBLANK_TRUE@	libgnu_a-iswblank.$(OBJEXT)
-@GL_COND_OBJ_ISWCTYPE_TRUE@am__objects_37 =  \
+@GL_COND_OBJ_ISWCTYPE_TRUE@am__objects_39 =  \
 @GL_COND_OBJ_ISWCTYPE_TRUE@	libgnu_a-iswctype.$(OBJEXT)
-@GL_COND_OBJ_ISWDIGIT_TRUE@am__objects_38 =  \
+@GL_COND_OBJ_ISWDIGIT_TRUE@am__objects_40 =  \
 @GL_COND_OBJ_ISWDIGIT_TRUE@	libgnu_a-iswdigit.$(OBJEXT)
-@GL_COND_OBJ_ISWPUNCT_TRUE@am__objects_39 =  \
+@GL_COND_OBJ_ISWPUNCT_TRUE@am__objects_41 =  \
 @GL_COND_OBJ_ISWPUNCT_TRUE@	libgnu_a-iswpunct.$(OBJEXT)
-@GL_COND_OBJ_ISWXDIGIT_TRUE@am__objects_40 =  \
+@GL_COND_OBJ_ISWXDIGIT_TRUE@am__objects_42 =  \
 @GL_COND_OBJ_ISWXDIGIT_TRUE@	libgnu_a-iswxdigit.$(OBJEXT)
-@GL_COND_OBJ_LISTEN_TRUE@am__objects_41 = libgnu_a-listen.$(OBJEXT)
-@GL_COND_OBJ_LOCALECONV_TRUE@am__objects_42 =  \
+@GL_COND_OBJ_LISTEN_TRUE@am__objects_43 = libgnu_a-listen.$(OBJEXT)
+@GL_COND_OBJ_LOCALECONV_TRUE@am__objects_44 =  \
 @GL_COND_OBJ_LOCALECONV_TRUE@	libgnu_a-localeconv.$(OBJEXT)
-@GL_COND_OBJ_LOCALTIME_TRUE@am__objects_43 =  \
+@GL_COND_OBJ_LOCALENAME_UNSAFE_LIMITED_FALSE@am__objects_45 = libgnu_a-localename-unsafe.$(OBJEXT)
+@GL_COND_OBJ_LOCALENAME_UNSAFE_LIMITED_TRUE@am__objects_46 = libgnu_a-localename-unsafe.$(OBJEXT)
+@GL_COND_OBJ_LOCALTIME_TRUE@am__objects_47 =  \
 @GL_COND_OBJ_LOCALTIME_TRUE@	libgnu_a-localtime.$(OBJEXT)
-@GL_COND_OBJ_LSTAT_TRUE@am__objects_44 = libgnu_a-lstat.$(OBJEXT)
-@GL_COND_OBJ_MBRTOC32_TRUE@am__objects_45 =  \
+@GL_COND_OBJ_LSTAT_TRUE@am__objects_48 = libgnu_a-lstat.$(OBJEXT)
+@GL_COND_OBJ_MBRTOC32_TRUE@am__objects_49 =  \
 @GL_COND_OBJ_MBRTOC32_TRUE@	libgnu_a-mbrtoc32.$(OBJEXT)
-@GL_COND_OBJ_MBRTOWC_TRUE@am__objects_46 = libgnu_a-mbrtowc.$(OBJEXT)
-@GL_COND_OBJ_MBSINIT_TRUE@am__objects_47 = libgnu_a-mbsinit.$(OBJEXT)
-@GL_COND_OBJ_MBSRTOWCS_TRUE@am__objects_48 =  \
+@GL_COND_OBJ_MBRTOWC_TRUE@am__objects_50 = libgnu_a-mbrtowc.$(OBJEXT)
+@GL_COND_OBJ_MBSINIT_TRUE@am__objects_51 = libgnu_a-mbsinit.$(OBJEXT)
+@GL_COND_OBJ_MBSRTOWCS_TRUE@am__objects_52 =  \
 @GL_COND_OBJ_MBSRTOWCS_TRUE@	libgnu_a-mbsrtowcs.$(OBJEXT)
-@GL_COND_OBJ_MBTOWC_TRUE@am__objects_49 = libgnu_a-mbtowc.$(OBJEXT)
-@GL_COND_OBJ_MEMCHR_TRUE@am__objects_50 = libgnu_a-memchr.$(OBJEXT)
-@GL_COND_OBJ_MEMPCPY_TRUE@am__objects_51 = libgnu_a-mempcpy.$(OBJEXT)
-@GL_COND_OBJ_MKDIR_TRUE@am__objects_52 = libgnu_a-mkdir.$(OBJEXT)
-@GL_COND_OBJ_MKDTEMP_TRUE@am__objects_53 = libgnu_a-mkdtemp.$(OBJEXT)
-@GL_COND_OBJ_MKFIFO_TRUE@am__objects_54 = libgnu_a-mkfifo.$(OBJEXT)
-@GL_COND_OBJ_MKNOD_TRUE@am__objects_55 = libgnu_a-mknod.$(OBJEXT)
-@GL_COND_OBJ_MKSTEMP_TRUE@am__objects_56 = libgnu_a-mkstemp.$(OBJEXT)
-@GL_COND_OBJ_MSVC_INVAL_TRUE@am__objects_57 =  \
+@GL_COND_OBJ_MBTOWC_TRUE@am__objects_53 = libgnu_a-mbtowc.$(OBJEXT)
+@GL_COND_OBJ_MEMCHR_TRUE@am__objects_54 = libgnu_a-memchr.$(OBJEXT)
+@GL_COND_OBJ_MEMPCPY_TRUE@am__objects_55 = libgnu_a-mempcpy.$(OBJEXT)
+@GL_COND_OBJ_MKDIR_TRUE@am__objects_56 = libgnu_a-mkdir.$(OBJEXT)
+@GL_COND_OBJ_MKDTEMP_TRUE@am__objects_57 = libgnu_a-mkdtemp.$(OBJEXT)
+@GL_COND_OBJ_MKFIFO_TRUE@am__objects_58 = libgnu_a-mkfifo.$(OBJEXT)
+@GL_COND_OBJ_MKNOD_TRUE@am__objects_59 = libgnu_a-mknod.$(OBJEXT)
+@GL_COND_OBJ_MKSTEMP_TRUE@am__objects_60 = libgnu_a-mkstemp.$(OBJEXT)
+@GL_COND_OBJ_MSVC_INVAL_TRUE@am__objects_61 =  \
 @GL_COND_OBJ_MSVC_INVAL_TRUE@	libgnu_a-msvc-inval.$(OBJEXT)
-@GL_COND_OBJ_MSVC_NOTHROW_TRUE@am__objects_58 = libgnu_a-msvc-nothrow.$(OBJEXT)
-@GL_COND_OBJ_NL_LANGINFO_TRUE@am__objects_59 =  \
+@GL_COND_OBJ_MSVC_NOTHROW_TRUE@am__objects_62 = libgnu_a-msvc-nothrow.$(OBJEXT)
+@GL_COND_OBJ_NL_LANGINFO_TRUE@am__objects_63 =  \
 @GL_COND_OBJ_NL_LANGINFO_TRUE@	libgnu_a-nl_langinfo.$(OBJEXT)
-@GL_COND_OBJ_NL_LANGINFO_LOCK_TRUE@am__objects_60 = libgnu_a-nl_langinfo-lock.$(OBJEXT)
-@GL_COND_OBJ_OPEN_TRUE@am__objects_61 = libgnu_a-open.$(OBJEXT)
-@GL_COND_OBJ_PTHREAD_ONCE_TRUE@am__objects_62 = libgnu_a-pthread-once.$(OBJEXT)
-@GL_COND_OBJ_READLINK_TRUE@am__objects_63 =  \
+@GL_COND_OBJ_NL_LANGINFO_LOCK_TRUE@am__objects_64 = libgnu_a-nl_langinfo-lock.$(OBJEXT)
+@GL_COND_OBJ_OPEN_TRUE@am__objects_65 = libgnu_a-open.$(OBJEXT)
+@GL_COND_OBJ_PTHREAD_ONCE_TRUE@am__objects_66 = libgnu_a-pthread-once.$(OBJEXT)
+@GL_COND_OBJ_READLINK_TRUE@am__objects_67 =  \
 @GL_COND_OBJ_READLINK_TRUE@	libgnu_a-readlink.$(OBJEXT)
-@GL_COND_OBJ_REALLOC_POSIX_TRUE@am__objects_64 =  \
+@GL_COND_OBJ_REALLOC_POSIX_TRUE@am__objects_68 =  \
 @GL_COND_OBJ_REALLOC_POSIX_TRUE@	libgnu_a-realloc.$(OBJEXT)
-@GL_COND_OBJ_RECV_TRUE@am__objects_65 = libgnu_a-recv.$(OBJEXT)
-@GL_COND_OBJ_RECVFROM_TRUE@am__objects_66 =  \
+@GL_COND_OBJ_RECV_TRUE@am__objects_69 = libgnu_a-recv.$(OBJEXT)
+@GL_COND_OBJ_RECVFROM_TRUE@am__objects_70 =  \
 @GL_COND_OBJ_RECVFROM_TRUE@	libgnu_a-recvfrom.$(OBJEXT)
-@GL_COND_OBJ_REGEX_TRUE@am__objects_67 = libgnu_a-regex.$(OBJEXT)
-@GL_COND_OBJ_SELECT_TRUE@am__objects_68 = libgnu_a-select.$(OBJEXT)
-@GL_COND_OBJ_SEND_TRUE@am__objects_69 = libgnu_a-send.$(OBJEXT)
-@GL_COND_OBJ_SENDTO_TRUE@am__objects_70 = libgnu_a-sendto.$(OBJEXT)
-@GL_COND_OBJ_SERVENT_TRUE@am__objects_71 = libgnu_a-servent.$(OBJEXT)
-@GL_COND_OBJ_SETENV_TRUE@am__objects_72 = libgnu_a-setenv.$(OBJEXT)
-@GL_COND_OBJ_SETLOCALE_LOCK_TRUE@am__objects_73 = libgnu_a-setlocale-lock.$(OBJEXT)
-@GL_COND_OBJ_SETSOCKOPT_TRUE@am__objects_74 =  \
+@GL_COND_OBJ_REGEX_TRUE@am__objects_71 = libgnu_a-regex.$(OBJEXT)
+@GL_COND_OBJ_SELECT_TRUE@am__objects_72 = libgnu_a-select.$(OBJEXT)
+@GL_COND_OBJ_SEND_TRUE@am__objects_73 = libgnu_a-send.$(OBJEXT)
+@GL_COND_OBJ_SENDTO_TRUE@am__objects_74 = libgnu_a-sendto.$(OBJEXT)
+@GL_COND_OBJ_SERVENT_TRUE@am__objects_75 = libgnu_a-servent.$(OBJEXT)
+@GL_COND_OBJ_SETENV_TRUE@am__objects_76 = libgnu_a-setenv.$(OBJEXT)
+@GL_COND_OBJ_SETLOCALE_TRUE@am__objects_77 =  \
+@GL_COND_OBJ_SETLOCALE_TRUE@	libgnu_a-setlocale.$(OBJEXT)
+@GL_COND_OBJ_SETLOCALE_FIXES_TRUE@am__objects_78 = libgnu_a-setlocale-fixes.$(OBJEXT)
+@GL_COND_OBJ_SETLOCALE_LOCK_TRUE@am__objects_79 = libgnu_a-setlocale-lock.$(OBJEXT)
+@GL_COND_OBJ_SETSOCKOPT_TRUE@am__objects_80 =  \
 @GL_COND_OBJ_SETSOCKOPT_TRUE@	libgnu_a-setsockopt.$(OBJEXT)
-@GL_COND_OBJ_SHUTDOWN_TRUE@am__objects_75 =  \
+@GL_COND_OBJ_SHUTDOWN_TRUE@am__objects_81 =  \
 @GL_COND_OBJ_SHUTDOWN_TRUE@	libgnu_a-shutdown.$(OBJEXT)
-@GL_COND_OBJ_SIGNBIT3_TRUE@am__objects_76 =  \
+@GL_COND_OBJ_SIGNBIT3_TRUE@am__objects_82 =  \
 @GL_COND_OBJ_SIGNBIT3_TRUE@	libgnu_a-signbitf.$(OBJEXT) \
 @GL_COND_OBJ_SIGNBIT3_TRUE@	libgnu_a-signbitd.$(OBJEXT) \
 @GL_COND_OBJ_SIGNBIT3_TRUE@	libgnu_a-signbitl.$(OBJEXT)
-@GL_COND_OBJ_SOCKET_TRUE@am__objects_77 = libgnu_a-socket.$(OBJEXT)
-@GL_COND_OBJ_STAT_TRUE@am__objects_78 = libgnu_a-stat.$(OBJEXT)
-@GL_GENERATE_STDBIT_H_TRUE@am__objects_79 = libgnu_a-stdc_memreverse8u.$(OBJEXT)
-@GL_COND_OBJ_STDIO_READ_TRUE@am__objects_80 =  \
+@GL_COND_OBJ_SOCKET_TRUE@am__objects_83 = libgnu_a-socket.$(OBJEXT)
+@GL_COND_OBJ_STAT_TRUE@am__objects_84 = libgnu_a-stat.$(OBJEXT)
+@GL_GENERATE_STDBIT_H_TRUE@am__objects_85 = libgnu_a-stdc_memreverse8u.$(OBJEXT) \
+@GL_GENERATE_STDBIT_H_TRUE@	libgnu_a-stdc_rotate_left.$(OBJEXT)
+@GL_COND_OBJ_STDIO_READ_TRUE@am__objects_86 =  \
 @GL_COND_OBJ_STDIO_READ_TRUE@	libgnu_a-stdio-read.$(OBJEXT)
-@GL_COND_OBJ_STDIO_WRITE_TRUE@am__objects_81 =  \
+@GL_COND_OBJ_STDIO_WRITE_TRUE@am__objects_87 =  \
 @GL_COND_OBJ_STDIO_WRITE_TRUE@	libgnu_a-stdio-write.$(OBJEXT)
-@GL_COND_OBJ_STDIO_CONSOLESAFE_TRUE@am__objects_82 = libgnu_a-stdio-consolesafe.$(OBJEXT)
-@GL_COND_OBJ_STRDUP_TRUE@am__objects_83 = libgnu_a-strdup.$(OBJEXT)
-@GL_COND_OBJ_STRERROR_OVERRIDE_TRUE@am__objects_84 = libgnu_a-strerror-override.$(OBJEXT)
-@GL_COND_OBJ_STRNCASECMP_TRUE@am__objects_85 =  \
+@GL_COND_OBJ_STDIO_CONSOLESAFE_TRUE@am__objects_88 = libgnu_a-stdio-consolesafe.$(OBJEXT)
+@GL_COND_OBJ_STRDUP_TRUE@am__objects_89 = libgnu_a-strdup.$(OBJEXT)
+@GL_COND_OBJ_STRERROR_OVERRIDE_TRUE@am__objects_90 = libgnu_a-strerror-override.$(OBJEXT)
+@GL_COND_OBJ_STRNCASECMP_TRUE@am__objects_91 =  \
 @GL_COND_OBJ_STRNCASECMP_TRUE@	libgnu_a-strncasecmp.$(OBJEXT)
-@GL_COND_OBJ_STRNCPY_TRUE@am__objects_86 = libgnu_a-strncpy.$(OBJEXT)
-@GL_COND_OBJ_STRNDUP_TRUE@am__objects_87 = libgnu_a-strndup.$(OBJEXT)
-@GL_COND_OBJ_STRNLEN_TRUE@am__objects_88 = libgnu_a-strnlen.$(OBJEXT)
-@GL_COND_OBJ_STRPTIME_TRUE@am__objects_89 =  \
+@GL_COND_OBJ_STRNCPY_TRUE@am__objects_92 = libgnu_a-strncpy.$(OBJEXT)
+@GL_COND_OBJ_STRNDUP_TRUE@am__objects_93 = libgnu_a-strndup.$(OBJEXT)
+@GL_COND_OBJ_STRNLEN_TRUE@am__objects_94 = libgnu_a-strnlen.$(OBJEXT)
+@GL_COND_OBJ_STRPTIME_TRUE@am__objects_95 =  \
 @GL_COND_OBJ_STRPTIME_TRUE@	libgnu_a-strptime.$(OBJEXT)
-@GL_COND_OBJ_STRTOD_TRUE@am__objects_90 = libgnu_a-strtod.$(OBJEXT)
-@GL_COND_OBJ_STRVERSCMP_TRUE@am__objects_91 =  \
+@GL_COND_OBJ_STRTOD_TRUE@am__objects_96 = libgnu_a-strtod.$(OBJEXT)
+@GL_COND_OBJ_STRVERSCMP_TRUE@am__objects_97 =  \
 @GL_COND_OBJ_STRVERSCMP_TRUE@	libgnu_a-strverscmp.$(OBJEXT)
-@GL_COND_OBJ_TIME_R_TRUE@am__objects_92 = libgnu_a-time_r.$(OBJEXT)
-@GL_COND_OBJ_TZSANITIZE_TRUE@am__objects_93 =  \
+@GL_COND_OBJ_TIME_R_TRUE@am__objects_98 = libgnu_a-time_r.$(OBJEXT)
+@GL_COND_OBJ_TZSANITIZE_TRUE@am__objects_99 =  \
 @GL_COND_OBJ_TZSANITIZE_TRUE@	libgnu_a-tzsanitize.$(OBJEXT)
-@GL_COND_OBJ_UNAME_TRUE@am__objects_94 = libgnu_a-uname.$(OBJEXT)
-@LIBUNISTRING_COMPILE_UNICASE_TOLOWER_TRUE@am__objects_95 = unicase/libgnu_a-tolower.$(OBJEXT)
-@LIBUNISTRING_COMPILE_UNICASE_TOUPPER_TRUE@am__objects_96 = unicase/libgnu_a-toupper.$(OBJEXT)
-@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_ALNUM_TRUE@am__objects_97 = unictype/libgnu_a-ctype_alnum.$(OBJEXT)
-@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_ALPHA_TRUE@am__objects_98 = unictype/libgnu_a-ctype_alpha.$(OBJEXT)
-@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_BLANK_TRUE@am__objects_99 = unictype/libgnu_a-ctype_blank.$(OBJEXT)
-@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_CNTRL_TRUE@am__objects_100 = unictype/libgnu_a-ctype_cntrl.$(OBJEXT)
-@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_DIGIT_TRUE@am__objects_101 = unictype/libgnu_a-ctype_digit.$(OBJEXT)
-@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_GRAPH_TRUE@am__objects_102 = unictype/libgnu_a-ctype_graph.$(OBJEXT)
-@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_LOWER_TRUE@am__objects_103 = unictype/libgnu_a-ctype_lower.$(OBJEXT)
-@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_PRINT_TRUE@am__objects_104 = unictype/libgnu_a-ctype_print.$(OBJEXT)
-@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_PUNCT_TRUE@am__objects_105 = unictype/libgnu_a-ctype_punct.$(OBJEXT)
-@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_SPACE_TRUE@am__objects_106 = unictype/libgnu_a-ctype_space.$(OBJEXT)
-@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_UPPER_TRUE@am__objects_107 = unictype/libgnu_a-ctype_upper.$(OBJEXT)
-@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_XDIGIT_TRUE@am__objects_108 = unictype/libgnu_a-ctype_xdigit.$(OBJEXT)
-@LIBUNISTRING_COMPILE_UNINAME_UNINAME_TRUE@am__objects_109 = uniname/libgnu_a-uniname.$(OBJEXT)
-@LIBUNISTRING_COMPILE_UNISTR_U32_CHR_TRUE@am__objects_110 = unistr/libgnu_a-u32-chr.$(OBJEXT)
-@LIBUNISTRING_COMPILE_UNISTR_U32_CPY_TRUE@am__objects_111 = unistr/libgnu_a-u32-cpy.$(OBJEXT)
-@LIBUNISTRING_COMPILE_UNISTR_U32_PCPY_TRUE@am__objects_112 = unistr/libgnu_a-u32-pcpy.$(OBJEXT)
-@LIBUNISTRING_COMPILE_UNISTR_U32_STRCAT_TRUE@am__objects_113 = unistr/libgnu_a-u32-strcat.$(OBJEXT)
-@LIBUNISTRING_COMPILE_UNISTR_U32_STRLEN_TRUE@am__objects_114 = unistr/libgnu_a-u32-strlen.$(OBJEXT)
-@LIBUNISTRING_COMPILE_UNIWIDTH_WIDTH_TRUE@am__objects_115 = uniwidth/libgnu_a-width.$(OBJEXT)
-@GL_COND_OBJ_UNSETENV_TRUE@am__objects_116 =  \
+@GL_COND_OBJ_UNAME_TRUE@am__objects_100 = libgnu_a-uname.$(OBJEXT)
+@LIBUNISTRING_COMPILE_UNICASE_TOLOWER_TRUE@am__objects_101 = unicase/libgnu_a-tolower.$(OBJEXT)
+@LIBUNISTRING_COMPILE_UNICASE_TOUPPER_TRUE@am__objects_102 = unicase/libgnu_a-toupper.$(OBJEXT)
+@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_ALNUM_TRUE@am__objects_103 = unictype/libgnu_a-ctype_alnum.$(OBJEXT)
+@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_ALPHA_TRUE@am__objects_104 = unictype/libgnu_a-ctype_alpha.$(OBJEXT)
+@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_BLANK_TRUE@am__objects_105 = unictype/libgnu_a-ctype_blank.$(OBJEXT)
+@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_CNTRL_TRUE@am__objects_106 = unictype/libgnu_a-ctype_cntrl.$(OBJEXT)
+@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_DIGIT_TRUE@am__objects_107 = unictype/libgnu_a-ctype_digit.$(OBJEXT)
+@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_GRAPH_TRUE@am__objects_108 = unictype/libgnu_a-ctype_graph.$(OBJEXT)
+@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_LOWER_TRUE@am__objects_109 = unictype/libgnu_a-ctype_lower.$(OBJEXT)
+@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_PRINT_TRUE@am__objects_110 = unictype/libgnu_a-ctype_print.$(OBJEXT)
+@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_PUNCT_TRUE@am__objects_111 = unictype/libgnu_a-ctype_punct.$(OBJEXT)
+@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_SPACE_TRUE@am__objects_112 = unictype/libgnu_a-ctype_space.$(OBJEXT)
+@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_UPPER_TRUE@am__objects_113 = unictype/libgnu_a-ctype_upper.$(OBJEXT)
+@LIBUNISTRING_COMPILE_UNICTYPE_CTYPE_XDIGIT_TRUE@am__objects_114 = unictype/libgnu_a-ctype_xdigit.$(OBJEXT)
+@LIBUNISTRING_COMPILE_UNINAME_UNINAME_TRUE@am__objects_115 = uniname/libgnu_a-uniname.$(OBJEXT)
+@LIBUNISTRING_COMPILE_UNISTR_U32_CHR_TRUE@am__objects_116 = unistr/libgnu_a-u32-chr.$(OBJEXT)
+@LIBUNISTRING_COMPILE_UNISTR_U32_CPY_TRUE@am__objects_117 = unistr/libgnu_a-u32-cpy.$(OBJEXT)
+@LIBUNISTRING_COMPILE_UNISTR_U32_PCPY_TRUE@am__objects_118 = unistr/libgnu_a-u32-pcpy.$(OBJEXT)
+@LIBUNISTRING_COMPILE_UNISTR_U32_STRCAT_TRUE@am__objects_119 = unistr/libgnu_a-u32-strcat.$(OBJEXT)
+@LIBUNISTRING_COMPILE_UNISTR_U32_STRLEN_TRUE@am__objects_120 = unistr/libgnu_a-u32-strlen.$(OBJEXT)
+@LIBUNISTRING_COMPILE_UNIWIDTH_WIDTH_TRUE@am__objects_121 = uniwidth/libgnu_a-width.$(OBJEXT)
+@GL_COND_OBJ_UNSETENV_TRUE@am__objects_122 =  \
 @GL_COND_OBJ_UNSETENV_TRUE@	libgnu_a-unsetenv.$(OBJEXT)
-@GL_COND_OBJ_WCRTOMB_TRUE@am__objects_117 =  \
+@GL_COND_OBJ_WCRTOMB_TRUE@am__objects_123 =  \
 @GL_COND_OBJ_WCRTOMB_TRUE@	libgnu_a-wcrtomb.$(OBJEXT)
-@GL_COND_OBJ_WCTYPE_TRUE@am__objects_118 = libgnu_a-wctype.$(OBJEXT)
-@GL_COND_OBJ_WINDOWS_MUTEX_TRUE@am__objects_119 = libgnu_a-windows-mutex.$(OBJEXT)
-@GL_COND_OBJ_WINDOWS_ONCE_TRUE@am__objects_120 = libgnu_a-windows-once.$(OBJEXT)
-@GL_COND_OBJ_WINDOWS_RECMUTEX_TRUE@am__objects_121 = libgnu_a-windows-recmutex.$(OBJEXT)
-@GL_COND_OBJ_WINDOWS_RWLOCK_TRUE@am__objects_122 = libgnu_a-windows-rwlock.$(OBJEXT)
-@GL_COND_OBJ_WMEMCHR_TRUE@am__objects_123 =  \
+@GL_COND_OBJ_WCTYPE_TRUE@am__objects_124 = libgnu_a-wctype.$(OBJEXT)
+@GL_COND_OBJ_WINDOWS_MUTEX_TRUE@am__objects_125 = libgnu_a-windows-mutex.$(OBJEXT)
+@GL_COND_OBJ_WINDOWS_ONCE_TRUE@am__objects_126 = libgnu_a-windows-once.$(OBJEXT)
+@GL_COND_OBJ_WINDOWS_RECMUTEX_TRUE@am__objects_127 = libgnu_a-windows-recmutex.$(OBJEXT)
+@GL_COND_OBJ_WINDOWS_RWLOCK_TRUE@am__objects_128 = libgnu_a-windows-rwlock.$(OBJEXT)
+@GL_COND_OBJ_WMEMCHR_TRUE@am__objects_129 =  \
 @GL_COND_OBJ_WMEMCHR_TRUE@	libgnu_a-wmemchr.$(OBJEXT)
-@GL_COND_OBJ_WMEMPCPY_TRUE@am__objects_124 =  \
+@GL_COND_OBJ_WMEMPCPY_TRUE@am__objects_130 =  \
 @GL_COND_OBJ_WMEMPCPY_TRUE@	libgnu_a-wmempcpy.$(OBJEXT)
 am_libgnu_a_OBJECTS = $(am__objects_1) libgnu_a-arpa_inet.$(OBJEXT) \
 	libgnu_a-basename-lgpl.$(OBJEXT) $(am__objects_2) \
@@ -766,59 +788,65 @@ am_libgnu_a_OBJECTS = $(am__objects_1) libgnu_a-arpa_inet.$(OBJEXT) \
 	$(am__objects_16) $(am__objects_17) $(am__objects_18) \
 	$(am__objects_19) $(am__objects_20) $(am__objects_21) \
 	$(am__objects_22) $(am__objects_23) $(am__objects_24) \
-	$(am__objects_25) $(am__objects_26) $(am__objects_27) \
-	$(am__objects_28) $(am__objects_29) $(am__objects_30) \
+	$(am__objects_25) libgnu_a-localename-table.$(OBJEXT) \
+	$(am__objects_26) $(am__objects_27) $(am__objects_28) \
+	$(am__objects_29) $(am__objects_30) $(am__objects_31) \
+	$(am__objects_32) \
 	malloc/libgnu_a-dynarray_at_failure.$(OBJEXT) \
 	malloc/libgnu_a-dynarray_emplace_enlarge.$(OBJEXT) \
 	malloc/libgnu_a-dynarray_finalize.$(OBJEXT) \
 	malloc/libgnu_a-dynarray_resize.$(OBJEXT) \
 	malloc/libgnu_a-dynarray_resize_clear.$(OBJEXT) \
-	libgnu_a-hard-locale.$(OBJEXT) $(am__objects_31) \
-	$(am__objects_32) $(am__objects_33) $(am__objects_34) \
-	$(am__objects_35) $(am__objects_36) $(am__objects_37) \
-	$(am__objects_38) $(am__objects_39) $(am__objects_40) \
-	$(am__objects_41) libgnu_a-localcharset.$(OBJEXT) \
-	$(am__objects_42) libgnu_a-localeinfo.$(OBJEXT) \
-	$(am__objects_43) glthread/libgnu_a-lock.$(OBJEXT) \
-	$(am__objects_44) libgnu_a-malloca.$(OBJEXT) \
-	libgnu_a-math.$(OBJEXT) $(am__objects_45) $(am__objects_46) \
-	$(am__objects_47) libgnu_a-mbsrtoc32s.$(OBJEXT) \
-	$(am__objects_48) libgnu_a-mbszero.$(OBJEXT) $(am__objects_49) \
-	$(am__objects_50) libgnu_a-memeq.$(OBJEXT) $(am__objects_51) \
-	$(am__objects_52) $(am__objects_53) $(am__objects_54) \
-	$(am__objects_55) $(am__objects_56) $(am__objects_57) \
-	$(am__objects_58) $(am__objects_59) $(am__objects_60) \
-	glthread/libgnu_a-once.$(OBJEXT) $(am__objects_61) \
-	$(am__objects_62) $(am__objects_63) $(am__objects_64) \
-	$(am__objects_65) $(am__objects_66) $(am__objects_67) \
-	$(am__objects_68) $(am__objects_69) $(am__objects_70) \
-	$(am__objects_71) $(am__objects_72) \
-	libgnu_a-setlocale_null.$(OBJEXT) $(am__objects_73) \
-	libgnu_a-setlocale_null-unlocked.$(OBJEXT) $(am__objects_74) \
+	libgnu_a-hard-locale.$(OBJEXT) $(am__objects_33) \
+	$(am__objects_34) $(am__objects_35) $(am__objects_36) \
+	$(am__objects_37) $(am__objects_38) $(am__objects_39) \
+	$(am__objects_40) $(am__objects_41) $(am__objects_42) \
+	$(am__objects_43) libgnu_a-localcharset.$(OBJEXT) \
+	$(am__objects_44) libgnu_a-localeinfo.$(OBJEXT) \
+	libgnu_a-localename.$(OBJEXT) \
+	libgnu_a-localename-environ.$(OBJEXT) $(am__objects_45) \
+	$(am__objects_46) $(am__objects_47) \
+	glthread/libgnu_a-lock.$(OBJEXT) $(am__objects_48) \
+	libgnu_a-malloca.$(OBJEXT) libgnu_a-math.$(OBJEXT) \
+	$(am__objects_49) $(am__objects_50) $(am__objects_51) \
+	libgnu_a-mbsrtoc32s.$(OBJEXT) $(am__objects_52) \
+	libgnu_a-mbszero.$(OBJEXT) $(am__objects_53) $(am__objects_54) \
+	libgnu_a-memeq.$(OBJEXT) $(am__objects_55) $(am__objects_56) \
+	$(am__objects_57) $(am__objects_58) $(am__objects_59) \
+	$(am__objects_60) $(am__objects_61) $(am__objects_62) \
+	$(am__objects_63) $(am__objects_64) \
+	glthread/libgnu_a-once.$(OBJEXT) $(am__objects_65) \
+	$(am__objects_66) $(am__objects_67) $(am__objects_68) \
+	$(am__objects_69) $(am__objects_70) $(am__objects_71) \
+	$(am__objects_72) $(am__objects_73) $(am__objects_74) \
 	$(am__objects_75) $(am__objects_76) $(am__objects_77) \
-	libgnu_a-sockets.$(OBJEXT) $(am__objects_78) \
-	libgnu_a-stat-time.$(OBJEXT) $(am__objects_79) \
+	$(am__objects_78) libgnu_a-setlocale_null.$(OBJEXT) \
+	$(am__objects_79) libgnu_a-setlocale_null-unlocked.$(OBJEXT) \
 	$(am__objects_80) $(am__objects_81) $(am__objects_82) \
-	libgnu_a-stdlib.$(OBJEXT) $(am__objects_83) \
-	libgnu_a-streq.$(OBJEXT) $(am__objects_84) $(am__objects_85) \
+	$(am__objects_83) libgnu_a-sockets.$(OBJEXT) $(am__objects_84) \
+	libgnu_a-stat-time.$(OBJEXT) $(am__objects_85) \
 	$(am__objects_86) $(am__objects_87) $(am__objects_88) \
+	libgnu_a-stdlib.$(OBJEXT) $(am__objects_89) \
+	libgnu_a-streq.$(OBJEXT) $(am__objects_90) $(am__objects_91) \
+	$(am__objects_92) $(am__objects_93) $(am__objects_94) \
 	libgnu_a-strnlen1.$(OBJEXT) libgnu_a-strnul.$(OBJEXT) \
-	$(am__objects_89) $(am__objects_90) $(am__objects_91) \
+	$(am__objects_95) $(am__objects_96) $(am__objects_97) \
 	libgnu_a-sys_socket.$(OBJEXT) libgnu_a-tempname.$(OBJEXT) \
-	glthread/libgnu_a-threadlib.$(OBJEXT) $(am__objects_92) \
-	$(am__objects_93) $(am__objects_94) $(am__objects_95) \
-	$(am__objects_96) $(am__objects_97) $(am__objects_98) \
+	libgnu_a-thread-optim.$(OBJEXT) \
+	glthread/libgnu_a-threadlib.$(OBJEXT) $(am__objects_98) \
 	$(am__objects_99) $(am__objects_100) $(am__objects_101) \
 	$(am__objects_102) $(am__objects_103) $(am__objects_104) \
 	$(am__objects_105) $(am__objects_106) $(am__objects_107) \
-	$(am__objects_108) $(am__objects_109) \
-	libgnu_a-unistd.$(OBJEXT) $(am__objects_110) \
+	$(am__objects_108) $(am__objects_109) $(am__objects_110) \
 	$(am__objects_111) $(am__objects_112) $(am__objects_113) \
-	$(am__objects_114) $(am__objects_115) $(am__objects_116) \
-	libgnu_a-vma-iter.$(OBJEXT) $(am__objects_117) \
-	$(am__objects_118) libgnu_a-wctype-h.$(OBJEXT) \
-	$(am__objects_119) $(am__objects_120) $(am__objects_121) \
-	$(am__objects_122) $(am__objects_123) $(am__objects_124)
+	$(am__objects_114) $(am__objects_115) \
+	libgnu_a-unistd.$(OBJEXT) $(am__objects_116) \
+	$(am__objects_117) $(am__objects_118) $(am__objects_119) \
+	$(am__objects_120) $(am__objects_121) $(am__objects_122) \
+	libgnu_a-vma-iter.$(OBJEXT) $(am__objects_123) \
+	$(am__objects_124) libgnu_a-wctype-h.$(OBJEXT) \
+	$(am__objects_125) $(am__objects_126) $(am__objects_127) \
+	$(am__objects_128) $(am__objects_129) $(am__objects_130)
 libgnu_a_OBJECTS = $(am_libgnu_a_OBJECTS)
 am__DEPENDENCIES_1 =
 AM_V_P = $(am__v_P_@AM_V@)
@@ -881,6 +909,7 @@ am__depfiles_remade = ./$(DEPDIR)/alloca.Po \
 	./$(DEPDIR)/libgnu_a-gethostname.Po \
 	./$(DEPDIR)/libgnu_a-getline.Po \
 	./$(DEPDIR)/libgnu_a-getloadavg.Po \
+	./$(DEPDIR)/libgnu_a-getlocalename_l-unsafe.Po \
 	./$(DEPDIR)/libgnu_a-getpagesize.Po \
 	./$(DEPDIR)/libgnu_a-getpeername.Po \
 	./$(DEPDIR)/libgnu_a-getrandom.Po \
@@ -905,6 +934,10 @@ am__depfiles_remade = ./$(DEPDIR)/alloca.Po \
 	./$(DEPDIR)/libgnu_a-localcharset.Po \
 	./$(DEPDIR)/libgnu_a-localeconv.Po \
 	./$(DEPDIR)/libgnu_a-localeinfo.Po \
+	./$(DEPDIR)/libgnu_a-localename-environ.Po \
+	./$(DEPDIR)/libgnu_a-localename-table.Po \
+	./$(DEPDIR)/libgnu_a-localename-unsafe.Po \
+	./$(DEPDIR)/libgnu_a-localename.Po \
 	./$(DEPDIR)/libgnu_a-localtime.Po \
 	./$(DEPDIR)/libgnu_a-lstat.Po ./$(DEPDIR)/libgnu_a-malloc.Po \
 	./$(DEPDIR)/libgnu_a-malloca.Po ./$(DEPDIR)/libgnu_a-math.Po \
@@ -936,7 +969,9 @@ am__depfiles_remade = ./$(DEPDIR)/alloca.Po \
 	./$(DEPDIR)/libgnu_a-regexec.Po ./$(DEPDIR)/libgnu_a-select.Po \
 	./$(DEPDIR)/libgnu_a-send.Po ./$(DEPDIR)/libgnu_a-sendto.Po \
 	./$(DEPDIR)/libgnu_a-servent.Po ./$(DEPDIR)/libgnu_a-setenv.Po \
+	./$(DEPDIR)/libgnu_a-setlocale-fixes.Po \
 	./$(DEPDIR)/libgnu_a-setlocale-lock.Po \
+	./$(DEPDIR)/libgnu_a-setlocale.Po \
 	./$(DEPDIR)/libgnu_a-setlocale_null-unlocked.Po \
 	./$(DEPDIR)/libgnu_a-setlocale_null.Po \
 	./$(DEPDIR)/libgnu_a-setsockopt.Po \
@@ -949,6 +984,7 @@ am__depfiles_remade = ./$(DEPDIR)/alloca.Po \
 	./$(DEPDIR)/libgnu_a-stat-time.Po \
 	./$(DEPDIR)/libgnu_a-stat-w32.Po ./$(DEPDIR)/libgnu_a-stat.Po \
 	./$(DEPDIR)/libgnu_a-stdc_memreverse8u.Po \
+	./$(DEPDIR)/libgnu_a-stdc_rotate_left.Po \
 	./$(DEPDIR)/libgnu_a-stdio-consolesafe.Po \
 	./$(DEPDIR)/libgnu_a-stdio-read.Po \
 	./$(DEPDIR)/libgnu_a-stdio-write.Po \
@@ -968,6 +1004,8 @@ am__depfiles_remade = ./$(DEPDIR)/alloca.Po \
 	./$(DEPDIR)/libgnu_a-strverscmp.Po \
 	./$(DEPDIR)/libgnu_a-sys_socket.Po \
 	./$(DEPDIR)/libgnu_a-tempname.Po \
+	./$(DEPDIR)/libgnu_a-thread-optim-proto.Po \
+	./$(DEPDIR)/libgnu_a-thread-optim.Po \
 	./$(DEPDIR)/libgnu_a-time_r.Po \
 	./$(DEPDIR)/libgnu_a-tzsanitize.Po \
 	./$(DEPDIR)/libgnu_a-uname.Po ./$(DEPDIR)/libgnu_a-unistd.Po \
@@ -1200,6 +1238,7 @@ FNMATCH_H = @FNMATCH_H@
 GCC_X_NONE = @GCC_X_NONE@
 GETHOSTNAME_LIB = @GETHOSTNAME_LIB@
 GETLOADAVG_LIBS = @GETLOADAVG_LIBS@
+GETLOCALENAME_L_LIB = @GETLOCALENAME_L_LIB@
 GETRANDOM_LIB = @GETRANDOM_LIB@
 GETTEXT_MACRO_VERSION = @GETTEXT_MACRO_VERSION@
 GL_CFLAG_ALLOW_WARNINGS = @GL_CFLAG_ALLOW_WARNINGS@
@@ -2544,6 +2583,7 @@ LIB_NL_LANGINFO = @LIB_NL_LANGINFO@
 LIB_PTHREAD = @LIB_PTHREAD@
 LIB_SCHED_YIELD = @LIB_SCHED_YIELD@
 LIB_SELECT = @LIB_SELECT@
+LIB_SETLOCALE = @LIB_SETLOCALE@
 LIB_SETLOCALE_NULL = @LIB_SETLOCALE_NULL@
 LIMITS_H = @LIMITS_H@
 LIPO = @LIPO@
@@ -3075,6 +3115,7 @@ SCHED_YIELD_LIB = @SCHED_YIELD_LIB@
 SED = @SED@
 SELECT_LIB = @SELECT_LIB@
 SERVENT_LIB = @SERVENT_LIB@
+SETLOCALE_LIB = @SETLOCALE_LIB@
 SETLOCALE_NULL_LIB = @SETLOCALE_NULL_LIB@
 SET_MAKE = @SET_MAKE@
 SHELL = @SHELL@
@@ -3207,7 +3248,8 @@ EXTRA_DIST = w32sock.h alloca.c alloca.in.h arpa_inet.in.h assert.in.h \
 	filename.h filenamecat.h flexmember.h float.in.h fnmatch.c \
 	fnmatch_loop.c fnmatch.c fnmatch.in.h fopen.c fopen.c \
 	fseterr.h stdio-impl.h stat-w32.c stat-w32.h w32sock.h \
-	w32sock.h w32sock.h w32sock.h \
+	getlocalename_l-unsafe.h localename-table.h struniq.h \
+	getlocalename_l-unsafe.h w32sock.h w32sock.h w32sock.h \
 	$(top_srcdir)/build-aux/config.rpath dynarray.h \
 	malloc/dynarray-skeleton.c malloc/dynarray.h hard-locale.h \
 	$(top_srcdir)/build-aux/config.rpath intprops-internal.h \
@@ -3216,8 +3258,9 @@ EXTRA_DIST = w32sock.h alloca.c alloca.in.h arpa_inet.in.h assert.in.h \
 	isnanf.c float+.h isnan.c isnanl-nolibm.h isnanl.c \
 	iswctype-impl.h langinfo.in.h cdefs.h libc-config.h \
 	libunistring.valgrind limits.in.h w32sock.h localcharset.h \
-	locale.in.h localeinfo.h malloc.c malloc.c malloca.h math.in.h \
-	lc-charset-dispatch.c lc-charset-dispatch.h \
+	locale.in.h localeinfo.h localename.h struniq.h localename.h \
+	localename.h localename.h malloc.c malloc.c malloca.h \
+	math.in.h lc-charset-dispatch.c lc-charset-dispatch.h \
 	mbrtowc-impl-utf8.h mbrtowc-impl.h mbtowc-lock.c mbtowc-lock.h \
 	windows-initguard.h lc-charset-dispatch.c \
 	lc-charset-dispatch.h mbrtowc-impl-utf8.h mbrtowc-impl.h \
@@ -3228,20 +3271,22 @@ EXTRA_DIST = w32sock.h alloca.c alloca.in.h arpa_inet.in.h assert.in.h \
 	netdb.in.h netinet_in.in.h windows-initguard.h noreturn.h \
 	pathmax.h pthread.in.h w32sock.h w32sock.h regcomp.c regex.h \
 	regex_internal.c regex_internal.h regexec.c sched.in.h \
-	w32sock.h w32sock.h setlocale_null.h windows-initguard.h \
-	setlocale_null.h w32sock.h w32sock.h signal.in.h float+.h \
-	_Noreturn.h arg-nonnull.h c++defs.h warn-on-use.h w32sock.h \
-	w32sock.h stat-w32.c stat-w32.h stat-time.h stdbit.in.h \
-	intprops-internal.h stdckdint.in.h stdcountof.in.h stddef.in.h \
-	stdint.in.h stdio.in.h stdlib.in.h streq-opt.h \
-	strerror-override.h strerror_r.c string.in.h strings.in.h \
-	sys_ioctl.in.h sys_random.in.h sys_select.in.h sys_socket.in.h \
-	sys_stat.in.h sys_time.in.h sys_types.in.h sys_uio.in.h \
-	sys_utsname.in.h sys_wait.in.h tempname.h time.in.h \
-	tzsanitize.h uchar.in.h unicase.in.h unicase/simple-mapping.h \
-	unicase/tolower.h unicase/simple-mapping.h unicase/toupper.h \
-	unictype.in.h unictype/bitmap.h unictype/ctype_alnum.h \
-	unictype/bitmap.h unictype/ctype_alpha.h unictype/bitmap.h \
+	w32sock.h w32sock.h setlocale-fixes.h setlocale_null.h \
+	windows-initguard.h setlocale_null.h w32sock.h w32sock.h \
+	signal.in.h float+.h _Noreturn.h arg-nonnull.h c++defs.h \
+	warn-on-use.h w32sock.h w32sock.h stat-w32.c stat-w32.h \
+	stat-time.h stdbit.in.h intprops-internal.h stdckdint.in.h \
+	stdcountof.in.h stddef.in.h stdint.in.h stdio.in.h stdlib.in.h \
+	streq-opt.h strerror-override.h strerror_r.c string.in.h \
+	strings.in.h sys_ioctl.in.h sys_random.in.h sys_select.in.h \
+	sys_socket.in.h sys_stat.in.h sys_time.in.h sys_types.in.h \
+	sys_uio.in.h sys_utsname.in.h sys_wait.in.h tempname.h \
+	thread-creators.h thread-creators.gperf thread-optim-proto.c \
+	thread-optim.h time.in.h tzsanitize.h uchar.in.h unicase.in.h \
+	unicase/simple-mapping.h unicase/tolower.h \
+	unicase/simple-mapping.h unicase/toupper.h unictype.in.h \
+	unictype/bitmap.h unictype/ctype_alnum.h unictype/bitmap.h \
+	unictype/ctype_alpha.h unictype/bitmap.h \
 	unictype/ctype_blank.h unictype/bitmap.h \
 	unictype/ctype_cntrl.h unictype/bitmap.h \
 	unictype/ctype_digit.h unictype/bitmap.h \
@@ -3268,7 +3313,7 @@ BUILT_SOURCES = $(ALLOCA_H) arpa/inet.h $(ASSERT_H) $(BYTESWAP_H) \
 	$(STDCOUNTOF_H) $(STDDEF_H) $(STDINT_H) stdio.h stdlib.h \
 	string.h strings.h sys/ioctl.h sys/random.h sys/select.h \
 	sys/socket.h sys/stat.h sys/time.h sys/types.h sys/uio.h \
-	sys/utsname.h sys/wait.h time.h uchar.h \
+	sys/utsname.h sys/wait.h thread-creators.h time.h uchar.h \
 	$(LIBUNISTRING_UNICASE_H) $(LIBUNISTRING_UNICTYPE_H) \
 	$(LIBUNISTRING_UNINAME_H) $(LIBUNISTRING_UNINORM_H) unistd.h \
 	$(LIBUNISTRING_UNISTR_H) $(LIBUNISTRING_UNITYPES_H) \
@@ -3293,8 +3338,9 @@ MOSTLYCLEANFILES = core *.stackdump alloca.h alloca.h-t arpa/inet.h \
 	sys/random.h sys/random.h-t sys/select.h sys/select.h-t \
 	sys/socket.h sys/socket.h-t sys/stat.h sys/stat.h-t sys/time.h \
 	sys/time.h-t sys/types.h sys/types.h-t sys/uio.h sys/uio.h-t \
-	sys/utsname.h sys/utsname.h-t sys/wait.h sys/wait.h-t time.h \
-	time.h-t uchar.h uchar.h-t unicase.h unicase.h-t unictype.h \
+	sys/utsname.h sys/utsname.h-t sys/wait.h sys/wait.h-t \
+	thread-creators.h-t1 thread-creators.h-t2 time.h time.h-t \
+	uchar.h uchar.h-t unicase.h unicase.h-t unictype.h \
 	unictype.h-t1 unictype.h-t2 unictype.h-t3 unictype.h-t4 \
 	uniname.h uniname.h-t uninorm.h uninorm.h-t unistd.h \
 	unistd.h-t1 unistd.h-t2 unistd.h-t3 unistd.h-t4 unistr.h \
@@ -3303,18 +3349,10 @@ MOSTLYCLEANFILES = core *.stackdump alloca.h alloca.h-t arpa/inet.h \
 MOSTLYCLEANDIRS = arpa netinet sys sys sys sys sys sys sys sys sys sys
 CLEANFILES = 
 DISTCLEANFILES = 
-MAINTAINERCLEANFILES = 
+MAINTAINERCLEANFILES = thread-creators.h
 # No GNU Make output.
 AM_CPPFLAGS = 
 AM_CFLAGS = 
-
-#if GNU_MAKE
-#	[nicer features that work only with GNU Make]
-#else
-#	[fallback features that work in any 'make' implementation; see
-#	https://pubs.opengroup.org/onlinepubs/9699919799/utilities/make.html
-#	for the POSIX specification]
-#endif
 libgnu_a_SOURCES = $(am__append_1) arpa_inet.c basename-lgpl.c \
 	$(am__append_2) btoc32.c $(am__append_3) $(am__append_4) \
 	c-ctype.h c-ctype.c c-strtod.c c32_apply_type_test.c \
@@ -3329,48 +3367,52 @@ libgnu_a_SOURCES = $(am__append_1) arpa_inet.c basename-lgpl.c \
 	$(am__append_15) $(am__append_16) $(am__append_17) \
 	$(am__append_18) $(am__append_19) $(am__append_20) \
 	$(am__append_21) $(am__append_22) $(am__append_23) \
-	$(am__append_24) $(am__append_25) $(am__append_26) \
-	$(am__append_27) $(am__append_28) $(am__append_29) gettext.h \
-	$(am__append_30) malloc/dynarray_at_failure.c \
+	$(am__append_24) $(am__append_25) localename-table.c \
+	$(am__append_26) $(am__append_27) $(am__append_28) \
+	$(am__append_29) $(am__append_30) $(am__append_31) gettext.h \
+	$(am__append_32) malloc/dynarray_at_failure.c \
 	malloc/dynarray_emplace_enlarge.c malloc/dynarray_finalize.c \
 	malloc/dynarray_resize.c malloc/dynarray_resize_clear.c \
-	hard-locale.c idx.h $(am__append_31) $(am__append_32) \
-	$(am__append_33) $(am__append_34) $(am__append_35) \
-	$(am__append_36) $(am__append_37) $(am__append_38) \
-	$(am__append_39) $(am__append_40) $(am__append_41) \
-	localcharset.c $(am__append_42) localeinfo.c $(am__append_43) \
-	glthread/lock.h glthread/lock.c $(am__append_44) malloca.c \
-	math.c $(am__append_45) $(am__append_46) $(am__append_47) \
-	mbsrtoc32s.c $(am__append_48) mbszero.c $(am__append_49) \
-	$(am__append_50) memeq.c $(am__append_51) minmax.h \
-	$(am__append_52) $(am__append_53) $(am__append_54) \
-	$(am__append_55) $(am__append_56) $(am__append_57) \
-	$(am__append_58) $(am__append_59) $(am__append_60) \
-	glthread/once.h glthread/once.c $(am__append_61) \
-	$(am__append_62) $(am__append_63) $(am__append_64) \
-	$(am__append_65) $(am__append_66) $(am__append_67) \
-	$(am__append_68) $(am__append_69) $(am__append_70) \
-	$(am__append_71) $(am__append_72) setlocale_null.c \
-	$(am__append_73) setlocale_null-unlocked.c $(am__append_74) \
-	$(am__append_75) $(am__append_76) $(am__append_77) sockets.h \
-	sockets.c $(am__append_78) stat-time.c $(am__append_79) \
-	$(am__append_80) $(am__append_81) $(am__append_82) stdlib.c \
-	$(am__append_83) streq.c $(am__append_84) $(am__append_85) \
-	$(am__append_86) $(am__append_87) $(am__append_88) strnlen1.h \
-	strnlen1.c strnul.c $(am__append_89) $(am__append_90) \
-	$(am__append_91) sys_socket.c tempname.c glthread/threadlib.c \
-	$(am__append_92) $(am__append_93) $(am__append_94) \
-	$(am__append_95) $(am__append_96) $(am__append_97) \
+	hard-locale.c idx.h $(am__append_33) $(am__append_34) \
+	$(am__append_35) $(am__append_36) $(am__append_37) \
+	$(am__append_38) $(am__append_39) $(am__append_40) \
+	$(am__append_41) $(am__append_42) $(am__append_43) \
+	localcharset.c $(am__append_44) localeinfo.c localename.c \
+	localename-environ.c $(am__append_45) $(am__append_46) \
+	$(am__append_47) glthread/lock.h glthread/lock.c \
+	$(am__append_48) malloca.c math.c $(am__append_49) \
+	$(am__append_50) $(am__append_51) mbsrtoc32s.c \
+	$(am__append_52) mbszero.c $(am__append_53) $(am__append_54) \
+	memeq.c $(am__append_55) minmax.h $(am__append_56) \
+	$(am__append_57) $(am__append_58) $(am__append_59) \
+	$(am__append_60) $(am__append_61) $(am__append_62) \
+	$(am__append_63) $(am__append_64) glthread/once.h \
+	glthread/once.c $(am__append_65) $(am__append_66) \
+	$(am__append_67) $(am__append_68) $(am__append_69) \
+	$(am__append_70) $(am__append_71) $(am__append_72) \
+	$(am__append_73) $(am__append_74) $(am__append_75) \
+	$(am__append_76) $(am__append_77) $(am__append_78) \
+	setlocale_null.c $(am__append_79) setlocale_null-unlocked.c \
+	$(am__append_80) $(am__append_81) $(am__append_82) \
+	$(am__append_83) sockets.h sockets.c $(am__append_84) \
+	stat-time.c $(am__append_85) $(am__append_86) $(am__append_87) \
+	$(am__append_88) stdlib.c $(am__append_89) streq.c \
+	$(am__append_90) $(am__append_91) $(am__append_92) \
+	$(am__append_93) $(am__append_94) strnlen1.h strnlen1.c \
+	strnul.c $(am__append_95) $(am__append_96) $(am__append_97) \
+	sys_socket.c tempname.c thread-optim.c glthread/threadlib.c \
 	$(am__append_98) $(am__append_99) $(am__append_100) \
 	$(am__append_101) $(am__append_102) $(am__append_103) \
 	$(am__append_104) $(am__append_105) $(am__append_106) \
-	$(am__append_107) $(am__append_108) $(am__append_109) unistd.c \
+	$(am__append_107) $(am__append_108) $(am__append_109) \
 	$(am__append_110) $(am__append_111) $(am__append_112) \
-	$(am__append_113) $(am__append_114) $(am__append_115) \
-	$(am__append_116) vma-iter.c $(am__append_117) \
-	$(am__append_118) wctype-h.c $(am__append_119) \
-	$(am__append_120) $(am__append_121) $(am__append_122) \
-	$(am__append_123) $(am__append_124)
+	$(am__append_113) $(am__append_114) $(am__append_115) unistd.c \
+	$(am__append_116) $(am__append_117) $(am__append_118) \
+	$(am__append_119) $(am__append_120) $(am__append_121) \
+	$(am__append_122) vma-iter.c $(am__append_123) \
+	$(am__append_124) wctype-h.c $(am__append_125) \
+	$(am__append_126) $(am__append_127) $(am__append_128) \
+	$(am__append_129) $(am__append_130)
 libgnu_a_CFLAGS = $(AM_CFLAGS) $(GL_CFLAG_GNULIB_WARNINGS) $(GL_CFLAG_ALLOW_WARNINGS)
 libgnu_a_LIBADD = $(gl_libgnu_LIBOBJS) @ALLOCA@
 libgnu_a_DEPENDENCIES = $(gl_libgnu_LIBOBJS) @ALLOCA@
@@ -3379,7 +3421,8 @@ EXTRA_libgnu_a_SOURCES = alloca.c fnmatch.c fnmatch_loop.c fnmatch.c \
 	isnand.c isnan.c isnanf.c isnan.c isnanl.c malloc.c malloc.c \
 	lc-charset-dispatch.c mbtowc-lock.c lc-charset-dispatch.c \
 	mbtowc-lock.c mbsrtoc32s-state.c mbsrtowcs-state.c mktime.c \
-	regcomp.c regex_internal.c regexec.c stat-w32.c strerror_r.c
+	regcomp.c regex_internal.c regexec.c stat-w32.c strerror_r.c \
+	thread-optim-proto.c
 
 # Use this preprocessor expression to decide whether #include_next works.
 # Do not rely on a 'configure'-time test for this, since the expression
@@ -3401,6 +3444,18 @@ SED_HEADER_TO_AT_t = $(SED_HEADER_STDOUT) -n -e 'w $@-t'
 # Use $(gl_V_at) instead of $(AM_V_GEN) or $(AM_V_at) on a line that
 # is its recipe's first line if and only if @NMD@ lines are absent.
 gl_V_at = $(AM_V_GEN)
+
+#if GNU_MAKE
+#	[nicer features that work only with GNU Make]
+#else
+#	[fallback features that work in any 'make' implementation; see
+#	https://pubs.opengroup.org/onlinepubs/9699919799/utilities/make.html
+#	for the POSIX specification]
+#endif
+GPERF = gperf
+V_GPERF = $(V_GPERF_@AM_V@)
+V_GPERF_ = $(V_GPERF_@AM_DEFAULT_V@)
+V_GPERF_0 = @echo "  GPERF   " $@;
 
 # Because this Makefile snippet defines a variable used by other
 # gnulib Makefile snippets, it must be present in all makefiles that
@@ -3641,6 +3696,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-gethostname.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-getline.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-getloadavg.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-getlocalename_l-unsafe.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-getpagesize.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-getpeername.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-getrandom.Po@am__quote@ # am--include-marker
@@ -3668,6 +3724,10 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-localcharset.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-localeconv.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-localeinfo.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-localename-environ.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-localename-table.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-localename-unsafe.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-localename.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-localtime.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-lstat.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-malloc.Po@am__quote@ # am--include-marker
@@ -3711,7 +3771,9 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-sendto.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-servent.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-setenv.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-setlocale-fixes.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-setlocale-lock.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-setlocale.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-setlocale_null-unlocked.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-setlocale_null.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-setsockopt.Po@am__quote@ # am--include-marker
@@ -3727,6 +3789,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-stat-w32.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-stat.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-stdc_memreverse8u.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-stdc_rotate_left.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-stdio-consolesafe.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-stdio-read.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-stdio-write.Po@am__quote@ # am--include-marker
@@ -3747,6 +3810,8 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-strverscmp.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-sys_socket.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-tempname.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-thread-optim-proto.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-thread-optim.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-time_r.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-tzsanitize.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-uname.Po@am__quote@ # am--include-marker
@@ -4551,6 +4616,34 @@ libgnu_a-getloadavg.obj: getloadavg.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -c -o libgnu_a-getloadavg.obj `if test -f 'getloadavg.c'; then $(CYGPATH_W) 'getloadavg.c'; else $(CYGPATH_W) '$(srcdir)/getloadavg.c'; fi`
 
+libgnu_a-getlocalename_l-unsafe.o: getlocalename_l-unsafe.c
+@am__fastdepCC_TRUE@	$(AM_JOBSERVER)$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -MT libgnu_a-getlocalename_l-unsafe.o -MD -MP -MF $(DEPDIR)/libgnu_a-getlocalename_l-unsafe.Tpo -c -o libgnu_a-getlocalename_l-unsafe.o `test -f 'getlocalename_l-unsafe.c' || echo '$(srcdir)/'`getlocalename_l-unsafe.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libgnu_a-getlocalename_l-unsafe.Tpo $(DEPDIR)/libgnu_a-getlocalename_l-unsafe.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_JOBSERVER)$(AM_V_CC)source='getlocalename_l-unsafe.c' object='libgnu_a-getlocalename_l-unsafe.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -c -o libgnu_a-getlocalename_l-unsafe.o `test -f 'getlocalename_l-unsafe.c' || echo '$(srcdir)/'`getlocalename_l-unsafe.c
+
+libgnu_a-getlocalename_l-unsafe.obj: getlocalename_l-unsafe.c
+@am__fastdepCC_TRUE@	$(AM_JOBSERVER)$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -MT libgnu_a-getlocalename_l-unsafe.obj -MD -MP -MF $(DEPDIR)/libgnu_a-getlocalename_l-unsafe.Tpo -c -o libgnu_a-getlocalename_l-unsafe.obj `if test -f 'getlocalename_l-unsafe.c'; then $(CYGPATH_W) 'getlocalename_l-unsafe.c'; else $(CYGPATH_W) '$(srcdir)/getlocalename_l-unsafe.c'; fi`
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libgnu_a-getlocalename_l-unsafe.Tpo $(DEPDIR)/libgnu_a-getlocalename_l-unsafe.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_JOBSERVER)$(AM_V_CC)source='getlocalename_l-unsafe.c' object='libgnu_a-getlocalename_l-unsafe.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -c -o libgnu_a-getlocalename_l-unsafe.obj `if test -f 'getlocalename_l-unsafe.c'; then $(CYGPATH_W) 'getlocalename_l-unsafe.c'; else $(CYGPATH_W) '$(srcdir)/getlocalename_l-unsafe.c'; fi`
+
+libgnu_a-localename-table.o: localename-table.c
+@am__fastdepCC_TRUE@	$(AM_JOBSERVER)$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -MT libgnu_a-localename-table.o -MD -MP -MF $(DEPDIR)/libgnu_a-localename-table.Tpo -c -o libgnu_a-localename-table.o `test -f 'localename-table.c' || echo '$(srcdir)/'`localename-table.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libgnu_a-localename-table.Tpo $(DEPDIR)/libgnu_a-localename-table.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_JOBSERVER)$(AM_V_CC)source='localename-table.c' object='libgnu_a-localename-table.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -c -o libgnu_a-localename-table.o `test -f 'localename-table.c' || echo '$(srcdir)/'`localename-table.c
+
+libgnu_a-localename-table.obj: localename-table.c
+@am__fastdepCC_TRUE@	$(AM_JOBSERVER)$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -MT libgnu_a-localename-table.obj -MD -MP -MF $(DEPDIR)/libgnu_a-localename-table.Tpo -c -o libgnu_a-localename-table.obj `if test -f 'localename-table.c'; then $(CYGPATH_W) 'localename-table.c'; else $(CYGPATH_W) '$(srcdir)/localename-table.c'; fi`
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libgnu_a-localename-table.Tpo $(DEPDIR)/libgnu_a-localename-table.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_JOBSERVER)$(AM_V_CC)source='localename-table.c' object='libgnu_a-localename-table.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -c -o libgnu_a-localename-table.obj `if test -f 'localename-table.c'; then $(CYGPATH_W) 'localename-table.c'; else $(CYGPATH_W) '$(srcdir)/localename-table.c'; fi`
+
 libgnu_a-getpagesize.o: getpagesize.c
 @am__fastdepCC_TRUE@	$(AM_JOBSERVER)$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -MT libgnu_a-getpagesize.o -MD -MP -MF $(DEPDIR)/libgnu_a-getpagesize.Tpo -c -o libgnu_a-getpagesize.o `test -f 'getpagesize.c' || echo '$(srcdir)/'`getpagesize.c
 @am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libgnu_a-getpagesize.Tpo $(DEPDIR)/libgnu_a-getpagesize.Po
@@ -4914,6 +5007,48 @@ libgnu_a-localeinfo.obj: localeinfo.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_JOBSERVER)$(AM_V_CC)source='localeinfo.c' object='libgnu_a-localeinfo.obj' libtool=no @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -c -o libgnu_a-localeinfo.obj `if test -f 'localeinfo.c'; then $(CYGPATH_W) 'localeinfo.c'; else $(CYGPATH_W) '$(srcdir)/localeinfo.c'; fi`
+
+libgnu_a-localename.o: localename.c
+@am__fastdepCC_TRUE@	$(AM_JOBSERVER)$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -MT libgnu_a-localename.o -MD -MP -MF $(DEPDIR)/libgnu_a-localename.Tpo -c -o libgnu_a-localename.o `test -f 'localename.c' || echo '$(srcdir)/'`localename.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libgnu_a-localename.Tpo $(DEPDIR)/libgnu_a-localename.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_JOBSERVER)$(AM_V_CC)source='localename.c' object='libgnu_a-localename.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -c -o libgnu_a-localename.o `test -f 'localename.c' || echo '$(srcdir)/'`localename.c
+
+libgnu_a-localename.obj: localename.c
+@am__fastdepCC_TRUE@	$(AM_JOBSERVER)$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -MT libgnu_a-localename.obj -MD -MP -MF $(DEPDIR)/libgnu_a-localename.Tpo -c -o libgnu_a-localename.obj `if test -f 'localename.c'; then $(CYGPATH_W) 'localename.c'; else $(CYGPATH_W) '$(srcdir)/localename.c'; fi`
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libgnu_a-localename.Tpo $(DEPDIR)/libgnu_a-localename.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_JOBSERVER)$(AM_V_CC)source='localename.c' object='libgnu_a-localename.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -c -o libgnu_a-localename.obj `if test -f 'localename.c'; then $(CYGPATH_W) 'localename.c'; else $(CYGPATH_W) '$(srcdir)/localename.c'; fi`
+
+libgnu_a-localename-environ.o: localename-environ.c
+@am__fastdepCC_TRUE@	$(AM_JOBSERVER)$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -MT libgnu_a-localename-environ.o -MD -MP -MF $(DEPDIR)/libgnu_a-localename-environ.Tpo -c -o libgnu_a-localename-environ.o `test -f 'localename-environ.c' || echo '$(srcdir)/'`localename-environ.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libgnu_a-localename-environ.Tpo $(DEPDIR)/libgnu_a-localename-environ.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_JOBSERVER)$(AM_V_CC)source='localename-environ.c' object='libgnu_a-localename-environ.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -c -o libgnu_a-localename-environ.o `test -f 'localename-environ.c' || echo '$(srcdir)/'`localename-environ.c
+
+libgnu_a-localename-environ.obj: localename-environ.c
+@am__fastdepCC_TRUE@	$(AM_JOBSERVER)$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -MT libgnu_a-localename-environ.obj -MD -MP -MF $(DEPDIR)/libgnu_a-localename-environ.Tpo -c -o libgnu_a-localename-environ.obj `if test -f 'localename-environ.c'; then $(CYGPATH_W) 'localename-environ.c'; else $(CYGPATH_W) '$(srcdir)/localename-environ.c'; fi`
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libgnu_a-localename-environ.Tpo $(DEPDIR)/libgnu_a-localename-environ.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_JOBSERVER)$(AM_V_CC)source='localename-environ.c' object='libgnu_a-localename-environ.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -c -o libgnu_a-localename-environ.obj `if test -f 'localename-environ.c'; then $(CYGPATH_W) 'localename-environ.c'; else $(CYGPATH_W) '$(srcdir)/localename-environ.c'; fi`
+
+libgnu_a-localename-unsafe.o: localename-unsafe.c
+@am__fastdepCC_TRUE@	$(AM_JOBSERVER)$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -MT libgnu_a-localename-unsafe.o -MD -MP -MF $(DEPDIR)/libgnu_a-localename-unsafe.Tpo -c -o libgnu_a-localename-unsafe.o `test -f 'localename-unsafe.c' || echo '$(srcdir)/'`localename-unsafe.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libgnu_a-localename-unsafe.Tpo $(DEPDIR)/libgnu_a-localename-unsafe.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_JOBSERVER)$(AM_V_CC)source='localename-unsafe.c' object='libgnu_a-localename-unsafe.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -c -o libgnu_a-localename-unsafe.o `test -f 'localename-unsafe.c' || echo '$(srcdir)/'`localename-unsafe.c
+
+libgnu_a-localename-unsafe.obj: localename-unsafe.c
+@am__fastdepCC_TRUE@	$(AM_JOBSERVER)$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -MT libgnu_a-localename-unsafe.obj -MD -MP -MF $(DEPDIR)/libgnu_a-localename-unsafe.Tpo -c -o libgnu_a-localename-unsafe.obj `if test -f 'localename-unsafe.c'; then $(CYGPATH_W) 'localename-unsafe.c'; else $(CYGPATH_W) '$(srcdir)/localename-unsafe.c'; fi`
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libgnu_a-localename-unsafe.Tpo $(DEPDIR)/libgnu_a-localename-unsafe.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_JOBSERVER)$(AM_V_CC)source='localename-unsafe.c' object='libgnu_a-localename-unsafe.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -c -o libgnu_a-localename-unsafe.obj `if test -f 'localename-unsafe.c'; then $(CYGPATH_W) 'localename-unsafe.c'; else $(CYGPATH_W) '$(srcdir)/localename-unsafe.c'; fi`
 
 libgnu_a-localtime.o: localtime.c
 @am__fastdepCC_TRUE@	$(AM_JOBSERVER)$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -MT libgnu_a-localtime.o -MD -MP -MF $(DEPDIR)/libgnu_a-localtime.Tpo -c -o libgnu_a-localtime.o `test -f 'localtime.c' || echo '$(srcdir)/'`localtime.c
@@ -5433,6 +5568,34 @@ libgnu_a-setenv.obj: setenv.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -c -o libgnu_a-setenv.obj `if test -f 'setenv.c'; then $(CYGPATH_W) 'setenv.c'; else $(CYGPATH_W) '$(srcdir)/setenv.c'; fi`
 
+libgnu_a-setlocale.o: setlocale.c
+@am__fastdepCC_TRUE@	$(AM_JOBSERVER)$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -MT libgnu_a-setlocale.o -MD -MP -MF $(DEPDIR)/libgnu_a-setlocale.Tpo -c -o libgnu_a-setlocale.o `test -f 'setlocale.c' || echo '$(srcdir)/'`setlocale.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libgnu_a-setlocale.Tpo $(DEPDIR)/libgnu_a-setlocale.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_JOBSERVER)$(AM_V_CC)source='setlocale.c' object='libgnu_a-setlocale.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -c -o libgnu_a-setlocale.o `test -f 'setlocale.c' || echo '$(srcdir)/'`setlocale.c
+
+libgnu_a-setlocale.obj: setlocale.c
+@am__fastdepCC_TRUE@	$(AM_JOBSERVER)$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -MT libgnu_a-setlocale.obj -MD -MP -MF $(DEPDIR)/libgnu_a-setlocale.Tpo -c -o libgnu_a-setlocale.obj `if test -f 'setlocale.c'; then $(CYGPATH_W) 'setlocale.c'; else $(CYGPATH_W) '$(srcdir)/setlocale.c'; fi`
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libgnu_a-setlocale.Tpo $(DEPDIR)/libgnu_a-setlocale.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_JOBSERVER)$(AM_V_CC)source='setlocale.c' object='libgnu_a-setlocale.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -c -o libgnu_a-setlocale.obj `if test -f 'setlocale.c'; then $(CYGPATH_W) 'setlocale.c'; else $(CYGPATH_W) '$(srcdir)/setlocale.c'; fi`
+
+libgnu_a-setlocale-fixes.o: setlocale-fixes.c
+@am__fastdepCC_TRUE@	$(AM_JOBSERVER)$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -MT libgnu_a-setlocale-fixes.o -MD -MP -MF $(DEPDIR)/libgnu_a-setlocale-fixes.Tpo -c -o libgnu_a-setlocale-fixes.o `test -f 'setlocale-fixes.c' || echo '$(srcdir)/'`setlocale-fixes.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libgnu_a-setlocale-fixes.Tpo $(DEPDIR)/libgnu_a-setlocale-fixes.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_JOBSERVER)$(AM_V_CC)source='setlocale-fixes.c' object='libgnu_a-setlocale-fixes.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -c -o libgnu_a-setlocale-fixes.o `test -f 'setlocale-fixes.c' || echo '$(srcdir)/'`setlocale-fixes.c
+
+libgnu_a-setlocale-fixes.obj: setlocale-fixes.c
+@am__fastdepCC_TRUE@	$(AM_JOBSERVER)$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -MT libgnu_a-setlocale-fixes.obj -MD -MP -MF $(DEPDIR)/libgnu_a-setlocale-fixes.Tpo -c -o libgnu_a-setlocale-fixes.obj `if test -f 'setlocale-fixes.c'; then $(CYGPATH_W) 'setlocale-fixes.c'; else $(CYGPATH_W) '$(srcdir)/setlocale-fixes.c'; fi`
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libgnu_a-setlocale-fixes.Tpo $(DEPDIR)/libgnu_a-setlocale-fixes.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_JOBSERVER)$(AM_V_CC)source='setlocale-fixes.c' object='libgnu_a-setlocale-fixes.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -c -o libgnu_a-setlocale-fixes.obj `if test -f 'setlocale-fixes.c'; then $(CYGPATH_W) 'setlocale-fixes.c'; else $(CYGPATH_W) '$(srcdir)/setlocale-fixes.c'; fi`
+
 libgnu_a-setlocale_null.o: setlocale_null.c
 @am__fastdepCC_TRUE@	$(AM_JOBSERVER)$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -MT libgnu_a-setlocale_null.o -MD -MP -MF $(DEPDIR)/libgnu_a-setlocale_null.Tpo -c -o libgnu_a-setlocale_null.o `test -f 'setlocale_null.c' || echo '$(srcdir)/'`setlocale_null.c
 @am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libgnu_a-setlocale_null.Tpo $(DEPDIR)/libgnu_a-setlocale_null.Po
@@ -5614,6 +5777,20 @@ libgnu_a-stdc_memreverse8u.obj: stdc_memreverse8u.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_JOBSERVER)$(AM_V_CC)source='stdc_memreverse8u.c' object='libgnu_a-stdc_memreverse8u.obj' libtool=no @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -c -o libgnu_a-stdc_memreverse8u.obj `if test -f 'stdc_memreverse8u.c'; then $(CYGPATH_W) 'stdc_memreverse8u.c'; else $(CYGPATH_W) '$(srcdir)/stdc_memreverse8u.c'; fi`
+
+libgnu_a-stdc_rotate_left.o: stdc_rotate_left.c
+@am__fastdepCC_TRUE@	$(AM_JOBSERVER)$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -MT libgnu_a-stdc_rotate_left.o -MD -MP -MF $(DEPDIR)/libgnu_a-stdc_rotate_left.Tpo -c -o libgnu_a-stdc_rotate_left.o `test -f 'stdc_rotate_left.c' || echo '$(srcdir)/'`stdc_rotate_left.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libgnu_a-stdc_rotate_left.Tpo $(DEPDIR)/libgnu_a-stdc_rotate_left.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_JOBSERVER)$(AM_V_CC)source='stdc_rotate_left.c' object='libgnu_a-stdc_rotate_left.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -c -o libgnu_a-stdc_rotate_left.o `test -f 'stdc_rotate_left.c' || echo '$(srcdir)/'`stdc_rotate_left.c
+
+libgnu_a-stdc_rotate_left.obj: stdc_rotate_left.c
+@am__fastdepCC_TRUE@	$(AM_JOBSERVER)$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -MT libgnu_a-stdc_rotate_left.obj -MD -MP -MF $(DEPDIR)/libgnu_a-stdc_rotate_left.Tpo -c -o libgnu_a-stdc_rotate_left.obj `if test -f 'stdc_rotate_left.c'; then $(CYGPATH_W) 'stdc_rotate_left.c'; else $(CYGPATH_W) '$(srcdir)/stdc_rotate_left.c'; fi`
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libgnu_a-stdc_rotate_left.Tpo $(DEPDIR)/libgnu_a-stdc_rotate_left.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_JOBSERVER)$(AM_V_CC)source='stdc_rotate_left.c' object='libgnu_a-stdc_rotate_left.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -c -o libgnu_a-stdc_rotate_left.obj `if test -f 'stdc_rotate_left.c'; then $(CYGPATH_W) 'stdc_rotate_left.c'; else $(CYGPATH_W) '$(srcdir)/stdc_rotate_left.c'; fi`
 
 libgnu_a-stdio-read.o: stdio-read.c
 @am__fastdepCC_TRUE@	$(AM_JOBSERVER)$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -MT libgnu_a-stdio-read.o -MD -MP -MF $(DEPDIR)/libgnu_a-stdio-read.Tpo -c -o libgnu_a-stdio-read.o `test -f 'stdio-read.c' || echo '$(srcdir)/'`stdio-read.c
@@ -5866,6 +6043,20 @@ libgnu_a-tempname.obj: tempname.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_JOBSERVER)$(AM_V_CC)source='tempname.c' object='libgnu_a-tempname.obj' libtool=no @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -c -o libgnu_a-tempname.obj `if test -f 'tempname.c'; then $(CYGPATH_W) 'tempname.c'; else $(CYGPATH_W) '$(srcdir)/tempname.c'; fi`
+
+libgnu_a-thread-optim.o: thread-optim.c
+@am__fastdepCC_TRUE@	$(AM_JOBSERVER)$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -MT libgnu_a-thread-optim.o -MD -MP -MF $(DEPDIR)/libgnu_a-thread-optim.Tpo -c -o libgnu_a-thread-optim.o `test -f 'thread-optim.c' || echo '$(srcdir)/'`thread-optim.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libgnu_a-thread-optim.Tpo $(DEPDIR)/libgnu_a-thread-optim.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_JOBSERVER)$(AM_V_CC)source='thread-optim.c' object='libgnu_a-thread-optim.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -c -o libgnu_a-thread-optim.o `test -f 'thread-optim.c' || echo '$(srcdir)/'`thread-optim.c
+
+libgnu_a-thread-optim.obj: thread-optim.c
+@am__fastdepCC_TRUE@	$(AM_JOBSERVER)$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -MT libgnu_a-thread-optim.obj -MD -MP -MF $(DEPDIR)/libgnu_a-thread-optim.Tpo -c -o libgnu_a-thread-optim.obj `if test -f 'thread-optim.c'; then $(CYGPATH_W) 'thread-optim.c'; else $(CYGPATH_W) '$(srcdir)/thread-optim.c'; fi`
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libgnu_a-thread-optim.Tpo $(DEPDIR)/libgnu_a-thread-optim.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_JOBSERVER)$(AM_V_CC)source='thread-optim.c' object='libgnu_a-thread-optim.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -c -o libgnu_a-thread-optim.obj `if test -f 'thread-optim.c'; then $(CYGPATH_W) 'thread-optim.c'; else $(CYGPATH_W) '$(srcdir)/thread-optim.c'; fi`
 
 glthread/libgnu_a-threadlib.o: glthread/threadlib.c
 @am__fastdepCC_TRUE@	$(AM_JOBSERVER)$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -MT glthread/libgnu_a-threadlib.o -MD -MP -MF glthread/$(DEPDIR)/libgnu_a-threadlib.Tpo -c -o glthread/libgnu_a-threadlib.o `test -f 'glthread/threadlib.c' || echo '$(srcdir)/'`glthread/threadlib.c
@@ -6665,6 +6856,20 @@ libgnu_a-strerror_r.obj: strerror_r.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -c -o libgnu_a-strerror_r.obj `if test -f 'strerror_r.c'; then $(CYGPATH_W) 'strerror_r.c'; else $(CYGPATH_W) '$(srcdir)/strerror_r.c'; fi`
 
+libgnu_a-thread-optim-proto.o: thread-optim-proto.c
+@am__fastdepCC_TRUE@	$(AM_JOBSERVER)$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -MT libgnu_a-thread-optim-proto.o -MD -MP -MF $(DEPDIR)/libgnu_a-thread-optim-proto.Tpo -c -o libgnu_a-thread-optim-proto.o `test -f 'thread-optim-proto.c' || echo '$(srcdir)/'`thread-optim-proto.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libgnu_a-thread-optim-proto.Tpo $(DEPDIR)/libgnu_a-thread-optim-proto.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_JOBSERVER)$(AM_V_CC)source='thread-optim-proto.c' object='libgnu_a-thread-optim-proto.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -c -o libgnu_a-thread-optim-proto.o `test -f 'thread-optim-proto.c' || echo '$(srcdir)/'`thread-optim-proto.c
+
+libgnu_a-thread-optim-proto.obj: thread-optim-proto.c
+@am__fastdepCC_TRUE@	$(AM_JOBSERVER)$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -MT libgnu_a-thread-optim-proto.obj -MD -MP -MF $(DEPDIR)/libgnu_a-thread-optim-proto.Tpo -c -o libgnu_a-thread-optim-proto.obj `if test -f 'thread-optim-proto.c'; then $(CYGPATH_W) 'thread-optim-proto.c'; else $(CYGPATH_W) '$(srcdir)/thread-optim-proto.c'; fi`
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libgnu_a-thread-optim-proto.Tpo $(DEPDIR)/libgnu_a-thread-optim-proto.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_JOBSERVER)$(AM_V_CC)source='thread-optim-proto.c' object='libgnu_a-thread-optim-proto.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -c -o libgnu_a-thread-optim-proto.obj `if test -f 'thread-optim-proto.c'; then $(CYGPATH_W) 'thread-optim-proto.c'; else $(CYGPATH_W) '$(srcdir)/thread-optim-proto.c'; fi`
+
 mostlyclean-libtool:
 	-rm -f *.lo
 
@@ -7023,6 +7228,7 @@ distclean: distclean-recursive
 	-rm -f ./$(DEPDIR)/libgnu_a-gethostname.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-getline.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-getloadavg.Po
+	-rm -f ./$(DEPDIR)/libgnu_a-getlocalename_l-unsafe.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-getpagesize.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-getpeername.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-getrandom.Po
@@ -7050,6 +7256,10 @@ distclean: distclean-recursive
 	-rm -f ./$(DEPDIR)/libgnu_a-localcharset.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-localeconv.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-localeinfo.Po
+	-rm -f ./$(DEPDIR)/libgnu_a-localename-environ.Po
+	-rm -f ./$(DEPDIR)/libgnu_a-localename-table.Po
+	-rm -f ./$(DEPDIR)/libgnu_a-localename-unsafe.Po
+	-rm -f ./$(DEPDIR)/libgnu_a-localename.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-localtime.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-lstat.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-malloc.Po
@@ -7093,7 +7303,9 @@ distclean: distclean-recursive
 	-rm -f ./$(DEPDIR)/libgnu_a-sendto.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-servent.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-setenv.Po
+	-rm -f ./$(DEPDIR)/libgnu_a-setlocale-fixes.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-setlocale-lock.Po
+	-rm -f ./$(DEPDIR)/libgnu_a-setlocale.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-setlocale_null-unlocked.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-setlocale_null.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-setsockopt.Po
@@ -7109,6 +7321,7 @@ distclean: distclean-recursive
 	-rm -f ./$(DEPDIR)/libgnu_a-stat-w32.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-stat.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-stdc_memreverse8u.Po
+	-rm -f ./$(DEPDIR)/libgnu_a-stdc_rotate_left.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-stdio-consolesafe.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-stdio-read.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-stdio-write.Po
@@ -7129,6 +7342,8 @@ distclean: distclean-recursive
 	-rm -f ./$(DEPDIR)/libgnu_a-strverscmp.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-sys_socket.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-tempname.Po
+	-rm -f ./$(DEPDIR)/libgnu_a-thread-optim-proto.Po
+	-rm -f ./$(DEPDIR)/libgnu_a-thread-optim.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-time_r.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-tzsanitize.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-uname.Po
@@ -7272,6 +7487,7 @@ maintainer-clean: maintainer-clean-recursive
 	-rm -f ./$(DEPDIR)/libgnu_a-gethostname.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-getline.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-getloadavg.Po
+	-rm -f ./$(DEPDIR)/libgnu_a-getlocalename_l-unsafe.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-getpagesize.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-getpeername.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-getrandom.Po
@@ -7299,6 +7515,10 @@ maintainer-clean: maintainer-clean-recursive
 	-rm -f ./$(DEPDIR)/libgnu_a-localcharset.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-localeconv.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-localeinfo.Po
+	-rm -f ./$(DEPDIR)/libgnu_a-localename-environ.Po
+	-rm -f ./$(DEPDIR)/libgnu_a-localename-table.Po
+	-rm -f ./$(DEPDIR)/libgnu_a-localename-unsafe.Po
+	-rm -f ./$(DEPDIR)/libgnu_a-localename.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-localtime.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-lstat.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-malloc.Po
@@ -7342,7 +7562,9 @@ maintainer-clean: maintainer-clean-recursive
 	-rm -f ./$(DEPDIR)/libgnu_a-sendto.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-servent.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-setenv.Po
+	-rm -f ./$(DEPDIR)/libgnu_a-setlocale-fixes.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-setlocale-lock.Po
+	-rm -f ./$(DEPDIR)/libgnu_a-setlocale.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-setlocale_null-unlocked.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-setlocale_null.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-setsockopt.Po
@@ -7358,6 +7580,7 @@ maintainer-clean: maintainer-clean-recursive
 	-rm -f ./$(DEPDIR)/libgnu_a-stat-w32.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-stat.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-stdc_memreverse8u.Po
+	-rm -f ./$(DEPDIR)/libgnu_a-stdc_rotate_left.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-stdio-consolesafe.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-stdio-read.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-stdio-write.Po
@@ -7378,6 +7601,8 @@ maintainer-clean: maintainer-clean-recursive
 	-rm -f ./$(DEPDIR)/libgnu_a-strverscmp.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-sys_socket.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-tempname.Po
+	-rm -f ./$(DEPDIR)/libgnu_a-thread-optim-proto.Po
+	-rm -f ./$(DEPDIR)/libgnu_a-thread-optim.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-time_r.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-tzsanitize.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-uname.Po
@@ -9219,6 +9444,14 @@ sys/wait.h: sys_wait.in.h $(top_builddir)/config.status $(CXXDEFS_H) $(WARN_ON_U
 	      -e '/definition of _GL_WARN_ON_USE/r $(WARN_ON_USE_H)' \
 	      $(srcdir)/sys_wait.in.h > $@-t
 	$(AM_V_at)mv $@-t $@
+
+$(srcdir)/thread-creators.h: $(srcdir)/thread-creators.gperf
+	$(V_GPERF)$(GPERF) -m 10 $(srcdir)/thread-creators.gperf > $(srcdir)/thread-creators.h-t1 \
+	&& sed -e 's/^const/static const/' \
+	       -e 's|\([ "]\)[^ "]*/thread-creators\.gperf\([ "]\)|\1thread-creators.gperf\2|' \
+	       < $(srcdir)/thread-creators.h-t1 > $(srcdir)/thread-creators.h-t2 \
+	&& rm -f $(srcdir)/thread-creators.h-t1 \
+	&& mv $(srcdir)/thread-creators.h-t2 $(srcdir)/thread-creators.h
 
 # We need the following in order to create <time.h> when the system
 # doesn't have one that works with the given compiler.
