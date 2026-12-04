@@ -1,5 +1,10 @@
 2026-12-04  Bruno Haible  <bruno@clisp.org>
 
+	Fix result of SYS::DEFAULT-TIME-ZONE on mingw, when TZ is set by Cygwin.
+	* spvw.d (main): Call tzsanitize() even earlier.
+
+2026-12-04  Bruno Haible  <bruno@clisp.org>
+
 	i18n: Fix a crash in I18N:SET-LOCALE on MSVC without libintl.
 	Since gnulib's <locale.h> defines LC_MESSAGES and the native setlocale()
 	crashes on it, setlocale() needs to support LC_MESSAGES as well.

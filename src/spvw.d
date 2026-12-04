@@ -4096,6 +4096,14 @@ global int main (argc_t argc, char* argv[]) {
    print banner.
    jump into the driver.
   This is also described in <doc/impext.xml#cradle-grave>! */
+  /* Deal with TZ.
+     This is needed, so that with a mingw/MSVCRT build in a Cygwin enviroment,
+     in a German locale
+       $ TZ=Europe/Berlin ./lisp -M lispinit.mem -N locale -q -x '(sys::default-time-zone 1111053 t)'
+     returns -2;T (correct), not -1;T (incorrect). */
+ #ifdef WIN32_NATIVE
+  tzsanitize();
+ #endif
   #if defined(MULTITHREAD)
   /* if on 32 bit machine, no per_thread and asked by the user*/
     #if USE_CUSTOM_TLS == 2
@@ -4122,22 +4130,14 @@ global int main (argc_t argc, char* argv[]) {
     if (parse_result >= 0)
       quit_instantly(parse_result);
   }
-  /* The argv_* variables now have their final values.
-   Analyze the environment variables determining the locale.
+  /* The argv_* variables now have their final values. */
+  /* Analyze the environment variables determining the locale.
    Deal with LC_CTYPE. */
   init_ctype();
   /* Deal with LC_MESSAGE.
    (This must come last, because it may unset environment variable LC_ALL) */
  #ifdef GNU_GETTEXT
   init_language(argv0.argv_language,argv0.argv_localedir,false);
- #endif
-  /* Deal with TZ.
-     This is needed, so that with a mingw/MSVCRT build in a Cygwin enviroment,
-     in a German locale
-       $ TZ=Europe/Berlin ./lisp -M lispinit.mem -N locale -q -x '(sys::default-time-zone 1111053 t)'
-     returns -2;T (correct), not -1;T (incorrect). */
- #ifdef WIN32_NATIVE
-  tzsanitize();
  #endif
 
   /* Initialize memory and load a memory image (if specified). */
