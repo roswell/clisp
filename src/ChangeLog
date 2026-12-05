@@ -1,5 +1,10 @@
 2026-12-04  Bruno Haible  <bruno@clisp.org>
 
+	Memory mapping experiments on MSVC/i386.
+	* Makefile.devel (multibuild-msvc-32): New target.
+
+2026-12-04  Bruno Haible  <bruno@clisp.org>
+
 	build: Assume a working 'sed' program.
 	* makemake.in (DEEMA): Use 'sed' always.
 	(UTILS): Don't add deema.

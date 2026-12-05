@@ -507,6 +507,7 @@ MULTIBUILD_MODULES = --with-module=asdf --with-module=rawsock
 MULTIBUILD_EXTRAS =
 MULTIBUILD_OPTIONS = $(MULTIBUILD_EXTRAS) $(MULTIBUILD_MODULES)
 # Compiler options to pass as part of CFLAGS.
+# For most compilers, you can use "-g". For MSVC, use "-MD -Zi".
 MULTIBUILD_CFLAGS = -g
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -1843,6 +1844,17 @@ multibuild-mingw-32: \
   build-porting32-gcc-old_gc \
   build-porting32-gcc-multithread_gc \
   build-porting32-gcc-safety0
+
+# MSVC, running on Windows 10 (64-bit)
+multibuild-msvc-32: \
+  build-porting32-cc-portability \
+  build-porting32-cc-safety3 \
+  build-porting32-cc-kernelvoid32_heapcodes \
+  build-porting32-cc-typecodes-spvw_mixed_blocks-trivialmap \
+  build-porting32-cc-spvw_pure_blocks \
+  build-porting32-cc-limited_memory \
+  build-porting32-cc-old_gc \
+  build-porting32-cc-multithread_gc
 
 # 64-bit platforms:
 
