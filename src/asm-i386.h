@@ -231,9 +231,15 @@
 #define INSN2SHCL(mnemonic,size_suffix,src,dst)mnemonic dst,src,R(cl)
 #define REPZ repz
 #define REP rep
+#ifdef _MSC_VER
+#define movsl  movsd
+#define stosl  stosd
+#define scasl  scasd
+#else
 #define movsl  movs R(eax)
 #define stosl  stos R(eax)
 #define scasl  scas R(eax)
+#endif
 #define cmpsl  cmpsd
 #ifdef _MSC_VER
 // No pseudo-ops available in MS inline assembler.

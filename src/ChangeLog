@@ -1,5 +1,12 @@
 2026-12-05  Bruno Haible  <bruno@clisp.org>
 
+	Fix compilation error of ari_asm_i386-macro.c with LLVM clang-cl.
+	This works around <https://github.com/llvm/llvm-project/issues/249274>.
+	* asm-i386.h (movsl, stosl, scasl): Define differently for MSVC and
+	compatible compilers.
+
+2026-12-05  Bruno Haible  <bruno@clisp.org>
+
 	DESCRIBE: Update character database to Unicode 18.0.0.
 	* utils/unicode/UnicodeDataFull.txt: Update to Unicode 18.0.0.
 
