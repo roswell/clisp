@@ -1,3 +1,44 @@
+2026-12-05  Bruno Haible  <bruno@clisp.org>
+
+	Fix compilation error of ari_asm_i386-macro.c with LLVM clang-cl.
+	This works around <https://github.com/llvm/llvm-project/issues/249274>.
+	* asm-i386.h (movsl, stosl, scasl): Define differently for MSVC and
+	compatible compilers.
+
+2026-12-05  Bruno Haible  <bruno@clisp.org>
+
+	DESCRIBE: Update character database to Unicode 18.0.0.
+	* utils/unicode/UnicodeDataFull.txt: Update to Unicode 18.0.0.
+
+2026-12-04  Bruno Haible  <bruno@clisp.org>
+
+	Memory mapping experiments on MSVC/i386.
+	* Makefile.devel (multibuild-msvc-32): New target.
+
+2026-12-04  Bruno Haible  <bruno@clisp.org>
+
+	build: Assume a working 'sed' program.
+	* makemake.in (DEEMA): Use 'sed' always.
+	(UTILS): Don't add deema.
+	* utils/deema.c: Remove file.
+	* doc/impbyte.xml: Update.
+
+2026-12-04  Bruno Haible  <bruno@clisp.org>
+
+	build: Make "make install" work also on native Windows.
+	* makemake.in (PREFIX, EXEC_PREFIX, BINDIR, LIBDIR, INCLUDEDIR,
+	DATAROOTDIR, LOCALEDIR, DOCDIR, MANDIR, HTMLDIR, DVIDIR, PSDIR, PDFDIR,
+	ELISPDIR, VIMDIR, ACLOCALDIR): Define Unix-like on all platforms.
+	(install, installdirs, installcheck, uninstall): Enable on all
+	platforms. When building $(bindir)/clisp, convert $(lisplibdir) and
+	$(localedir) to the host syntax, use ${DRIVER_RES} and ${DRIVER_LIBS},
+	and remove unnecessary .ilk and .pdb files.
+
+2026-12-04  Bruno Haible  <bruno@clisp.org>
+
+	Fix result of SYS::DEFAULT-TIME-ZONE on mingw, when TZ is set by Cygwin.
+	* spvw.d (main): Call tzsanitize() even earlier.
+
 2026-12-04  Bruno Haible  <bruno@clisp.org>
 
 	i18n: Fix a crash in I18N:SET-LOCALE on MSVC without libintl.

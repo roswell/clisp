@@ -536,7 +536,7 @@ if test -z "$do_config" -a -z "$do_cbc"; then
   do_config=1
 fi
 
-# Add an implicit --with-libsegsegv-prefix option, based on --prefix,
+# Add an implicit --with-libsigsegv-prefix option, based on --prefix,
 # if no such option was explicitly given.
 $have_explicit_libsigsegv_args || {
   if test -n "$explicit_prefix"; then
