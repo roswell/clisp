@@ -352,20 +352,21 @@ DEFUN(POSIX::STREAM-OPTIONS, stream cmd &optional value)
      rettype ret;
      ON_PNAMESTRING(path, pathz, ret = some_expression(pathz); );
    > path: a pathname designator
-   > pathz: becomes the name of a local variable of type 'const chat *'
+   > pathz: becomes the name of a local variable of type 'const char *'
    > some_expression(pathz): an expression that does a system call
    < ret: return value from that expression
    < value1: the physical namestring of path (for error reporting)
    can trigger GC */
 #define ON_PNAMESTRING(path,pathz,assignment) \
-  do {                                                            \
-    pushSTACK(physical_namestring(path)); /* save for blocking */ \
-    with_string_0(STACK_0,GLO(pathname_encoding),pathz, {         \
-      begin_blocking_system_call();                               \
-      assignment                                                  \
-      end_blocking_system_call();                                 \
-    });                                                           \
-    value1 = popSTACK();                                          \
+  do {                                                             \
+    object patho = (path);                                         \
+    pushSTACK(physical_namestring(patho)); /* save for blocking */ \
+    with_string_0(STACK_0,GLO(pathname_encoding),pathz, {          \
+      begin_blocking_system_call();                                \
+      assignment                                                   \
+      end_blocking_system_call();                                  \
+    });                                                            \
+    value1 = popSTACK();                                           \
   } while (0)
 
 /* =========================== file truncate =========================== */
