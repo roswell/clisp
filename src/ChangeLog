@@ -1,3 +1,11 @@
+2026-12-06  Bruno Haible  <bruno@clisp.org>
+
+	syscalls: Fix undefined behaviour in FILE_OWNER (regr. 2026-11-29).
+	Reported by Don Cohen at
+	<https://gitlab.com/gnu-clisp/clisp/-/work_items/69>.
+	* modules/syscalls/calls.c (ON_PNAMESTRING): Assign the value of the
+	first argument to a local variable.
+
 2026-12-05  Bruno Haible  <bruno@clisp.org>
 
 	Fix compilation error of ari_asm_i386-macro.c with LLVM clang-cl.
