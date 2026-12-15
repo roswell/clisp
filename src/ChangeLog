@@ -1,3 +1,15 @@
+2026-12-14  Bruno Haible  <bruno@clisp.org>
+
+	MSVC port: Mark the 32-bit version as unsupported.
+	The problem is that in that configuration, the lack of a compiler option
+	'-falign-functions=4' forces us to choose a TYPECODES model (not
+	HEAPCODES as with mingw, see the 2026-10-27 change), and this frequently
+	leads to
+	1. a crash already during "./lisp.exe -marc", and
+	2. later, a crash in SAVEINITMEM.
+	* INSTALL.windows: Mark MSVC (32-bit) as unsupported.
+	* NEWS: Remove Windows/i386 with MSVC from the supported platforms list.
+
 2026-12-06  Bruno Haible  <bruno@clisp.org>
 
 	syscalls: Fix undefined behaviour in FILE_OWNER (regr. 2026-11-29).
