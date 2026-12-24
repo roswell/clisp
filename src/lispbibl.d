@@ -1365,6 +1365,14 @@ typedef signed int  signean;
     /* <sigsegv.h> includes <windows.h> */
     #undef WIN32
   #endif
+  /* Minimum alternate stack size that actually works. */
+  #ifndef SIGSTKSZ
+    #if defined(WIN32_NATIVE) && defined(_WIN64)
+      #define SIGSTKSZ 32768
+    #else
+      #define SIGSTKSZ 16384
+    #endif
+  #endif
 #endif
 
 /* non-local exits */
