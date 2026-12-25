@@ -1,3 +1,11 @@
+2026-12-25  Bruno Haible  <bruno@clisp.org>
+
+	Fix a test failure on Guix 1.5.
+	Reported by Ludovic Courtès in
+	<https://gitlab.com/gnu-clisp/clisp/-/work_items/51>.
+	* streamslong.tst: Don't assume that the 'cat' program is located
+	in /bin.
+
 2026-11-28  Bruno Haible  <bruno@clisp.org>
 
 	Avoid an occasional test failure on macOS.
