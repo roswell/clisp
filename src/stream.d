@@ -88,6 +88,7 @@
 /* strmtype = further Typinfo. See LISPBIBL.D. */
 
 /* individual fields:
+   strm_moreflags     more flags, a fixnum >= 0
    strm_rd_by         pseudofunction for READ-BYTE
    strm_rd_by_array   pseudofunction for READ-BYTE-SEQUENCE
    strm_wr_by         pseudofunction for WRITE-BYTE

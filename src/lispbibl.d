@@ -9066,6 +9066,7 @@ typedef struct {
   } strm_recdata0;
   #define strmflags strm_recdata0.recdata0_decomposed.r0_flags
   #define strmtype  strm_recdata0.recdata0_decomposed.r0_type
+  gcv_object_t strm_moreflags        _attribute_aligned_object_;
   gcv_object_t strm_rd_by            _attribute_aligned_object_;
   gcv_object_t strm_rd_by_array      _attribute_aligned_object_;
   gcv_object_t strm_wr_by            _attribute_aligned_object_;

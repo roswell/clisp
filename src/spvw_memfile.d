@@ -146,6 +146,9 @@ local const uint32 memflags =
  #if 1 /* _dumptime is 64-bit */
   bit(23) |
  #endif
+ #if 1 /* Stream has strm_moreflags field */
+  bit(24) |
+ #endif
   0;
 
 /* Maximum length of (machine-instance) return value: */

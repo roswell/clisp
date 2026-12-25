@@ -1,5 +1,13 @@
 2026-12-25  Bruno Haible  <bruno@clisp.org>
 
+	Support more than 8 stream flags.
+	* lispbibl.d (Stream): New field strm_moreflags.
+	* spvw_typealloc.d (allocate_stream): Initialize it.
+	* spvw_memfile.d (memflags): Add another bit.
+	* stream.d: Update comment.
+
+2026-12-25  Bruno Haible  <bruno@clisp.org>
+
 	Fix a remote code execution bug.
 	Reported by Tatsuo Yamasaki <tatsuo.yamasaki@gmail.com>.
 	* inspect.lisp (http-command): Bind *READ-EVAL* around READ-FROM-STRING
