@@ -654,7 +654,7 @@ Supplies some HTTP/1.0 headers and calls `with-html-output'."
                      (format out "error: wrong command: ~:d/~s" id com))
                    (with-tag (:p)
                      (princ "either this is an old inspect session, or a " out)
-                     (with-tag (:a :href "https://sourceforge.net/bugs/?func=addbug&group_id=1802") (princ "bug" out))))))
+                     (with-tag (:a :href "https://gitlab.com/gnu-clisp/clisp/-/work_items") (princ "bug" out))))))
              (when (> *inspect-debug* 0)
                (format t "~s [~s]: cmd:~d/~s id:~d~%" 'inspect-frontend
                        frontend id com (insp-id insp)))))
