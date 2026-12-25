@@ -602,14 +602,15 @@ Supplies some HTTP/1.0 headers and calls `with-html-output'."
           (setq id (parse-integer line :start 5 :end pos :junk-allowed t))
           (cond (id
                  (setq com
-                       (if (char= #\% (aref line (1+ pos))) ; %xx hex
-                           (progn ; "%3a" --> ":"
-                             (setf (aref line (+ 3 pos))
-                                   (code-char (parse-integer
-                                               line :radix 16 :start (+ 2 pos)
-                                               :end (+ 4 pos))))
-                             (read-from-string line nil nil :start (+ 3 pos)))
-                           (read-from-string line nil nil :start (1+ pos))))
+                       (let ((*read-eval* nil))
+                         (if (char= #\% (aref line (1+ pos))) ; %xx hex
+                             (progn ; "%3a" --> ":"
+                               (setf (aref line (+ 3 pos))
+                                     (code-char (parse-integer
+                                                 line :radix 16 :start (+ 2 pos)
+                                                 :end (+ 4 pos))))
+                               (read-from-string line nil nil :start (+ 3 pos)))
+                             (read-from-string line nil nil :start (1+ pos)))))
                  (when (> debug 0)
                    (format t "~s: command: id=~d com=~s~%"
                            'http-command id com)))
