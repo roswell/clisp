@@ -1,3 +1,10 @@
+2026-12-24  Bruno Haible  <bruno@clisp.org>
+
+	Fix stack overflow handling on several 64-bit platforms.
+	* lispbibl.d (SIGSTKSZ): Define fallback.
+	* spvw.d (main): Use an alternate stack of size SIGSTKSZ instead of
+	16 KiB.
+
 2026-12-14  Bruno Haible  <bruno@clisp.org>
 
 	MSVC port: Mark the 32-bit version as unsupported.

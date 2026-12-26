@@ -318,7 +318,7 @@ nil
   (unwind-protect
        (dolist (b '(nil t))
          (with-open-stream (out (ext:make-pipe-output-stream
-                                 (format nil "/bin/cat > ~A" file)
+                                  (format nil "cat > ~A" file)
                                   #+:UNICODE :external-format #+:UNICODE charset:utf-8 :buffered b))
            (loop for i below 1000 do (print i out)))
          (sleep 1)              ; let cat terminate

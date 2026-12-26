@@ -4193,7 +4193,7 @@ global int main (argc_t argc, char* argv[]) {
      to avoid the beginner warning */
   argv2.argv_memfile = argv1.argv_memfile; /* propagate exec name */
   /* Prepare for catching SP overflow. */
-  install_stackoverflow_handler(0x4000); /* 16 KB reserve should be enough */
+  install_stackoverflow_handler(SIGSTKSZ);
   /* everything completely initialized. */
  {var struct backtrace_t bt;
   bt.bt_next = NULL;
