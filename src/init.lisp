@@ -1856,31 +1856,31 @@
               (tagbody 1
                 (when (atom varclauselist)
                   (return-from do
-                    #| `(block nil
-                         (let ,(nreverse bindlist)
-                           (declare ,@declarations)
-                           (tagbody
-                             (go ,exittag)
-                             ,bodytag
-                             ,@body-rest
-                             (psetq ,@(nreverse reinitlist))
-                             ,exittag
-                             (or ,(first exitclause) (go ,bodytag))
-                             (return-from nil (progn ,@(rest exitclause))))))
+                    #| `(BLOCK NIL
+                          (LET ,(nreverse bindlist)
+                            (DECLARE ,@declarations)
+                            (TAGBODY
+                              (GO ,exittag)
+                              ,bodytag
+                              ,@body-rest
+                              (PSETQ ,@(nreverse reinitlist))
+                              ,exittag
+                              (OR ,(first exitclause) (GO ,bodytag))
+                              (RETURN-FROM NIL (PROGN ,@(rest exitclause))))))
                     |#
-                    (list 'block 'nil
-                      (list 'let (nreverse bindlist)
-                        (cons 'declare declarations)
-                        (list* 'tagbody
-                          (list 'go exittag)
+                    (list 'BLOCK 'NIL
+                      (list 'LET (nreverse bindlist)
+                        (cons 'DECLARE declarations)
+                        (list* 'TAGBODY
+                          (list 'GO exittag)
                           bodytag
                           (append body-rest
                             (list
-                              (cons 'psetq (nreverse reinitlist))
+                              (cons 'PSETQ (nreverse reinitlist))
                               exittag
-                              (list 'or (first exitclause) (list 'go bodytag))
-                              (list 'return-from 'nil
-                                (cons 'progn (rest exitclause))))))))))
+                              (list 'OR (first exitclause) (list 'GO bodytag))
+                              (list 'RETURN-FROM 'NIL
+                                (cons 'PROGN (rest exitclause))))))))))
                 (let ((varclause (first varclauselist)))
                   (setq varclauselist (rest varclauselist))
                   (cond ((atom varclause)
@@ -1978,7 +1978,7 @@
 
 #-compiler
 (predefmacro SYS::EVAL-WHEN-COMPILE (&body body) ; preliminary
-  `(eval-when (compile) ,@body))
+  `(EVAL-WHEN (COMPILE) ,@body))
 
 ;; return 2 values: ordinary lambda list and reversed list of type declarations
 (sys::%putd 'sys::specialized-lambda-list-to-ordinary

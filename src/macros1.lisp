@@ -288,34 +288,34 @@ to a new value which is visually similar (prints identically) to the old one.")
 
 (defun case-expand (whole-form form-name test keyform clauses)
   (let ((var (gensym (string-concat (symbol-name form-name) "-KEY-"))))
-    `(let ((,var ,keyform))
-      (cond
-        ,@(maplist
-           #'(lambda (remaining-clauses)
-               (let ((clause (first remaining-clauses))
-                     (remaining-clauses (rest remaining-clauses)))
-                 (unless (consp clause)
-                   (error-of-type 'source-program-error
-                     :form whole-form
-                     :detail clause
-                     (TEXT "~S: missing key list")
-                     form-name))
-                 (let ((keys (first clause)))
-                   `(,(cond ((or (eq keys 'T) (eq keys 'OTHERWISE))
-                             (if remaining-clauses
-                               (error-of-type 'source-program-error
-                                 :form whole-form
-                                 :detail clause
-                                 (TEXT "~S: the ~S clause must be the last one")
-                                 form-name keys)
-                               't))
-                            ((listp keys)
-                             `(or ,@(mapcar #'(lambda (key)
-                                                `(,test ,var ',key))
-                                            keys)))
-                            (t `(,test ,var ',keys)))
-                     ,@(rest clause)))))
-           clauses)))))
+    `(LET ((,var ,keyform))
+       (COND
+         ,@(maplist
+             #'(lambda (remaining-clauses)
+                 (let ((clause (first remaining-clauses))
+                       (remaining-clauses (rest remaining-clauses)))
+                   (unless (consp clause)
+                     (error-of-type 'source-program-error
+                       :form whole-form
+                       :detail clause
+                       (TEXT "~S: missing key list")
+                       form-name))
+                   (let ((keys (first clause)))
+                     `(,(cond ((or (eq keys 'T) (eq keys 'OTHERWISE))
+                               (if remaining-clauses
+                                 (error-of-type 'source-program-error
+                                   :form whole-form
+                                   :detail clause
+                                   (TEXT "~S: the ~S clause must be the last one")
+                                   form-name keys)
+                                 't))
+                              ((listp keys)
+                               `(OR ,@(mapcar #'(lambda (key)
+                                                  `(,test ,var ',key))
+                                              keys)))
+                              (t `(,test ,var ',keys)))
+                       ,@(rest clause)))))
+             clauses)))))
 
 (defmacro fcase (&whole whole-form
                  test keyform &body clauses)

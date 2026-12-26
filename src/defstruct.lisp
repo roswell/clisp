@@ -109,11 +109,11 @@
     (clos:slot-definition-type slot)
     (clos::structure-effective-slot-definition-readonly slot)))
 (defmacro ds-real-slot-p (slot)
-  `(not (null (clos:slot-definition-initargs ,slot))))
+  `(NOT (NULL (CLOS:SLOT-DEFINITION-INITARGS ,slot))))
 (defmacro ds-pseudo-slot-default (slot)
   ;; The pseudo-slots have an initform = (QUOTE name) and an initfunction which
   ;; returns the name.
-  `(funcall (clos:slot-definition-initfunction ,slot)))
+  `(FUNCALL (CLOS:SLOT-DEFINITION-INITFUNCTION ,slot)))
 
 #| The type test comes in 4 variants. Keep them in sync! |#
 
@@ -1246,8 +1246,8 @@
   (when (or (get name 'DEFSTRUCT-DESCRIPTION)
             (clos::structure-class-p (find-class name nil)))
     (macrolet ((fmakunbound-if-present (symbol-form)
-                 `(let ((symbol ,symbol-form))
-                    (when symbol (fmakunbound symbol)))))
+                 `(LET ((SYMBOL ,symbol-form))
+                    (WHEN SYMBOL (FMAKUNBOUND SYMBOL)))))
       (fmakunbound-if-present (structure-keyword-constructor name))
       (mapc #'fmakunbound (structure-boa-constructors name))
       (fmakunbound-if-present (structure-copier name))

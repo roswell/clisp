@@ -163,9 +163,9 @@ the actual object #<MACRO expander> for the FENV.
 (defun kwd-arg-form (restvar kw svar default &aux (dummy '#.(cons nil nil)))
   ;; the default value should not be evaluated unless it is actually used
   (let ((arg (gensym "KWD-ARG-")))
-    `(let ((,arg (GETF ,restvar ',kw ',dummy)))
-       (if (eq ,arg ',dummy)
-         (progn ,@(when svar `((setq ,svar nil))) ,default)
+    `(LET ((,arg (GETF ,restvar ',kw ',dummy)))
+       (IF (EQ ,arg ',dummy)
+         (PROGN ,@(when svar `((SETQ ,svar NIL))) ,default)
          ,arg))))
 
 (defun analyze-key (lambdalistr restvar name
@@ -428,10 +428,10 @@ the actual object #<MACRO expander> for the FENV.
                     (setq test (make-length-test g 0)))
                   (if test
                     (rplaca (cdr (assoc g1 %let-list))
-                            `(if ,test
-                               (error-of-type 'source-program-error
-                                 :form ,wholevar
-                                 :detail ,g
+                            `(IF ,test
+                               (ERROR-OF-TYPE 'SOURCE-PROGRAM-ERROR
+                                 :FORM ,wholevar
+                                 :DETAIL ,g
                                  (TEXT "~S: ~S does not match lambda list element ~:S")
                                  ',name ,g ',item)
                                ,g)))))
@@ -525,7 +525,7 @@ the actual object #<MACRO expander> for the FENV.
                             '((DECLARE (IGNORE <ENV-ARG>))))
                         ,@(if docstring (list docstring))
                         ,@(if pre-process
-                            `((setq <MACRO-FORM> (,pre-process <MACRO-FORM>))))
+                            `((SETQ <MACRO-FORM> (,pre-process <MACRO-FORM>))))
                         ,mainform)))
                 (values
                   `(FUNCTION ,name (LAMBDA ,@lambdabody))

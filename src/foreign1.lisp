@@ -360,15 +360,15 @@
 
 (defmacro default-foreign-language (lang)
   (language-to-flag lang)       ; error checking
-  `(eval-when (load compile eval)
-     (without-package-lock ("FFI") (setq *foreign-language* ',lang))))
+  `(EVAL-WHEN (LOAD COMPILE EVAL)
+     (WITHOUT-PACKAGE-LOCK ("FFI") (SETQ *FOREIGN-LANGUAGE* ',lang))))
 
 ;; the default foreign library for this compilation unit
 (defvar *foreign-library* nil) ; ABI
 
 (defmacro default-foreign-library (library)
-  `(eval-when (load compile eval)
-     (without-package-lock ("FFI") (setq *foreign-library* ,library))))
+  `(EVAL-WHEN (LOAD COMPILE EVAL)
+     (WITHOUT-PACKAGE-LOCK ("FFI") (SETQ *FOREIGN-LIBRARY* ,library))))
 
 ;; get the even (start=0) or odd (start=1) elements of the simple vector
 (defun split-c-fun-arglist (args start)
@@ -641,12 +641,12 @@
          (format nil "~A ~A" (gethash c-type *type-table*) name)
          (macrolet ((with-to-c ((class typename &key (tname '(gensym "t")))
                                 &body body)
-                      `(let ((,typename (format nil "~A ~A" ,class ,tname)))
-                         (unwind-protect
-                              (progn (setf (gethash c-type *type-table*)
+                      `(LET ((,typename (FORMAT NIL "~A ~A" ,class ,tname)))
+                         (UNWIND-PROTECT
+                              (PROGN (SETF (GETHASH C-TYPE *TYPE-TABLE*)
                                            ,typename)
                                      ,@body)
-                           (setf (gethash c-type *type-table*) nil)))))
+                           (SETF (GETHASH C-TYPE *TYPE-TABLE*) NIL)))))
            (case (ctype-type c-type)
              (c-struct
               (cond ((sys::memq :typedef (svref c-type 2))
@@ -700,10 +700,10 @@
             *c-name*)))
 (defmacro with-guard ((guard how) &body body)
   (let ((g (gensym "GUARD-")))
-    `(let ((,g ,guard))
-       (when ,g
-         (format *coutput-stream* "# if ~A~%"
-                 (if (eq ,g t) ,how ,g)))
+    `(LET ((,g ,guard))
+       (WHEN ,g
+         (FORMAT *COUTPUT-STREAM* "# if ~A~%"
+                 (IF (EQ ,g T) ,how ,g)))
        ,@body
        (when ,g (format *coutput-stream* "# endif~%")))))
 (defun finalize-coutput-file ()
@@ -901,19 +901,19 @@
                   whole-form)))
     (check-type c-type (member ffi:long ffi:ulong ffi:c-string ffi:c-pointer)
                 "an integer, a string or a pointer")
-    `(let ((f-name&c-number
-            (compile-time-value (note-c-const ',c-name ',c-type
+    `(LET ((F-NAME&C-NUMBER
+            (COMPILE-TIME-VALUE (NOTE-C-CONST ',c-name ',c-type
                                               ',cftype ',guard))))
-       (let ((f-name (first f-name&c-number))
-             (c-number (second f-name&c-number)))
+       (LET ((F-NAME (FIRST F-NAME&C-NUMBER))
+             (C-NUMBER (SECOND F-NAME&C-NUMBER)))
          ;; c-number == 0 ==> need to output the def-call-out form
-         (when (zerop c-number)
+         (WHEN (ZEROP C-NUMBER)
            (SYSTEM::%PUTD
             ;; we do not really need to name this foreign function; this is just
             ;; to avoid an HT lookup in FIND-FOREIGN-FUNCTION for each C const
-            f-name (FIND-FOREIGN-FUNCTION (to-c-name f-name)
+            F-NAME (FIND-FOREIGN-FUNCTION (TO-C-NAME F-NAME)
                                           ,cftype NIL NIL NIL NIL)))
-         (defconstant ,name (c-const-value f-name c-number ',name ',c-name)
+         (DEFCONSTANT ,name (C-CONST-VALUE F-NAME C-NUMBER ',name ',c-name)
            ,@doc)))))
 
 (defun note-c-const (c-name c-type cftype guard) ; ABI
@@ -1063,13 +1063,13 @@
 
 (defmacro allocate-deep (ffi-type initval &rest keywords &key count read-only)
   (declare (ignore count read-only)) ; to be accessed via keywords
-  `(foreign-allocate (parse-c-type ,ffi-type)
-                     :initial-contents ,initval
+  `(FOREIGN-ALLOCATE (PARSE-C-TYPE ,ffi-type)
+                     :INITIAL-CONTENTS ,initval
                      ,@keywords))
 
 (defmacro allocate-shallow (ffi-type &rest keywords &key count read-only)
   (declare (ignore count read-only)) ; to be accessed via keywords
-  `(foreign-allocate (parse-c-type ,ffi-type) ,@keywords))
+  `(FOREIGN-ALLOCATE (PARSE-C-TYPE ,ffi-type) ,@keywords))
 
 ;; =========================== low-level interface ===========================
 
@@ -1361,35 +1361,35 @@
     (setq place (macroexpand place env))
     (if (foreign-place-p place 'FOREIGN-VALUE)
       `(FOREIGN-VALUE (%ELEMENT ,(second place) ,@indices))
-      (err whole-form `(element ,place ,@indices))))
+      (err whole-form `(ELEMENT ,place ,@indices))))
 
   (defmacro deref (&whole whole-form
                    place &environment env)
     (setq place (macroexpand place env))
     (if (foreign-place-p place 'FOREIGN-VALUE)
       `(FOREIGN-VALUE (%DEREF ,(second place)))
-      (err whole-form `(deref ,place))))
+      (err whole-form `(DEREF ,place))))
 
   (defmacro slot (&whole whole-form
                   place slotname &environment env)
     (setq place (macroexpand place env))
     (if (foreign-place-p place 'FOREIGN-VALUE)
       `(FOREIGN-VALUE (%SLOT ,(second place) ,slotname))
-      (err whole-form `(slot ,place ,slotname))))
+      (err whole-form `(SLOT ,place ,slotname))))
 
   (defmacro cast (&whole whole-form
                   place type &environment env)
     (setq place (macroexpand place env))
     (if (foreign-place-p place 'FOREIGN-VALUE)
       `(FOREIGN-VALUE (%CAST ,(second place) (PARSE-C-TYPE ,type)))
-      (err whole-form `(cast ,place ,type))))
+      (err whole-form `(CAST ,place ,type))))
 
   (defmacro offset (&whole whole-form
                     place offset type &environment env)
     (setq place (macroexpand place env))
     (if (foreign-place-p place 'FOREIGN-VALUE)
       `(FOREIGN-VALUE (%OFFSET ,(second place) ,offset (PARSE-C-TYPE ,type)))
-      (err whole-form `(offset ,place ,offset ,type))))
+      (err whole-form `(OFFSET ,place ,offset ,type))))
 
   ;; Extract FOREIGN-VARIABLE object underlying the place
   (defmacro c-var-object (&whole whole-form
@@ -1397,7 +1397,7 @@
     (setq place (macroexpand place env))
     (if (foreign-place-p place 'FOREIGN-VALUE)
       (second place)
-      (err whole-form `(c-var-object ,place))))
+      (err whole-form `(C-VAR-OBJECT ,place))))
 
   ;; The equivalent of (FOREIGN-ADDRESS fvar) for c-places:
   ;; (c-var-address (foreign-value x)) --> (foreign-address x)
@@ -1406,7 +1406,7 @@
     (setq place (macroexpand place env))
     (if (foreign-place-p place 'FOREIGN-VALUE)
       `(FOREIGN-ADDRESS ,(second place))
-      (err whole-form `(c-var-address ,place))))
+      (err whole-form `(C-VAR-ADDRESS ,place))))
 
   ;; Similarly for TYPEOF.
   ;; (typeof (foreign-value x)) --> (deparse-c-type (foreign-type x))
@@ -1415,7 +1415,7 @@
     (setq place (macroexpand place env))
     (if (foreign-place-p place 'FOREIGN-VALUE)
       `(DEPARSE-C-TYPE (FOREIGN-TYPE ,(second place)))
-      (err whole-form `(typeof ,place))))
+      (err whole-form `(TYPEOF ,place))))
 
   ;; Similar tricks are being played for SIZEOF, BITSIZEOF.
   ;; They are macros which work on <c-place>s.

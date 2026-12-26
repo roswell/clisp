@@ -166,15 +166,15 @@
            ;; Step 0
            ,@(ecase modern
                ((t)
-                `((when (find "COMMON-LISP" (package-use-list ,packname)
-                              :test #'string= :key #'package-name)
-                    (unuse-package "COMMON-LISP" ,packname)
-                    (use-package "CS-COMMON-LISP" ,packname))))
+                `((WHEN (FIND "COMMON-LISP" (PACKAGE-USE-LIST ,packname)
+                              :TEST #'STRING= :KEY #'PACKAGE-NAME)
+                    (UNUSE-PACKAGE "COMMON-LISP" ,packname)
+                    (USE-PACKAGE "CS-COMMON-LISP" ,packname))))
                ((nil)
-                `((when (find "CS-COMMON-LISP" (package-use-list ,packname)
-                              :test #'string= :key #'package-name)
-                    (unuse-package "CS-COMMON-LISP" ,packname)
-                    (use-package "COMMON-LISP" ,packname))))
+                `((WHEN (FIND "CS-COMMON-LISP" (PACKAGE-USE-LIST ,packname)
+                              :TEST #'STRING= :KEY #'PACKAGE-NAME)
+                    (UNUSE-PACKAGE "CS-COMMON-LISP" ,packname)
+                    (USE-PACKAGE "COMMON-LISP" ,packname))))
                ((:DEFAULT) '()))
            ;; Step 1
            ,@(if shadow-list

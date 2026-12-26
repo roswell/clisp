@@ -237,7 +237,7 @@
 ;; (revadd a b c d) == (SETF A (REVAPPEND B (REVAPPEND C (REVAPPEND D A))))
 (defmacro revadd (place &rest forms)
   (labels ((expand (rest)
-             (if rest `(revappend ,(car rest) ,(expand (cdr rest))) place)))
+             (if rest `(REVAPPEND ,(car rest) ,(expand (cdr rest))) place)))
     `(SETF ,place ,(expand forms))))
 
 ;; The bulk of the expander.

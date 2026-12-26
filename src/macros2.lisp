@@ -150,13 +150,13 @@
                         (GO ,h)))))))))
     (predefmacro etypecase (keyform &rest keyclauselist)
       (if (assoc t keyclauselist)
-        `(typecase ,keyform ,@keyclauselist)
+        `(TYPECASE ,keyform ,@keyclauselist)
         (simply-error 'TYPECASE keyform keyclauselist
                       (typecase-errorstring keyform keyclauselist)
                       (typecase-expected-type keyclauselist))))
     (predefmacro ctypecase (keyplace &rest keyclauselist)
       (if (assoc t keyclauselist)
-        `(typecase ,keyplace ,@keyclauselist)
+        `(TYPECASE ,keyplace ,@keyclauselist)
         (retry-loop 'TYPECASE keyplace keyclauselist
                     (typecase-errorstring keyplace keyclauselist))))
     (predefmacro ecase (keyform &rest keyclauselist)
@@ -377,8 +377,8 @@
 (export 'without-floating-point-underflow)
 (in-package "SYSTEM")
 (defmacro without-floating-point-underflow (&body body)
-  `(let ((SYS::*INHIBIT-FLOATING-POINT-UNDERFLOW* T))
-    ;; need `progn' to signal an error when `body' starts with a declaration
-    (progn ,@body)))
+  `(LET ((SYS::*INHIBIT-FLOATING-POINT-UNDERFLOW* T))
+     ;; need PROGN to signal an error when body starts with a declaration
+     (PROGN ,@body)))
 ;; ----------------------------------------------------------------------------
 

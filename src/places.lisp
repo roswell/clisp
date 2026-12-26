@@ -1229,7 +1229,7 @@
 (defsetf system::%record-ref system::%record-store)
 (defsetf system::%structure-ref system::%structure-store)
 (defsetf system::closure-const (closure n) (value)
-  `(system::set-closure-const ,value ,closure ,n))
+  `(SYSTEM::SET-CLOSURE-CONST ,value ,closure ,n))
 ;;;----------------------------------------------------------------------------
 (def-setf-alias clos::standard-instance-access CLOS::|(SETF STANDARD-INSTANCE-ACCESS)|)
 ;;;----------------------------------------------------------------------------
@@ -1239,7 +1239,7 @@
 (defsetf logical-pathname-translations set-logical-pathname-translations)
 ;;;----------------------------------------------------------------------------
 (defsetf stream-external-format (stream &optional direction) (encoding)
-  `(system::set-stream-external-format ,stream ,encoding ,direction))
+  `(SYSTEM::SET-STREAM-EXTERNAL-FORMAT ,stream ,encoding ,direction))
 ;;;----------------------------------------------------------------------------
 ;;; How to handle (SETF (VALUES place1 ... placek) form)
 ;;; --> (MULTIPLE-VALUE-BIND (dummy1 ... dummyk) form

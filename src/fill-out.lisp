@@ -169,6 +169,6 @@ T (same indentation as the text, i.e., the same effect as #'IDENTITY).")
     (setf (slot-value stream 'inside-sexp) nil)))
 
 (defmacro with-stream-s-expression ((stream) &body body)
-  `(let ((*print-right-margin* (stream-start-s-expression ,stream)))
+  `(LET ((*PRINT-RIGHT-MARGIN* (STREAM-START-S-EXPRESSION ,stream)))
      ,@body
-     (stream-end-s-expression ,stream)))
+     (STREAM-END-S-EXPRESSION ,stream)))

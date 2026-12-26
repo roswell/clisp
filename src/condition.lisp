@@ -1529,7 +1529,7 @@
     ;; the sources are efemeral - unless the whole form is printed in the error
     (defmacro mecase (whole-form keyform &rest keyclauselist)
       (simply-error 'CASE keyform keyclauselist
-                    `(format nil (TEXT "In form ~S~%~A") ,whole-form
+                    `(FORMAT NIL (TEXT "In form ~S~%~A") ,whole-form
                              ,(case-errorstring keyform keyclauselist))
                     (case-expected-type keyclauselist)))
 ) )
@@ -1866,9 +1866,9 @@ Returns the added or removed method(s)."
 (defmacro without-global-handlers (&body body)
   "Remove all global handlers, execute BODY, restore the handlers."
   (let ((handlers (gensym "HANDLERS-")))
-    `(let ((,handlers (set-global-handler nil nil)))
-       (unwind-protect (progn ,@body)
-         (set-global-handler ,handlers nil)))))
+    `(LET ((,handlers (SET-GLOBAL-HANDLER NIL NIL)))
+       (UNWIND-PROTECT (PROGN ,@body)
+         (SET-GLOBAL-HANDLER ,handlers NIL)))))
 
 ;;; <http://www.ai.mit.edu/projects/iiip/doc/CommonLISP/HyperSpec/Body/dec_type.html>:
 ;;;   A symbol cannot be both the name of a type and the name of a

@@ -126,14 +126,14 @@ set *HTTP-PROXY*, and return it; otherwise just return *HTTP-PROXY*."
 
 (defmacro with-http-input ((var url) &body body)
   (if (symbolp var)
-    `(with-open-stream (,var (open-http ,url)) ,@body)
+    `(WITH-OPEN-STREAM (,var (OPEN-HTTP ,url)) ,@body)
     (multiple-value-bind (body-rest declarations) (SYSTEM::PARSE-BODY body)
-      `(multiple-value-bind ,var (open-http ,url)
+      `(MULTIPLE-VALUE-BIND ,var (OPEN-HTTP ,url)
          (DECLARE (READ-ONLY ,@var) ,@declarations)
          (UNWIND-PROTECT
               (MULTIPLE-VALUE-PROG1 (PROGN ,@body-rest)
-                (when ,(first var) (CLOSE ,(first var))))
-           (when ,(first var) (CLOSE ,(first var) :ABORT T)))))))
+                (WHEN ,(first var) (CLOSE ,(first var))))
+           (WHEN ,(first var) (CLOSE ,(first var) :ABORT T)))))))
 (defun open-http (url &key (if-does-not-exist :error)
                   ((:log *http-log-stream*) *http-log-stream*))
   (unless (starts-with-p url #1="http://")

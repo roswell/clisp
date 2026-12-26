@@ -428,7 +428,7 @@
 
 (defmacro define-hash-table-test (name test hash)
   (setq name (check-symbol name 'define-hash-table-test))
-  `(progn (setf (get ',name 'hash-table-test) (cons #',test #',hash)) ',name))
+  `(PROGN (SETF (GET ',name 'HASH-TABLE-TEST) (CONS #',test #',hash)) ',name))
 
 ;; (default-directory) is a Synonym for (cd).
 (defun default-directory () (cd))

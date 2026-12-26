@@ -1,5 +1,9 @@
 2026-12-26  Bruno Haible  <bruno@clisp.org>
 
+	Code style: Use upper case symbols when constructing macro expansions.
+
+2026-12-26  Bruno Haible  <bruno@clisp.org>
+
 	Code style: Correct indentation of (if ...) forms.
 
 2026-12-26  Bruno Haible  <bruno@clisp.org>
