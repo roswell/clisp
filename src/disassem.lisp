@@ -85,12 +85,16 @@ if QUALIFIERS or SPECIALIZERS is given, OBJECT should be a generic function.")
     (format t (TEXT "Cannot show machine instructions: gdb not found."))
     (return-from disassemble-machine-code nil))
   (unless (stringp address) (setq address (format nil "~A" address)))
-  (let ((tempfilename (format nil "/tmp/gdbcomm~D" pid))
-        (outfilename (format nil "/tmp/gdbdis~D" pid))
-        ;; On Windows older than Windows XP, we cannot use gdb on the live
-        ;; process, due to a limitation of the Win32 API.
-        ;; See http://sources.redhat.com/ml/cygwin/2003-06/msg00933.html
-        (use-live-process *disassemble-use-live-process*))
+  (let* ((unpredictable
+           (string-downcase
+             (write-to-string (random (expt 36 19) (make-random-state t))
+                              :base 36)))
+         (tempfilename (format nil "/tmp/gdbcomm~D~A" pid unpredictable))
+         (outfilename (format nil "/tmp/gdbdis~D~A" pid unpredictable))
+         ;; On Windows older than Windows XP, we cannot use gdb on the live
+         ;; process, due to a limitation of the Win32 API.
+         ;; See http://sources.redhat.com/ml/cygwin/2003-06/msg00933.html
+         (use-live-process *disassemble-use-live-process*))
     (with-open-file (f tempfilename :direction :output)
       ;; inhibit pausing after every 23 lines
       ;; (remove this if your gdb doesn't understand it)

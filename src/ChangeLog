@@ -1,5 +1,12 @@
 2026-12-26  Bruno Haible  <bruno@clisp.org>
 
+	Make DISASSEMBLE more secure.
+	Reported by Tatsuo Yamasaki <tatsuo.yamasaki@gmail.com>.
+	* disassem.lisp (disassemble-machine-code): Append 19 random characters
+	to the two file names.
+
+2026-12-26  Bruno Haible  <bruno@clisp.org>
+
 	Code style: Use upper case symbols when constructing macro expansions.
 
 2026-12-26  Bruno Haible  <bruno@clisp.org>
