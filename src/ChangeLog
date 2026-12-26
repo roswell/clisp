@@ -1,5 +1,10 @@
 2026-12-26  Bruno Haible  <bruno@clisp.org>
 
+	Fix a typo.
+	* stream.d (ELTYPE_FLAGS): Renamed from ELTYPE_FLAFS.
+
+2026-12-26  Bruno Haible  <bruno@clisp.org>
+
 	Make DOCUMENTATION a little bit more secure.
 	Reported by Tatsuo Yamasaki <tatsuo.yamasaki@gmail.com>.
 	* clhs.lisp (ensure-impnotes-map): Bind *READ-EVAL* around

@@ -5998,7 +5998,7 @@ local void fill_pseudofuns_unbuffered (object stream,
  | (WRITE_P(dir) ? strmflags_wr_B : 0) /* permits WRITE-CHAR, WRITE-BYTE */ \
  | (RO_P(dir) ? strmflags_immut_B : 0)) /* immutable object */
 
-#define ELTYPE_FLAFS(eltype)                                    \
+#define ELTYPE_FLAGS(eltype)                                    \
   (strmflags_immut_B | (eltype->kind == eltype_ch               \
                         ? strmflags_ch_B : strmflags_by_B))
 
@@ -6019,7 +6019,7 @@ local void fill_pseudofuns_unbuffered (object stream,
 local maygc object make_unbuffered_stream (uintB type, direction_t direction,
                                            const decoded_el_t* eltype,
                                            bool handle_regular, bool handle_tty) {
-  var uintB flags = DIRECTION_FLAGS(direction) & ELTYPE_FLAFS(eltype);
+  var uintB flags = DIRECTION_FLAGS(direction) & ELTYPE_FLAGS(eltype);
   /* allocate Stream: */
   var object stream = allocate_stream(flags,type,strm_channel_len,
                                       sizeof(strm_unbuffered_extrafields_t));
@@ -7951,7 +7951,7 @@ local maygc object make_buffered_stream (uintB type, direction_t direction,
                                          const decoded_el_t* eltype,
                                          bool handle_regular,
                                          bool handle_blockpositioning) {
-  var uintB flags = DIRECTION_FLAGS(direction) & ELTYPE_FLAFS(eltype);
+  var uintB flags = DIRECTION_FLAGS(direction) & ELTYPE_FLAGS(eltype);
   var uintC xlen = NON_WHOLE_BYTE_P(eltype)
     ? sizeof(strm_i_buffered_extrafields_t) /* integer file-streams */
     : sizeof(strm_buffered_extrafields_t); /* all other file-streams */
