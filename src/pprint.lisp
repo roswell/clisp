@@ -53,8 +53,8 @@ Inspired by Paul Graham, <On Lisp>, p. 145."
     (loop (setq tail (member object tail :test #'typep :key #'car))
           (when (endp tail)
             (return (if top
-                        (values (third top) t)
-                        (values #'default-print-dispatch-function nil))))
+                      (values (third top) t)
+                      (values #'default-print-dispatch-function nil))))
           (when (or (null top) (> (cadar tail) (second top)))
             (setq top (car tail)))
           (pop tail))))
@@ -67,13 +67,13 @@ Inspired by Paul Graham, <On Lisp>, p. 145."
   ;; or of the value of *print-pprint-dispatch* if no table is specified,
   ;; or of the initial value of *print-pprint-dispatch* if nil is specified.
   (if table
-      (if (pprint-dispatch-p table)
-          (copy-alist table)
-          (error-of-type 'type-error
-            :datum table :expected-type '(satisfies pprint-dispatch-p)
-            (TEXT "~S: ~S is not a valid print dispatch table")
-            'copy-pprint-dispatch table))
-      (make-pprint-dispatch)))
+    (if (pprint-dispatch-p table)
+      (copy-alist table)
+      (error-of-type 'type-error
+        :datum table :expected-type '(satisfies pprint-dispatch-p)
+        (TEXT "~S: ~S is not a valid print dispatch table")
+        'copy-pprint-dispatch table))
+    (make-pprint-dispatch)))
 
 (defun set-pprint-dispatch (type-specifier function &optional (priority 0)
                             (table *print-pprint-dispatch*))
@@ -89,20 +89,20 @@ Inspired by Paul Graham, <On Lisp>, p. 145."
       'set-pprint-dispatch priority))
   (let ((rec (member type-specifier (cdr table) :test #'equal :key #'car)))
     (if rec
-        (if function
-            ;; replace record
-            (setf (cdar rec) (list priority function))
-            ;; remove record
-            (if (cdr rec)
-                (setf (car rec) (cadr rec)
-                      (cdr rec) (cddr rec))
-                (setf (cdr table)
-                      (delete type-specifier (cdr table) :test #'equal
-                              :key #'car))))
-        (when function
+      (if function
+        ;; replace record
+        (setf (cdar rec) (list priority function))
+        ;; remove record
+        (if (cdr rec)
+          (setf (car rec) (cadr rec)
+                (cdr rec) (cddr rec))
           (setf (cdr table)
-                (acons type-specifier (list priority function)
-                       (cdr table)))))
+                (delete type-specifier (cdr table) :test #'equal
+                        :key #'car))))
+      (when function
+        (setf (cdr table)
+              (acons type-specifier (list priority function)
+                     (cdr table)))))
     (values nil)))
 
 ;; ---------------------- pprint-logical-block ----------------------
@@ -127,8 +127,8 @@ Inspired by Paul Graham, <On Lisp>, p. 145."
                        *print-miser-width*))))
            (*prin-indentation*
             (if (boundp '*prin-indentation*)
-                (+ *prin-indentation* *print-indent-lists*)
-                0)))
+              (+ *prin-indentation* *print-indent-lists*)
+              0)))
       (when (and ,pre *prin-line-prefix*)
         (pprint-logical-block-both-error ,pre))
       (when (and ,pre (not (stringp ,pre)))

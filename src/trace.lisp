@@ -52,8 +52,8 @@
                  :datum closure :expected-type 'closure
                  (TEXT "~S: ~S does not name a closure") 'local name))
              (if (sys::%compiled-function-p closure)
-                 closure
-                 (fdefinition (compile name closure)))))
+               closure
+               (fdefinition (compile name closure)))))
          (local-helper (spec)
            (do* ((spe (cdr spec) (cdr spe))
                  (clo (force-cclosure (car spec))
@@ -73,9 +73,9 @@
     (multiple-value-bind (clo pos) (local-helper spec)
       (setf (sys::closure-const clo pos)
             (if (sys::%compiled-function-p new-def)
-                new-def
-                (fdefinition (compile (closure-name (sys::%record-ref clo pos))
-                                      new-def)))))))
+              new-def
+              (fdefinition (compile (closure-name (sys::%record-ref clo pos))
+                                    new-def)))))))
 
 (defmacro local (&rest spec)
   "Return the closure defined locally with LABELS or FLET.
@@ -105,8 +105,8 @@ This will not work with closures that use lexical variables!"
 ;; install the new function definition
 (defun tracer-set-fdef (trr new-fdef)
   (if (tracer-local-p trr)
-      (%local-set new-fdef (rest (tracer-name trr)))
-      (setf (symbol-function (tracer-symb trr)) new-fdef)))
+    (%local-set new-fdef (rest (tracer-name trr)))
+    (setf (symbol-function (tracer-symb trr)) new-fdef)))
 
 (defmacro trace (&rest funs)
   "Trace function execution.
@@ -334,8 +334,9 @@ TRACE and UNTRACE are also applicable to functions (SETF symbol) and macros,
 (defun untrace2 (funname)
   ;; funname can be either a tracer (from untrace1)
   ;; or a function name (from remove-old-definitions)
-  (let ((symbol (if (vectorp funname) (tracer-symb funname)
-                    (get-funname-symbol funname))))
+  (let ((symbol (if (vectorp funname)
+                  (tracer-symb funname)
+                  (get-funname-symbol funname))))
     (remprop symbol 'sys::traced-definition)
     (remprop symbol 'sys::tracing-definition))
   (setq *traced-functions*

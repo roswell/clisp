@@ -674,7 +674,8 @@
                    (setq print-object-option
                          `(,arg STRUCT STREAM
                            ,@(if (eq (first option) ':PRINT-FUNCTION)
-                                 '(*PRIN-LEVEL*) '()))))))
+                               '(*PRIN-LEVEL*)
+                               '()))))))
             (:TYPE (setq type-option (second option)))
             (:NAMED (setq named-option t))
             (:INITIAL-OFFSET (setq initial-offset-option (or (second option) 0)))

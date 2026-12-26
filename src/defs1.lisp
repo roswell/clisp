@@ -44,9 +44,9 @@
            (LET ((,var NIL))
              (DECLARE (IGNORABLE ,var) ,@declarations)
              (SYSTEM::MAP-SYMBOLS
-              #'(LAMBDA (,var)
-                  ,@(if declarations `((DECLARE ,@declarations)) '())
-                  (TAGBODY ,@body-rest))
+               #'(LAMBDA (,var)
+                   ,@(if declarations `((DECLARE ,@declarations)) '())
+                   (TAGBODY ,@body-rest))
                ,packvar)
              ,resultform))))))
 
@@ -173,8 +173,8 @@ Also the default packages to unlock by WITHOUT-PACKAGE-LOCK.")
      ;; cannot use UNION because DIRS must come _first_ in *LOAD-PATHS*
      ;; the name "dynmod/" used here should be in sync with clisp-link
      (dolist (path ,(if dirs
-                        `(list ,@dirs)
-                        '(load-path-augmentations "dynmod/")))
+                      `(list ,@dirs)
+                      '(load-path-augmentations "dynmod/")))
           (pushnew path *load-paths* :test #+win32 #'equalp #-win32 #'equal))
      ,@body))
 
@@ -184,17 +184,17 @@ Also the default packages to unlock by WITHOUT-PACKAGE-LOCK.")
 (defun simple-require (pathname)
   (with-augmented-load-path ()
     (if (atom pathname)
-        (load pathname :ignore-pathname-defaults t)
-        (mapcar (lambda (p) (load p :ignore-pathname-defaults t)) pathname))))
+      (load pathname :ignore-pathname-defaults t)
+      (mapcar (lambda (p) (load p :ignore-pathname-defaults t)) pathname))))
 
 (defun require (module-name &optional (pathname nil p-given))
   (setq module-name (module-name module-name))
   (unless (member module-name *modules* :test #'string=)
     (prog1
         (if p-given (simple-require pathname)
-            (dolist (f *module-provider-functions* (simple-require module-name))
-              (let ((r (funcall f module-name)))
-                (when r (return r)))))
+          (dolist (f *module-provider-functions* (simple-require module-name))
+            (let ((r (funcall f module-name)))
+              (when r (return r)))))
       ;; we might have loaded a `system' package: lock it,
       ;; unless CLISP was started with "-d" and thus locking is not desired
       (when (package-lock "SYSTEM")
@@ -294,10 +294,10 @@ Also the default packages to unlock by WITHOUT-PACKAGE-LOCK.")
              (let ((i (gensym "ITEM-")) (k (gensym "KEY-")))
                `(let* ((,i ,item) (,k (if key (funcall key ,i) ,i)))
                   (if ht2
-                      ;; values are non-NIL tails,
-                      ;; so the first GETHASH value is good enough
-                      (gethash ,k ht2)
-                      (apply #'member ,k list2 rest))))))
+                    ;; values are non-NIL tails,
+                    ;; so the first GETHASH value is good enough
+                    (gethash ,k ht2)
+                    (apply #'member ,k list2 rest))))))
 
 (defun union (list1 list2 &rest rest &key test test-not key)
   (declare (ignore test test-not))
@@ -765,7 +765,8 @@ Also the default packages to unlock by WITHOUT-PACKAGE-LOCK.")
                                         (- *default-time-zone*
                                            (if (funcall *default-dst-check*
                                                         Jahr3 Jahrtag Stunde)
-                                               1 0))
+                                             1
+                                             0))
                                         #+(or UNIX WIN32)
                                         (default-time-zone
                                             (+ (* 24 UTTag) Stunde) nil)))

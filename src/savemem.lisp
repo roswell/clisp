@@ -78,7 +78,8 @@
                     ;; ./x --clisp-x '(ext:saveinitmem "myclisp" :executable t :init-function nil)'
                     ;; ./myclisp => [1]> ...
                     *driver* (if (and init-function-p (null init-function))
-                                 #'sys::main-loop old-driver))
+                               #'sys::main-loop
+                               old-driver))
               (when init-function (funcall init-function))
               (funcall *driver*)))
     (unless keep-global-handlers

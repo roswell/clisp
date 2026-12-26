@@ -36,7 +36,7 @@
          `((UNLESS (BOUNDP ',symbol)
              (SYS::SET-SYMBOL-VALUE ',symbol ,initial-value))))
      ,@(if docstring
-           `((SYS::%SET-DOCUMENTATION ',symbol 'VARIABLE ',docstring)))
+         `((SYS::%SET-DOCUMENTATION ',symbol 'VARIABLE ',docstring)))
      ',symbol))
 
 (defmacro defparameter (&whole whole-form
@@ -100,12 +100,12 @@ to a new value which is visually similar (prints identically) to the old one.")
     ;; use write-to-string instead of equal to handle circularity
     (if (string= (write-to-string new-value :pretty nil :circle t)
                  (write-to-string old-value :pretty nil :circle t))
-        (unless custom:*suppress-similar-constant-redefinition-warning*
-          (warn (TEXT "~S redefines the constant ~S. Its old value was visually similar though. Set ~S to avoid this warning.")
-                form symbol
-                'custom:*suppress-similar-constant-redefinition-warning*))
-        (warn (TEXT "~S redefines the constant ~S. Its old value was ~S.")
-              form symbol old-value))))
+      (unless custom:*suppress-similar-constant-redefinition-warning*
+        (warn (TEXT "~S redefines the constant ~S. Its old value was visually similar though. Set ~S to avoid this warning.")
+              form symbol
+              'custom:*suppress-similar-constant-redefinition-warning*))
+      (warn (TEXT "~S redefines the constant ~S. Its old value was ~S.")
+            form symbol old-value))))
 
 (defmacro-special and (&body args)
   (cond ((null args) T)
@@ -169,8 +169,8 @@ to a new value which is visually similar (prints identically) to the old one.")
         (loop
          (when (atom varclauselist)
            (if (null varclauselist)
-               (return)
-               (bad-syntax varclauselist)))
+             (return)
+             (bad-syntax varclauselist)))
          (let ((varclause (first varclauselist)))
            (setq varclauselist (rest varclauselist))
            (cond ((atom varclause)
@@ -219,12 +219,12 @@ to a new value which is visually similar (prints identically) to the old one.")
              (,var NIL))
             ((ENDP ,g)
              ,(if (constantp resultform)
-               ; Ist resultform konstant, so ist es /= var. Daher braucht var
-               ; während Auswertung von resultform nicht an NIL gebunden zu sein:
-               `,resultform
-               `(LET ((,var NIL))
-                  (DECLARE (IGNORABLE ,var) ,@declarations)
-                  ,resultform)))
+                ; Ist resultform konstant, so ist es /= var. Daher braucht var
+                ; während Auswertung von resultform nicht an NIL gebunden zu sein:
+                `,resultform
+                `(LET ((,var NIL))
+                   (DECLARE (IGNORABLE ,var) ,@declarations)
+                   ,resultform)))
          (DECLARE (LIST ,g) ,@declarations)
          (SETQ ,var (CAR ,g))
          ,@body-rest))))
@@ -303,12 +303,12 @@ to a new value which is visually similar (prints identically) to the old one.")
                  (let ((keys (first clause)))
                    `(,(cond ((or (eq keys 'T) (eq keys 'OTHERWISE))
                              (if remaining-clauses
-                                 (error-of-type 'source-program-error
-                                   :form whole-form
-                                   :detail clause
-                                   (TEXT "~S: the ~S clause must be the last one")
-                                   form-name keys)
-                                 't))
+                               (error-of-type 'source-program-error
+                                 :form whole-form
+                                 :detail clause
+                                 (TEXT "~S: the ~S clause must be the last one")
+                                 form-name keys)
+                               't))
                             ((listp keys)
                              `(or ,@(mapcar #'(lambda (key)
                                                 `(,test ,var ',key))
@@ -377,7 +377,7 @@ to a new value which is visually similar (prints identically) to the old one.")
                    ifif)
                  `(IF ,(caar clauselist)
                     ,(if (cddar clauselist)
-                         `(PROGN ,@(cdar clauselist)) (cadar clauselist))
+                       `(PROGN ,@(cdar clauselist)) (cadar clauselist))
                     ,ifif))
                ; einelementige Klausel
                (if (constantp (caar clauselist))
@@ -447,7 +447,7 @@ to a new value which is visually similar (prints identically) to the old one.")
                  (values
                    `(IF ,(caar clauselist)
                         ,(if (cddar clauselist)
-                             `(PROGN ,@(cdar clauselist)) (cadar clauselist))
+                           `(PROGN ,@(cdar clauselist)) (cadar clauselist))
                         ,ifif)
                    needed-g))
                ; einelementige Klausel

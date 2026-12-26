@@ -46,10 +46,11 @@
      (function
       (multiple-value-bind (value error) (ignore-errors (funcall ,variable))
         (if error
-            (string-concat ,(symbol-name variable) "->"
-                           (symbol-name (type-of error)))
-            (if (stringp value) value
-                (princ-to-string value)))))
+          (string-concat ,(symbol-name variable) "->"
+                         (symbol-name (type-of error)))
+          (if (stringp value)
+            value
+            (princ-to-string value)))))
      (t (princ-to-string ,variable))))
 
 ;; Prompt - first part:
@@ -68,13 +69,13 @@
     ;; prompt with *package* when it is different from the initial one
     ;; or when it doesn't contain standard LISP symbols, like T.
     (if (and (packagep *package*) (package-name *package*))
-        (format nil "~@[~a~][~:d]"
-                (if (or (not (find-symbol "T" *package*))
-                        (prompt-new-package))
-                    ;; use symbol so that ~A will respect *PRINT-CASE*
-                    (make-symbol (package-shortest-name *package*)))
-                (incf *command-index*))
-        (TEXT "[*package* invalid]")))
+      (format nil "~@[~a~][~:d]"
+              (if (or (not (find-symbol "T" *package*))
+                      (prompt-new-package))
+                ;; use symbol so that ~A will respect *PRINT-CASE*
+                (make-symbol (package-shortest-name *package*)))
+              (incf *command-index*))
+      (TEXT "[*package* invalid]")))
   "The main top level prompt.")
 (defun prompt-body () (prompt-to-string *prompt-body*))
 
@@ -100,9 +101,10 @@
 (defun show-local-symbols (argline)
   (setq argline (trim-if #'whitespacep argline))
   (let ((l '())
-        (package (if (equal argline "") *package*
-                     (or (find-package argline)
-                         argline)))) ; for error reporting
+        (package (if (equal argline "")
+                   *package*
+                   (or (find-package argline)
+                       argline)))) ; for error reporting
     (do-symbols (s package)
       (when (eq package (symbol-package s))
         (push s l)))
@@ -439,13 +441,13 @@ Continue       :c       switch off single step mode, continue evaluation
            ;; NIL -> form is already evaluated
            ;;        result has been printed
            (if exit
-               ;; if you want to change this logic, you need to make sure that
-               ;; 1. "clisp -x (1+ 2) -repl" prints "3" and then the prompt
-               ;; 2. "cat script | clisp" and "clisp < script" do not hang
-               (exit)
-               (progn (setq *command-index* 0) ; reset *command-index*
-                      (handler-case (return-from main-loop)
-                        (error () (exit 1))))))))))
+             ;; if you want to change this logic, you need to make sure that
+             ;; 1. "clisp -x (1+ 2) -repl" prints "3" and then the prompt
+             ;; 2. "cat script | clisp" and "clisp < script" do not hang
+             (exit)
+             (progn (setq *command-index* 0) ; reset *command-index*
+                    (handler-case (return-from main-loop)
+                      (error () (exit 1))))))))))
 
 (setq *driver* #'main-loop)
 

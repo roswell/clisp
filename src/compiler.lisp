@@ -1410,10 +1410,10 @@ for-value   NIL or T
         ;; the (COMPILE) declaration - will break.
         (dolist (spec (cdr declspec))
           (if (consp spec)
-              (when (eq (first spec) quality)
-                (return-from declared-optimize (second spec)))
-              (when (eq spec quality)
-                (return-from declared-optimize 3))))))
+            (when (eq (first spec) quality)
+              (return-from declared-optimize (second spec)))
+            (when (eq spec quality)
+              (return-from declared-optimize 3))))))
     (setq denv (cdr denv))))
 
 ;; return 2 values: the quality and the value
@@ -1890,12 +1890,12 @@ for-value   NIL or T
           ;; build new symbol:
           (let ((new-name (string-concat name "-" suffix)))
             (if pack
-                (let ((lockp (package-lock pack)) sym)
-                  (setf (package-lock pack) nil)
-                  (setq sym (intern new-name pack))
-                  (setf (package-lock pack) lockp)
-                  sym)
-                (make-symbol new-name))))
+              (let ((lockp (package-lock pack)) sym)
+                (setf (package-lock pack) nil)
+                (setq sym (intern new-name pack))
+                (setf (package-lock pack) lockp)
+                sym)
+              (make-symbol new-name))))
         (make-symbol suffix)))))
 
 ;; (C-COMMENT controlstring . args)
@@ -2466,9 +2466,9 @@ for-value   NIL or T
           (make-anode
             :type 'VAR
             :sub-anodes '()
-            :seclass (if (var-constantp var) *seclass-foldable*
-                         (make-seclass :uses (if *for-value*
-                                                 (list symbol) 'NIL)))
+            :seclass (if (var-constantp var)
+                       *seclass-foldable*
+                       (make-seclass :uses (if *for-value* (list symbol) 'NIL)))
             :code (if *for-value*
                     (if (var-constantp var)
                       `((CONST ,(make-const
@@ -3144,8 +3144,8 @@ for-value   NIL or T
     (VALUES-LIST '((LIST-TO-MV)))
     (SYMBOL-FUNCTION `((SYMBOL-FUNCTION ,*denv*)))
     (LIST (if (plusp arg-count)
-              `((PUSH) (LIST ,arg-count))
-              '((NIL))))
+            `((PUSH) (LIST ,arg-count))
+            '((NIL))))
     (LIST* (case arg-count
              (1 '((VALUES1)))
              (t `((LIST* ,(1- arg-count))))))
@@ -3407,12 +3407,12 @@ for-value   NIL or T
           ;; - the above check works only for already defined generic
           ;;   functions but not for generic functions defined in this file.
           (if (equalp signature (third kf))
-              (c-style-warn (TEXT "Function ~s~% was already defined~a")
-                            symbol (c-source-point-location (second kf)))
-              (c-warn (TEXT "Function ~s~% was already defined~a~% with the signature~%~a~% it is being re-defined with a new signature~%~a")
-                      symbol (c-source-point-location (second kf))
-                      (sig-to-list (third kf))
-                      (sig-to-list signature)))))
+            (c-style-warn (TEXT "Function ~s~% was already defined~a")
+                          symbol (c-source-point-location (second kf)))
+            (c-warn (TEXT "Function ~s~% was already defined~a~% with the signature~%~a~% it is being re-defined with a new signature~%~a")
+                    symbol (c-source-point-location (second kf))
+                    (sig-to-list (third kf))
+                    (sig-to-list signature)))))
       (pushnew (list symbol (make-c-source-point) signature *seclass-dirty*)
                *known-functions* :test #'equal :key #'car)
       (when lambdabody
@@ -3439,22 +3439,22 @@ for-value   NIL or T
               :verbose (and *load-verbose* *compile-verbose*)
               :print (and *load-print* *compile-print*))
         (if newest-file
-            ;; found file in *load-paths*+*compile-file-pathname*
-            (if *compile-file-directory*
-              ;; `compile-file' was given :output-file,
-              ;; so put the compiled file there
-              (compile-file newest-file :output-file
-                            (merge-pathnames *compile-file-directory*
-                                             newest-file))
-              ;; `compile-file' was called without an explicit
-              ;; :output-file arg, so compile `in place'
-              (compile-file newest-file))
-            ;; file not found - call require
-            (if may-require
-              (require module-name)
-              (c-error *form*
-                       (TEXT "Cannot find file ~S required by feature ~S")
-                       file module-name)))))))
+          ;; found file in *load-paths*+*compile-file-pathname*
+          (if *compile-file-directory*
+            ;; `compile-file' was given :output-file,
+            ;; so put the compiled file there
+            (compile-file newest-file :output-file
+                          (merge-pathnames *compile-file-directory*
+                                           newest-file))
+            ;; `compile-file' was called without an explicit
+            ;; :output-file arg, so compile `in place'
+            (compile-file newest-file))
+          ;; file not found - call require
+          (if may-require
+            (require module-name)
+            (c-error *form*
+                     (TEXT "Cannot find file ~S required by feature ~S")
+                     file module-name)))))))
 
 ;; auxiliary function: REQUIRE on file-compilation, cf. function REQUIRE
 (defun c-REQUIRE (module-name &optional (pathname nil p-given))
@@ -3463,9 +3463,9 @@ for-value   NIL or T
               (member module-name *compiled-modules* :test #'string=))
     (unless p-given (setq pathname (pathname module-name)))
     (if (atom pathname)
-        (load-or-compile module-name pathname t)
-        (mapcar (lambda (path) (load-or-compile module-name path nil))
-                pathname))))
+      (load-or-compile module-name pathname t)
+      (mapcar (lambda (path) (load-or-compile module-name path nil))
+              pathname))))
 
 ;;; auxiliary functions for
 ;;; LET/LET*/MULTIPLE-VALUE-BIND/Lambda-Expression/FLET/LABELS:
@@ -4015,8 +4015,8 @@ for-value   NIL or T
   (test-list lambdabody 1)
   (let* ((*func* (make-fnode :enclosing *func* :venvc *venvc*
                              :name (if (integerp name)
-                                       (symbol-suffix (fnode-name *func*) name)
-                                       name)))
+                                     (symbol-suffix (fnode-name *func*) name)
+                                     name)))
          (*stackz* *func*) ; empty stack
          (*venvc* (cons *func* *venvc*))
          (*func-start-label* (make-label 'NIL))
@@ -5154,7 +5154,8 @@ for-value   NIL or T
                              ,@(if (not (block-for-value a)) '((VALUES0)))
                              (RETURN-FROM ,a
                               ,@(if (eq (block-fnode a) *func*)
-                                    `(,*stackz*) '()))))))))
+                                  `(,*stackz*)
+                                  '()))))))))
             ((consp a) ; visible in %benv%
              (let ((anode (c-form (third *form*) 'ALL)))
                (make-anode
@@ -5282,7 +5283,8 @@ for-value   NIL or T
                    :code `((VALUES0)
                            (GO ,a ,tagbody+tag
                             ,@(if (eq (tagbody-fnode a) *func*)
-                                  `(,*stackz*) '())))))))
+                                `(,*stackz*)
+                                '())))))))
             ((consp a) ; visible in %genv%
              (make-anode
                :type 'GO
@@ -5544,19 +5546,19 @@ for-value   NIL or T
           (push (symbol-suffix (fnode-name *func*) name) L3)
           (push (cdr fdef) L4)
           (push
-           (cons
-            ;; fdescr, consisting of:
-            (cons nil ; room for the FNODE
-              (cons 'LABELS
-                (multiple-value-list ; values from c-analyze-lambdalist
-                 (c-analyze-lambdalist
-                  (if *defun-accept-specialized-lambda-list*
-                      (sys::specialized-lambda-list-to-ordinary
-                       (cadr fdef) 'compile)
+            (cons
+              ;; fdescr, consisting of:
+              (cons nil ; room for the FNODE
+                (cons 'LABELS
+                  (multiple-value-list ; values from c-analyze-lambdalist
+                   (c-analyze-lambdalist
+                    (if *defun-accept-specialized-lambda-list*
+                      (sys::specialized-lambda-list-to-ordinary (cadr fdef)
+                                                                'compile)
                       (cadr fdef))))))
-            ;; Variable
-            (car L2))
-           L5))))
+              ;; Variable
+              (car L2))
+            L5))))
     ;; namelist = list of names, varlist = list of variables,
     ;; lambdanamelist = list of Dummy-names of the functions,
     ;; lambdabodylist = list of Lambda-bodies of the functions,
@@ -7811,8 +7813,8 @@ for-value   NIL or T
                         (and (consp f)
                              (memq (car f) functions-returning-string))))
                   (cddr *form*)))
-      (c-GLOBAL-FUNCTION-CALL-form (cons 'EXT:STRING-CONCAT (cddr *form*)))
-      (c-GLOBAL-FUNCTION-CALL-form *form*)))
+    (c-GLOBAL-FUNCTION-CALL-form (cons 'EXT:STRING-CONCAT (cddr *form*)))
+    (c-GLOBAL-FUNCTION-CALL-form *form*)))
 
 ;; Recognizes a constant byte specifier and returns it, or NIL.
 (defun c-constant-byte-p (form)
@@ -10114,8 +10116,8 @@ This step works on the code-list and changes is destructively.
              ;; e.g. (ATOM) (JMPIF label NIL) --> (JMPIFATOM label)
              (setf (car crest)
                    `(,(if (eq (first (cadr crest)) 'JMPIF)
-                          (if (eq item 'ATOM) 'JMPIFATOM 'JMPIFCONSP)
-                          (if (eq item 'ATOM) 'JMPIFCONSP 'JMPIFATOM))
+                        (if (eq item 'ATOM) 'JMPIFATOM 'JMPIFCONSP)
+                        (if (eq item 'ATOM) 'JMPIFCONSP 'JMPIFATOM))
                       ,(second (cadr crest)))
                    (cdr crest) (cddr crest))
              ;; e.g. (ATOM) --> (PUSH) (CALLS ATOM)
@@ -10778,14 +10780,14 @@ The function make-closure is required.
       ;; no metadata for anonymous functions
       ;; NB: :lambda-list 0 ==> :documentation 0
       :lambda-list (if (and !generatedp (>= 2 space))
-                       lambda-list
-                       0)       ; discard
+                     lambda-list
+                     0)       ; discard
       :documentation (if (and !generatedp (>= 1 space))
-                         (fnode-documentation fnode)
-                         0)     ; discard
+                       (fnode-documentation fnode)
+                       0)     ; discard
       :jitc-p (if (or (>= 0 space) (<= 1 speed))
-                  1             ; allow
-                  0)))          ; not allow
+                1             ; allow
+                0)))          ; not allow
   fnode)
 
 ;; Return the signature of the byte-compiled function object
@@ -10861,8 +10863,8 @@ The function make-closure is required.
       (dolist (fnode *fnode-list*)
         (let ((name (fnode-name fnode)))
           (unless (or (null (fnode-enclosing fnode))
-                      (null (symbol-package (if (atom name)
-                                                name (second name))))
+                      (null (symbol-package
+                              (if (atom name) name (second name))))
                       (fnode-used fnode)
                       (fnode-ignore fnode)
                       (fnode-ignorable fnode))

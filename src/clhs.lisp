@@ -94,8 +94,8 @@
   "Inline and pre-compute prefix length."
   (print (list string prefix form))
   (if (stringp prefix)
-      `(string-equal ,string ,prefix :end1 (min (length ,string) ,(length prefix)))
-      form))
+    `(string-equal ,string ,prefix :end1 (min (length ,string) ,(length prefix)))
+    form))
 
 (defvar *http-log-stream* (make-synonym-stream '*terminal-io*))
 ;;; keep in sync with clocc/cllib/url.lisp
@@ -110,7 +110,8 @@ set *HTTP-PROXY*, and return it; otherwise just return *HTTP-PROXY*."
   (when (or proxy-p (and (null *http-proxy*) proxy-string))
     (check-type proxy-string string)
     (let* ((start (if (starts-with-p proxy-string #1="http://")
-                      #.(length #1#) 0))
+                    #.(length #1#)
+                    0))
            (at (position #\@ proxy-string :start start))
            (colon (position #\: proxy-string :start (or at start)))
            (slash (position #\/ proxy-string :start (or colon at start))))
@@ -118,21 +119,21 @@ set *HTTP-PROXY*, and return it; otherwise just return *HTTP-PROXY*."
             (list (and at (subseq proxy-string start at))
                   (subseq proxy-string (if at (1+ at) start) (or colon slash))
                   (if colon
-                      (parse-integer proxy-string :start (1+ colon) :end slash)
-                      *http-port*)))
+                    (parse-integer proxy-string :start (1+ colon) :end slash)
+                    *http-port*)))
       (format *http-log-stream* "~&;; ~S=~S~%" '*http-proxy* *http-proxy*)))
   *http-proxy*)
 
 (defmacro with-http-input ((var url) &body body)
   (if (symbolp var)
-      `(with-open-stream (,var (open-http ,url)) ,@body)
-      (multiple-value-bind (body-rest declarations) (SYSTEM::PARSE-BODY body)
-        `(multiple-value-bind ,var (open-http ,url)
-           (DECLARE (READ-ONLY ,@var) ,@declarations)
-           (UNWIND-PROTECT
-                (MULTIPLE-VALUE-PROG1 (PROGN ,@body-rest)
-                  (when ,(first var) (CLOSE ,(first var))))
-             (when ,(first var) (CLOSE ,(first var) :ABORT T)))))))
+    `(with-open-stream (,var (open-http ,url)) ,@body)
+    (multiple-value-bind (body-rest declarations) (SYSTEM::PARSE-BODY body)
+      `(multiple-value-bind ,var (open-http ,url)
+         (DECLARE (READ-ONLY ,@var) ,@declarations)
+         (UNWIND-PROTECT
+              (MULTIPLE-VALUE-PROG1 (PROGN ,@body-rest)
+                (when ,(first var) (CLOSE ,(first var))))
+           (when ,(first var) (CLOSE ,(first var) :ABORT T)))))))
 (defun open-http (url &key (if-does-not-exist :error)
                   ((:log *http-log-stream*) *http-log-stream*))
   (unless (starts-with-p url #1="http://")
@@ -145,12 +146,13 @@ set *HTTP-PROXY*, and return it; otherwise just return *HTTP-PROXY*."
          (url-host (subseq url #2# (or port-start host-port-end)))
          (host (if *http-proxy* (second *http-proxy*) url-host))
          (url-port (if port-start
-                       (parse-integer url :start (1+ port-start)
-                                      :end host-port-end)
-                       *http-port*))
+                     (parse-integer url :start (1+ port-start)
+                                    :end host-port-end)
+                     *http-port*))
          (port (if *http-proxy* (third *http-proxy*) url-port))
-         (path (if *http-proxy* url
-                   (if host-port-end (subseq url host-port-end) "/")))
+         (path (if *http-proxy*
+                 url
+                 (if host-port-end (subseq url host-port-end) "/")))
          (sock (handler-bind ((error (lambda (c)
                                        (unless (eq if-does-not-exist :error)
                                          (format *http-log-stream*
@@ -189,22 +191,22 @@ set *HTTP-PROXY*, and return it; otherwise just return *HTTP-PROXY*."
         (t (close sock)
            (return-from open-http nil))))
     (if (>= code 300)        ; redirection
-        (loop :for res = (read-line sock)
-          :until (starts-with-p res #3="Location: ")
-          :finally (let ((new-url (subseq res #.(length #3#))))
-                     (format *http-log-stream* " --> ~S~%" new-url)
-                     (when (starts-with-p new-url "https://")
-                       (error (TEXT "~S(~S): HTTPS protocol is not supported yet")
-                              'open-http new-url))
-                     (unless (starts-with-p new-url #1#)
-                       (setq new-url (string-concat #1# host new-url)))
-                     (return-from open-http (open-http new-url))))
-        ;; drop response headers
-        (loop :for line = (read-line sock) :while (plusp (length line)) :do
-          (when (starts-with-p line #5="Content-Length: ")
-            (format *http-log-stream* "...~:D bytes"
-                    (setq content-length (parse-integer line :start #.(length #5#)))))
-          :finally (terpri)))
+      (loop :for res = (read-line sock)
+        :until (starts-with-p res #3="Location: ")
+        :finally (let ((new-url (subseq res #.(length #3#))))
+                   (format *http-log-stream* " --> ~S~%" new-url)
+                   (when (starts-with-p new-url "https://")
+                     (error (TEXT "~S(~S): HTTPS protocol is not supported yet")
+                            'open-http new-url))
+                   (unless (starts-with-p new-url #1#)
+                     (setq new-url (string-concat #1# host new-url)))
+                   (return-from open-http (open-http new-url))))
+      ;; drop response headers
+      (loop :for line = (read-line sock) :while (plusp (length line)) :do
+        (when (starts-with-p line #5="Content-Length: ")
+          (format *http-log-stream* "...~:D bytes"
+                  (setq content-length (parse-integer line :start #.(length #5#)))))
+        :finally (terpri)))
     (values sock content-length)))
 
 (defun open-url (path &rest options)
@@ -378,27 +380,27 @@ set *HTTP-PROXY*, and return it; otherwise just return *HTTP-PROXY*."
           :while (and symbol-printname id) :do
           (let ((destination (funcall dest id)))
             (if destination
-                (multiple-value-bind (symbol error)
-                    (ignore-errors
-                      (let ((*read-eval* nil))
-                        (read-from-string symbol-printname)))
-                  (if (integerp error)
-                    (setf (documentation symbol 'sys::impnotes)
-                          destination)
-                    (and check-symbol-map
-                         (not (gethash symbol-printname
-                                       #S(HASH-TABLE EQUALP
-                                          #-(or win32 cygwin) ("CUSTOM:*DEVICE-PREFIX*" . t)
-                                          #-(or win32 cygwin) ("POSIX:FILE-PROPERTIES" . t)
-                                          ("CUSTOM:*DEFAULT-TIME-ZONE*" . t)
-                                          ("CLOS:MAKE-METHOD-LAMBDA" . t)
-                                          ("SYS::DYNLOAD-MODULES" . t))))
-                         ;; *default-time-zone* sys::dynload-modules ...
-                         (warn (TEXT "~S: invalid symbol ~S with id ~S: ~A")
-                               'ensure-impnotes-map symbol-printname
-                               id error))))
-                (warn (TEXT "~S: invalid id ~S for symbol ~S")
-                      'ensure-impnotes-map id symbol-printname)))
+              (multiple-value-bind (symbol error)
+                  (ignore-errors
+                    (let ((*read-eval* nil))
+                      (read-from-string symbol-printname)))
+                (if (integerp error)
+                  (setf (documentation symbol 'sys::impnotes)
+                        destination)
+                  (and check-symbol-map
+                       (not (gethash symbol-printname
+                                     #S(HASH-TABLE EQUALP
+                                        #-(or win32 cygwin) ("CUSTOM:*DEVICE-PREFIX*" . t)
+                                        #-(or win32 cygwin) ("POSIX:FILE-PROPERTIES" . t)
+                                        ("CUSTOM:*DEFAULT-TIME-ZONE*" . t)
+                                        ("CLOS:MAKE-METHOD-LAMBDA" . t)
+                                        ("SYS::DYNLOAD-MODULES" . t))))
+                       ;; *default-time-zone* sys::dynload-modules ...
+                       (warn (TEXT "~S: invalid symbol ~S with id ~S: ~A")
+                             'ensure-impnotes-map symbol-printname
+                             id error))))
+              (warn (TEXT "~S: invalid id ~S for symbol ~S")
+                    'ensure-impnotes-map id symbol-printname)))
           :finally (format *http-log-stream* "~:D ID~:P~%" count)))
       (setq impnotes-map-good t)) ; success
     (and impnotes-map-good impnotes-root)))
@@ -407,9 +409,11 @@ set *HTTP-PROXY*, and return it; otherwise just return *HTTP-PROXY*."
   (let ((doc (sys::package-documentation obj)))
     (and (consp doc) (ensure-impnotes-map)
          (let ((suffix (funcall dest (second doc))))
-           (if suffix (string-concat (impnotes-root) suffix)
-               (cerror (TEXT "Ignore") (TEXT "~S(~S): ~S does not know about ~S; the Implementation Notes must be regenerated")
-                       'documentation obj id-href (second doc))))))))
+           (if suffix
+             (string-concat (impnotes-root) suffix)
+             (cerror (TEXT "Ignore") (TEXT "~S(~S): ~S does not know about ~S; the Implementation Notes must be regenerated")
+                     'documentation obj id-href (second doc)))))))
+)
 
 (defmethod documentation ((obj symbol) (type (eql 'sys::impnotes)))
   (let ((pack (symbol-package obj)))
@@ -430,9 +434,9 @@ set *HTTP-PROXY*, and return it; otherwise just return *HTTP-PROXY*."
                                  (type (eql 'sys::impnotes)))
   (let ((doc (sys::package-documentation obj)))
     (if (consp doc)
-        (setf (second doc) new-value)
-        (setf (sys::package-documentation obj)
-              (list "see the implementation notes" new-value)))))
+      (setf (second doc) new-value)
+      (setf (sys::package-documentation obj)
+            (list "see the implementation notes" new-value)))))
 
 ;; what is the right place for these?
 (setf (documentation (find-package "GRAY") 'sys::impnotes) "gray")

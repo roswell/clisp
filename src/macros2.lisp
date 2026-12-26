@@ -150,15 +150,15 @@
                         (GO ,h)))))))))
     (predefmacro etypecase (keyform &rest keyclauselist)
       (if (assoc t keyclauselist)
-          `(typecase ,keyform ,@keyclauselist)
-          (simply-error 'TYPECASE keyform keyclauselist
-                        (typecase-errorstring keyform keyclauselist)
-                        (typecase-expected-type keyclauselist))))
+        `(typecase ,keyform ,@keyclauselist)
+        (simply-error 'TYPECASE keyform keyclauselist
+                      (typecase-errorstring keyform keyclauselist)
+                      (typecase-expected-type keyclauselist))))
     (predefmacro ctypecase (keyplace &rest keyclauselist)
       (if (assoc t keyclauselist)
-          `(typecase ,keyplace ,@keyclauselist)
-          (retry-loop 'TYPECASE keyplace keyclauselist
-                      (typecase-errorstring keyplace keyclauselist))))
+        `(typecase ,keyplace ,@keyclauselist)
+        (retry-loop 'TYPECASE keyplace keyclauselist
+                    (typecase-errorstring keyplace keyclauselist))))
     (predefmacro ecase (keyform &rest keyclauselist)
       (simply-error 'CASE keyform keyclauselist
                     (case-errorstring keyform keyclauselist)

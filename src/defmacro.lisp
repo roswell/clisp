@@ -26,12 +26,12 @@
     (do ((arglistr arglist (cddr arglistr)))
         ((null arglistr))
       (if (eq (first arglistr) ':ALLOW-OTHER-KEYS)
-          (if (second arglistr) (setq allow-other-keys-flag t))
-          (do ((kw (first arglistr))
-               (kwlistr kwlist (cdr kwlistr)))
-              ((or (null kwlistr) (eq kw (first kwlistr)))
-               (if (and (null kwlistr) (null unallowed-arglistr))
-                   (setq unallowed-arglistr arglistr))))))
+        (if (second arglistr) (setq allow-other-keys-flag t))
+        (do ((kw (first arglistr))
+             (kwlistr kwlist (cdr kwlistr)))
+            ((or (null kwlistr) (eq kw (first kwlistr)))
+             (if (and (null kwlistr) (null unallowed-arglistr))
+               (setq unallowed-arglistr arglistr))))))
     (unless allow-other-keys-flag
       (if unallowed-arglistr
         (cerror (TEXT "Both will be ignored.")
@@ -165,8 +165,8 @@ the actual object #<MACRO expander> for the FENV.
   (let ((arg (gensym "KWD-ARG-")))
     `(let ((,arg (GETF ,restvar ',kw ',dummy)))
        (if (eq ,arg ',dummy)
-           (progn ,@(when svar `((setq ,svar nil))) ,default)
-           ,arg))))
+         (progn ,@(when svar `((setq ,svar nil))) ,default)
+         ,arg))))
 
 (defun analyze-key (lambdalistr restvar name
                     &aux (other-keys-forbidden t) (kwlist nil))
@@ -239,16 +239,16 @@ the actual object #<MACRO expander> for the FENV.
                         (%default-form nil))
                     (analyze1 (cadar next) g name g)))))))
   (if other-keys-forbidden
-      (setq %keyword-tests
-            (cons `(KEYWORD-TEST ,restvar ',kwlist) %keyword-tests))))
+    (setq %keyword-tests
+          (cons `(KEYWORD-TEST ,restvar ',kwlist) %keyword-tests))))
 
 (defun analyze-rest (lambdalistr restexp name)
   (if (atom lambdalistr)
-      (error-of-type 'source-program-error
-        :form %whole-form
-        :detail lambdalistr
-        (TEXT "The lambda list of macro ~S is missing a variable after &REST/&BODY.")
-        name))
+    (error-of-type 'source-program-error
+      :form %whole-form
+      :detail lambdalistr
+      (TEXT "The lambda list of macro ~S is missing a variable after &REST/&BODY.")
+      name))
   (let ((restvar (car lambdalistr))
         (listr (cdr lambdalistr)))
     (setq %restp t)
@@ -348,8 +348,8 @@ the actual object #<MACRO expander> for the FENV.
                name listr)))
           ((eq item '&OPTIONAL)
            (if within-optional
-               (cerror #2# (TEXT "The lambda list of macro ~S contains a superfluous ~S.")
-                       name item))
+             (cerror #2# (TEXT "The lambda list of macro ~S contains a superfluous ~S.")
+                     name item))
            (setq within-optional t
                  disallow-whole t))
           ((or (eq item '&REST) (eq item '&BODY))
@@ -389,7 +389,8 @@ the actual object #<MACRO expander> for the FENV.
                         (cons `(,(car item) (IF ,accessexp
                                               ,(cons-car accessexp)
                                               ,(if (consp (cdr item))
-                                                 (cadr item) 'NIL)))
+                                                 (cadr item)
+                                                 'NIL)))
                               %let-list))
                   (when (setq g (get-supplied-p name item))
                     (setq %let-list

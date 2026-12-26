@@ -20,14 +20,14 @@ When this variable is NIL, SEARCH is used.")
   (let* ((L nil)
          (matcher (and *apropos-matcher* (funcall *apropos-matcher* string)))
          (fun (if matcher
-                  (lambda (sym)
-                    (when (funcall matcher (symbol-name sym))
-                      (push sym L)))
-                  (lambda (sym)
-                    (when
-                        ;; (search string (symbol-name sym) :test #'char-equal)
-                        (sys::search-string-equal string sym) ; 15x faster!
-                      (push sym L))))))
+                (lambda (sym)
+                  (when (funcall matcher (symbol-name sym))
+                    (push sym L)))
+                (lambda (sym)
+                  (when
+                      ;; (search string (symbol-name sym) :test #'char-equal)
+                      (sys::search-string-equal string sym) ; 15x faster!
+                    (push sym L))))))
     (if package
       (system::map-symbols fun package)
       (system::map-all-symbols fun))
@@ -106,8 +106,8 @@ to print the corresponding values, or T for all of them.")
     (let ((doc (documentation obj type)))
       (when doc
         (if *browser*
-            (ext::browse-url doc :out stream)
-            (format stream name kind doc))))))
+          (ext::browse-url doc :out stream)
+          (format stream name kind doc))))))
 
 (defvar *squeeze-string-max* 100)
 (defvar *squeeze-string-section* 10) ; at most half of *squeeze-string-max*
@@ -412,11 +412,11 @@ to print the corresponding values, or T for all of them.")
     (when (sys::string-stream-p obj)
       (multiple-value-bind (string start end) (sys::string-stream-string obj)
         (if (and start end)     ; STRING-INPUT-STREAM
-            (format stream (TEXT " It reads from ~S from ~:D to ~:D at ~:D.")
-                    (squeeze-string string :start start :end end)
-                    start end (sys::string-input-stream-index obj))
-            (format stream (TEXT " It appends to ~S.")
-                    (squeeze-string string))))))
+          (format stream (TEXT " It reads from ~S from ~:D to ~:D at ~:D.")
+                  (squeeze-string string :start start :end end)
+                  start end (sys::string-input-stream-index obj))
+          (format stream (TEXT " It appends to ~S.")
+                  (squeeze-string string))))))
   (:method ((obj package) (stream stream))
     (if (package-name obj)
       (progn
@@ -563,8 +563,8 @@ to print the corresponding values, or T for all of them.")
       (COMPILED-FUNCTION
        (let ((subrp (sys::subr-info obj)))
          (format stream (if subrp
-                            (TEXT "a built-in system function.")
-                            (TEXT "a compiled function.")))
+                          (TEXT "a built-in system function.")
+                          (TEXT "a compiled function.")))
          (describe-arglist stream obj)
          (describe-documentation stream obj)
          (let* ((name (sys::function-name obj))

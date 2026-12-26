@@ -239,8 +239,8 @@
                     (setq a1 (1+ (floor (ash below e) (ash ten-d belowshift))))
                     ;; even mantissas represent top-inclusive intervals
                     (setq a2 (if (evenp binmant)
-                                 (floor (ash above e) ten-d)
-                                 (floor (1- (ash above e)) ten-d))))))
+                               (floor (ash above e) ten-d)
+                               (floor (1- (ash above e)) ten-d))))))
               ;; e < 0. Estimate d = floor(e*lg(2)) like above.
               ;; |e|<=2*l<2^21.
               (progn

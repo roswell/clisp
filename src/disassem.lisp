@@ -26,22 +26,23 @@ if QUALIFIERS or SPECIALIZERS is given, OBJECT should be a generic function.")
                      (clos::std-method-function object))))
   (:method ((object standard-generic-function) &key qualifiers specializers)
     (if (or qualifiers specializers)
-        (disassemble (find-method object qualifiers
-                                  (mapcar #'find-class specializers)))
-        (sys::disassemble-closure object)))
+      (disassemble (find-method object qualifiers
+                                (mapcar #'find-class specializers)))
+      (sys::disassemble-closure object)))
   (:method ((object symbol) &rest opts)
     (apply #'disassemble
            (if (ext:symbol-macro-expand object)
-               (coerce `(lambda () ,object) 'function)
-               (orig-fundef object))
+             (coerce `(lambda () ,object) 'function)
+             (orig-fundef object))
            opts))
   (:method ((object cons) &rest opts)
     (apply #'disassemble
            (if (function-name-p object)
-               (orig-fundef object)
-               (coerce (if (eq 'lambda (car object))
-                           object `(lambda () ,object))
-                       'function))
+             (orig-fundef object)
+             (coerce (if (eq 'lambda (car object))
+                       object
+                       `(lambda () ,object))
+                     'function))
            opts))
   (:method ((object t) &rest opts)
     (disassemble (coerce object 'function) opts))
@@ -103,11 +104,11 @@ if QUALIFIERS or SPECIALIZERS is given, OBJECT should be a generic function.")
       ;; the output of the attach command.
       (format f "printf \"@STARTHERE@\\n\"~%")
       (if (digit-char-p (char address 0))
-          ;; disassemble at numerical address
-          (format f "disassemble ~A~%" address)
-          ;; disassemble at symbolic address (the "disassemble" command
-          ;; does not always work for symbolic arguments)
-          (format f "x/10000i ~A~%" address))
+        ;; disassemble at numerical address
+        (format f "disassemble ~A~%" address)
+        ;; disassemble at symbolic address (the "disassemble" command
+        ;; does not always work for symbolic arguments)
+        (format f "x/10000i ~A~%" address))
       (when use-live-process
         ;; let lisp.run continue
         (format f "detach~%"))

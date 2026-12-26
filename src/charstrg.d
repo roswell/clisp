@@ -3230,8 +3230,9 @@ LISPFUNNR(string_both_trim,4)
            (nil)
          (when (or (= i j)
                    (not (find (char string (1- j)) character-bag-right)))
-           (return (if (and (= i 0) (= j l)) string
-                       (substring string i j)))))))) */
+           (return (if (and (= i 0) (= j l))
+                     string
+                     (substring string i j)))))))) */
 {
   var object invertp = popSTACK();
   var object string = test_stringsymchar_arg(popSTACK(),!nullp(invertp)); /* convert argument into string */

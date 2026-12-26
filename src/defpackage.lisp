@@ -57,13 +57,16 @@
                    (push name symname-list)))
                (modernize (name)
                  ;; MODERN: CL ==> CS-CL
-                 (let ((pack (if (packagep name) name
-                                 (sys::%find-package (string name)))))
+                 (let ((pack (if (packagep name)
+                               name
+                               (sys::%find-package (string name)))))
                    (ecase modern
                      ((t) (if (eq pack #.(find-package "COMMON-LISP"))
-                              "CS-COMMON-LISP" (package-name pack)))
+                            "CS-COMMON-LISP"
+                            (package-name pack)))
                      ((nil) (if (eq pack #.(find-package "CS-COMMON-LISP"))
-                                "COMMON-LISP" (package-name pack)))
+                              "COMMON-LISP"
+                              (package-name pack)))
                      ((:DEFAULT) (package-name pack))))))
           (setq use-default (modernize use-default))
           (dolist (option options)

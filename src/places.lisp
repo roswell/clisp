@@ -13,8 +13,8 @@
          (name (string-concat "(SETF " (if pack (package-name pack) "#") ":"
                               (symbol-name symbol) ")")))
     (if pack
-        (intern name pack)
-        (make-symbol name))))
+      (intern name pack)
+      (make-symbol name))))
 ;;;----------------------------------------------------------------------------
 ;;; Returns the symbol which is on the property list at SYSTEM::SETF-FUNCTION
 (defun get-setf-symbol (symbol) ; ABI

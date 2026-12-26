@@ -260,8 +260,8 @@
 (defun read-sequence (sequence stream &rest rest &key (start 0) (end nil))
   (declare (ignore start end))
   (if (built-in-stream-p stream)
-      (apply #'%read-sequence sequence stream rest)
-      (apply 'gray::stream-read-sequence sequence stream rest)))
+    (apply #'%read-sequence sequence stream rest)
+    (apply 'gray::stream-read-sequence sequence stream rest)))
 
 (defun %write-sequence (sequence stream &rest rest &key (start 0) (end nil))
   (declare (ignore start end))
@@ -283,16 +283,17 @@
 (defun write-sequence (sequence stream &rest rest &key (start 0) (end nil))
   (declare (ignore start end))
   (if (built-in-stream-p stream)
-      (apply #'%write-sequence sequence stream rest)
-      (apply 'gray::stream-write-sequence sequence stream rest)))
+    (apply #'%write-sequence sequence stream rest)
+    (apply 'gray::stream-write-sequence sequence stream rest)))
 
 (defun trim-if (predicate sequence)
   (let ((beg (position-if-not predicate sequence)))
     (if beg
-        (let ((end (1+ (position-if-not predicate sequence :from-end t))))
-          (if (and (= beg 0) (= end (length sequence))) sequence
-              (subseq sequence beg end)))
-        (subseq sequence 0 0))))  ; empty sequence of the same type as argument
+      (let ((end (1+ (position-if-not predicate sequence :from-end t))))
+        (if (and (= beg 0) (= end (length sequence)))
+          sequence
+          (subseq sequence beg end)))
+      (subseq sequence 0 0))))  ; empty sequence of the same type as argument
 
 ;; ----------------------------------------------------------------------------
 

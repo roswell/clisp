@@ -142,8 +142,8 @@
   (declare (dynamically-modifiable))
   (:method ((stream stream) position)
     (if position
-        (cl:file-position stream position)
-        (cl:file-position stream)))
+      (cl:file-position stream position)
+      (cl:file-position stream)))
   (:method ((stream fundamental-stream) position)
     (clos:no-applicable-method #'stream-position stream position)))
 

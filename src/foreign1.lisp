@@ -344,10 +344,10 @@
 (defun flag-to-language (flag)
   (append (if (flag-set-p flag ff-language-c) '(:C) '())
           (if (flag-set-p flag ff-language-ansi-c)
-              (if (flag-set-p flag ff-language-stdcall)
-                '(:STDC-STDCALL)
-                '(:STDC))
-              '())))
+            (if (flag-set-p flag ff-language-stdcall)
+              '(:STDC-STDCALL)
+              '(:STDC))
+            '())))
 
 (defun language-to-flag (lang)
   (ecase lang
@@ -440,10 +440,10 @@
   (setq name (check-symbol name (first whole-form)))
   `(EVAL-WHEN (LOAD COMPILE EVAL)
      ,(if typespec
-          `(PARSE-C-TYPE ',typespec ',name)
-          `(SETF (GETHASH ',name FFI::*C-TYPE-TABLE*)
-                 ;; prefer lower case
-                 (CS-CL:symbol-name ',name)))
+        `(PARSE-C-TYPE ',typespec ',name)
+        `(SETF (GETHASH ',name FFI::*C-TYPE-TABLE*)
+               ;; prefer lower case
+               (CS-CL:symbol-name ',name)))
      ',name))
 
 ;; Convert back a C type from internal (vector) to external (list)
@@ -588,7 +588,8 @@
                (cs-cl:string name)
                (let ((nm (string name)))
                  (if (some #'lower-case-p nm)
-                     nm (string-downcase name)))))
+                   nm
+                   (string-downcase name)))))
   (if (c-ident-p name)
     name
     (with-output-to-string (s)
@@ -936,10 +937,10 @@
 (defun c-const-value (f-name c-number name c-name) ; ABI
   (multiple-value-bind (value value-p) (funcall f-name c-number)
     (if (plusp value-p) value
-        (progn
-          (warn (TEXT "~S(~S): CPP constant ~A is not defined")
-                'def-c-const name c-name)
-          (sys::%unbound)))))
+      (progn
+        (warn (TEXT "~S(~S): CPP constant ~A is not defined")
+              'def-c-const name c-name)
+        (sys::%unbound)))))
 
 (defmacro DEF-C-VAR (&whole whole-form name &rest options)
   (setq name (check-symbol name (first whole-form)))
@@ -1046,8 +1047,8 @@
                                       (null-terminated-p t) (start 0) (end nil))
   (call-with-foreign-string thunk encoding string start end
                             (if null-terminated-p
-                                (sys::encoding-zeroes encoding)
-                                0)))
+                              (sys::encoding-zeroes encoding)
+                              0)))
 
 (defmacro with-foreign-string ((foreign-variable char-count byte-count string
                                 &rest keywords
@@ -1205,7 +1206,8 @@
     (t (format nil "convert_to_foreign(~A,~A,~A,&~A)"
                (object-to-c-value (pass-object rettype)) lispobj retaddr
                (if (flag-set-p flags ff-flag-malloc-free)
-                   "mallocing" "nomalloc")))))
+                 "mallocing"
+                 "nomalloc")))))
 
 (defun note-c-call-in (name c-name alist whole) ; ABI
   (when (system::prepare-coutput-file)
@@ -1268,8 +1270,9 @@
                                         (+ outargcount 1)))
                               (convert-to-foreign
                                (svref argtype 1)
-                               (if (eql outargcount 0) "value1"
-                                   (format nil "mv_space[~D]" outargcount))
+                               (if (eql outargcount 0)
+                                 "value1"
+                                 (format nil "mv_space[~D]" outargcount))
                                argname argflag))
                       (incf outargcount)))
                 argtypes argflags argnames))
@@ -1288,8 +1291,8 @@
     (cons (case (first form)
             (1+ `(+ 2 ,@(rest form)))
             (+ (if (numberp (second form))
-                   `(+ ,(1+ (second form)) ,@(cddr form))
-                   `(+ 1 ,@(rest form))))
+                 `(+ ,(1+ (second form)) ,@(cddr form))
+                 `(+ 1 ,@(rest form))))
             (t `(1+ ,form))))
     (t (error "~S(~S): invalid value ~S" 'def-c-enum name form))))
 
