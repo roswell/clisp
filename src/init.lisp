@@ -1748,6 +1748,7 @@
            (*readtable* *readtable*) ; bind *READTABLE*
            (*c-error-output* *error-output*) ; for compiling
            (eof-indicator input-stream))
+      (sys::stream-read-eval-p input-stream t) ; forces ignoring *READ-EVAL*
       (loading-message (TEXT "Loading file ~A ...") filename)
       (when *load-compiling* (sys::c-reset-globals))
       ;; see `with-compilation-unit' -- `:compiling' sets a compilation unit
