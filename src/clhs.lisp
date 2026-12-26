@@ -1,5 +1,5 @@
 ;;; Sam Steingold 2000-2008, 2010-2011, 2017-2018
-;;; Bruno Haible 2017, 2024
+;;; Bruno Haible 2017, 2024-2026
 ;;; This file is a part of CLISP (http://clisp.org), and, as such,
 ;;; is distributed under the GNU GPL v2+ (http://www.gnu.org/copyleft/gpl.html)
 
@@ -379,7 +379,9 @@ set *HTTP-PROXY*, and return it; otherwise just return *HTTP-PROXY*."
           (let ((destination (funcall dest id)))
             (if destination
                 (multiple-value-bind (symbol error)
-                    (ignore-errors (read-from-string symbol-printname))
+                    (ignore-errors
+                      (let ((*read-eval* nil))
+                        (read-from-string symbol-printname)))
                   (if (integerp error)
                     (setf (documentation symbol 'sys::impnotes)
                           destination)

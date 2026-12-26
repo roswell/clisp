@@ -1,5 +1,12 @@
 2026-12-26  Bruno Haible  <bruno@clisp.org>
 
+	Make DOCUMENTATION a little bit more secure.
+	Reported by Tatsuo Yamasaki <tatsuo.yamasaki@gmail.com>.
+	* clhs.lisp (ensure-impnotes-map): Bind *READ-EVAL* around
+	READ-FROM-STRING invocation.
+
+2026-12-26  Bruno Haible  <bruno@clisp.org>
+
 	Don't let reading #0Y_ bypass *READ-EVAL*.
 	Reported by Tatsuo Yamasaki <tatsuo.yamasaki@gmail.com>.
 	* lispbibl.d (fixnum_or, fixnum_andnot): New macros.
