@@ -838,7 +838,8 @@
                 (unless low1 (return (no)))
                 (setq low (if (or (eq low '*) (eq low1 '*)) '* (min low low1))
                       high (if (or (eq high '*) (eq high1 '*))
-                               '* (max high high1)))))))
+                             '*
+                             (max high high1)))))))
         (AND ; (AND type*)
           ;; If one of the types is subtype of INTEGER, then yes,
           ;; otherwise unknown.
@@ -924,9 +925,11 @@
                   (multiple-value-bind (low1 high1) (subtype-integer type1)
                     (unless low1 (return (no)))
                     (setq low (if (or (eq low '*) (eq low1 '*))
-                                  '* (min low low1))
+                                '*
+                                (min low low1))
                           high (if (or (eq high '*) (eq high1 '*))
-                                   '* (max high high1)))))))
+                                 '*
+                                 (max high high1)))))))
              (AND ; (AND type*)
               ;; If one of the types is subtype of INTEGER, then yes,
               ;; otherwise unknown.
@@ -935,12 +938,16 @@
                   (multiple-value-bind (low1 high1) (subtype-integer type1)
                     (when low1
                       (if low
-                        (setq low (if (eq low '*) low1
-                                      (if (eq low1 '*) low
-                                          (max low low1)))
-                              high (if (eq high '*) high1
-                                       (if (eq high1 '*) high
-                                           (min high high1))))
+                        (setq low (if (eq low '*)
+                                    low1
+                                    (if (eq low1 '*)
+                                      low
+                                      (max low low1)))
+                              high (if (eq high '*)
+                                     high1
+                                     (if (eq high1 '*)
+                                       high
+                                       (min high high1))))
                         (setq low low1
                               high high1)))))
                 (if low
@@ -995,13 +1002,13 @@
              (UNSIGNED-BYTE ; (UNSIGNED-BYTE &optional s)
               (let ((s (if (cdr type) (second type) '*)))
                 (if (eq s '*)
-                    (let ((low 0) (high '*)) (yes))
-                    (progn
-                      (unless (and (integerp s) (>= s 0))
-                        (typespec-error 'subtypep type))
-                      (let ((n (ash 1 s))) ; (ash 1 *) == (expt 2 *)
-                        (let ((low 0) (high (1- n)))
-                          (yes)))))))
+                  (let ((low 0) (high '*)) (yes))
+                  (progn
+                    (unless (and (integerp s) (>= s 0))
+                      (typespec-error 'subtypep type))
+                    (let ((n (ash 1 s))) ; (ash 1 *) == (expt 2 *)
+                      (let ((low 0) (high (1- n)))
+                        (yes)))))))
              (t (no))))
           ((clos::defined-class-p type)
            (if (and (clos::built-in-class-p type)

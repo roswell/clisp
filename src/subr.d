@@ -1,6 +1,6 @@
 /*
  * list of all SUBRs
- * Bruno Haible 1990-2006, 2009, 2017-2020
+ * Bruno Haible 1990-2006, 2009, 2017-2026
  * Sam Steingold 1998-2011, 2013, 2017
 
  A C-compiled LISP-function is defined by a declaration
@@ -1251,6 +1251,7 @@ LISPFUN(file_position,seclass_default,1,1,norest,nokey,0,NIL)
 LISPFUNNR(file_length,1)
 LISPFUNN(file_string_length,2)
 LISPFUNN(line_number,1)
+LISPFUN(stream_read_eval_p,seclass_default,1,1,norest,nokey,0,NIL)
 LISPFUN(stream_fasl_p,seclass_default,1,1,norest,nokey,0,NIL)
 LISPFUNN(defgray,1)
 /* ---------- SYMBOL ---------- */

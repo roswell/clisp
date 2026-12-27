@@ -601,10 +601,10 @@
               (let ((d (first declspec)))
                 (or (sys::memq d (cdr (sys::top-level-declarations)))
                     (sys::memq d sys::*user-declaration-types*))))
-         declspec
-         (funcall errfunc #'warn
-                  (TEXT "In the ~S argument, ~S declaration is not permitted")
-                  keyword declspec)))
+       declspec
+       (funcall errfunc #'warn
+                (TEXT "In the ~S argument, ~S declaration is not permitted")
+                keyword declspec)))
    declspecs))
 
 ;; CLtL2 28.1.6.4., ANSI CL 7.6.4. Congruent Lambda-lists

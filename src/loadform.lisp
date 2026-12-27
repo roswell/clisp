@@ -19,14 +19,14 @@
                    slots))
           (structure-object (mapcar #'slot-definition-name slots))))))
   (declare (ignore environment))
-  (values `(allocate-instance (find-class ',(class-name (class-of object))))
-          `(progn
-            (setf ,@(mapcan (lambda (slot)
-                              (when (slot-boundp object slot)
-                                `((slot-value ,object ',slot)
-                                  ',(slot-value object slot))))
-                            slot-names))
-            (initialize-instance ,object))))
+  (values `(ALLOCATE-INSTANCE (FIND-CLASS ',(class-name (class-of object))))
+          `(PROGN
+             (SETF ,@(mapcan (lambda (slot)
+                               (when (slot-boundp object slot)
+                                 `((SLOT-VALUE ,object ',slot)
+                                   ',(slot-value object slot))))
+                             slot-names))
+             (initialize-instance ,object))))
 
 ;; Condition type thrown by make-load-form.
 ;; It's not sufficient to rely on method-call-error because a test like
@@ -59,7 +59,7 @@
   (:method ((object defined-class) &optional environment)
     (declare (ignore environment))
     ;; TODO: Implement as described in CLHS
-    `(find-class ',(class-name object))))
+    `(FIND-CLASS ',(class-name object))))
 
 (defun mlf-init-function (object)
   (multiple-value-bind (creation-form initialization-form)

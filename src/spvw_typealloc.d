@@ -447,6 +447,8 @@ global maygc object allocate_stream (uintB streamflags, uintB streamtype,
   TheRecord(obj)->recdata[0] = Fixnum_0;
   TheStream(obj)->strmflags = streamflags | strmflags_open_B;
   TheStream(obj)->strmtype = streamtype;
+  /* Fixnum as place for moreflags: */
+  TheRecord(obj)->recdata[1] = Fixnum_0;
   return obj;
 }
 

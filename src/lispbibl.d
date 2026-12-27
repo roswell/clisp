@@ -8052,8 +8052,24 @@ typedef unsigned_int_with_n_bits(char_int_len)  cint;
  > delta: a constant
  < result: incremented fixnum */
 #define fixnum_inc(obj,delta)                                           \
-    as_object(as_oint(obj)+((soint)(delta)<<oint_data_shift))
+  as_object(as_oint(obj)+((soint)(delta)<<oint_data_shift))
 %% export_def(fixnum_inc(obj,delta));
+
+/* Add a constant bit mask to a non-negative fixnum:
+ fixnum_or(obj,bitmask)
+ > obj: a fixnum
+ > bitmask: a constant, >= 0, < 2^oint_data_len
+ < result: modified fixnum */
+#define fixnum_or(obj,bitmask)                                          \
+  as_object(as_oint(obj)|((oint)(bitmask)<<oint_data_shift))
+
+/* Remove a constant bitmask from a non-negative fixnum:
+ fixnum_andnot(obj,bitmask)
+ > obj: a fixnum
+ > bitmask: a constant, >= 0, < 2^oint_data_len
+ < result: modified fixnum */
+#define fixnum_andnot(obj,bitmask)                                      \
+  as_object(as_oint(obj)&~((oint)(bitmask)<<oint_data_shift))
 
 /* posfixnum(x) is a fixnum with value x>=0. */
 #define posfixnum(x)  fixnum_inc(Fixnum_0,x)
@@ -9068,6 +9084,7 @@ typedef struct {
   } strm_recdata0;
   #define strmflags strm_recdata0.recdata0_decomposed.r0_flags
   #define strmtype  strm_recdata0.recdata0_decomposed.r0_type
+  gcv_object_t strm_moreflags        _attribute_aligned_object_;
   gcv_object_t strm_rd_by            _attribute_aligned_object_;
   gcv_object_t strm_rd_by_array      _attribute_aligned_object_;
   gcv_object_t strm_wr_by            _attribute_aligned_object_;
@@ -9089,14 +9106,14 @@ typedef struct {
 #define stream_xlength(ptr)  xrecord_xlength(ptr)
 #define Stream_length(obj)  stream_length(TheStream(obj))
 #define Stream_xlength(obj)  stream_xlength(TheStream(obj))
-/* Bit-masks in the Flags: */
-  #define strmflags_open_bit_B   0  /* set, if the Stream is open */
+/* Bits and Bit-masks in the Flags: */
+  #define strmflags_open_bit_B   0  /* set if the Stream is open */
   #define strmflags_immut_bit_B  1  /* set if read literals are immutable */
-  #define strmflags_fasl_bit_B    2  /* Read-Eval is permitted; \r=#\Return */
-  #define strmflags_rd_by_bit_B  4  /* set, if READ-BYTE is possible */
-  #define strmflags_wr_by_bit_B  5  /* set, if WRITE-BYTE is possible */
-  #define strmflags_rd_ch_bit_B  6  /* set, if READ-CHAR is possible */
-  #define strmflags_wr_ch_bit_B  7  /* set, if WRITE-CHAR is possible */
+  #define strmflags_reval_bit_B  2  /* set if Read-Eval is permitted */
+  #define strmflags_rd_by_bit_B  4  /* set if READ-BYTE is possible */
+  #define strmflags_wr_by_bit_B  5  /* set if WRITE-BYTE is possible */
+  #define strmflags_rd_ch_bit_B  6  /* set if READ-CHAR is possible */
+  #define strmflags_wr_ch_bit_B  7  /* set if WRITE-CHAR is possible */
   #define strmflags_open_B   bit(strmflags_open_bit_B)
   #define strmflags_rd_by_B  bit(strmflags_rd_by_bit_B)
   #define strmflags_wr_by_B  bit(strmflags_wr_by_bit_B)
@@ -9104,6 +9121,8 @@ typedef struct {
   #define strmflags_wr_ch_B  bit(strmflags_wr_ch_bit_B)
   #define strmflags_rd_B  (strmflags_rd_by_B | strmflags_rd_ch_B)
   #define strmflags_wr_B  (strmflags_wr_by_B | strmflags_wr_ch_B)
+/* Bits and Bit-masks in the moreflags: */
+  #define strmmoreflags_fasl_bit_B  0  /* strings support \n=#\Linefeed, \r=#\Return */
 /* approach Typinfo: */
   enum { /* The ordered values of this enumeration are 0,1,2,... */
   /* First the OS independent streams. */
@@ -18951,6 +18970,20 @@ extern maygc object stream_line_number (object stream);
  can trigger GC */
 extern maygc object stream_get_lastchar (object stream);
 /* is used by DEBUG */
+
+/* Function: Returns true if a stream allows read-eval.
+ stream_get_read_eval(stream)
+ > stream: a stream
+ < result: true if read-eval is allowed from the stream, else false */
+extern maygc bool stream_get_read_eval (object stream);
+/* used by IO */
+
+/* Function: Changes the read-eval state of a stream.
+ stream_set_read_eval(stream,value);
+ > stream: a stream
+ > value: true if read-eval shall be allowed from the stream, else false */
+extern maygc void stream_set_read_eval (object stream, bool value);
+/* used by */
 
 /* Function: Returns true if a stream is a FAS stream.
  stream_get_fasl(stream)

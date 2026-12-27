@@ -52,8 +52,8 @@
                  :datum closure :expected-type 'closure
                  (TEXT "~S: ~S does not name a closure") 'local name))
              (if (sys::%compiled-function-p closure)
-                 closure
-                 (fdefinition (compile name closure)))))
+               closure
+               (fdefinition (compile name closure)))))
          (local-helper (spec)
            (do* ((spe (cdr spec) (cdr spe))
                  (clo (force-cclosure (car spec))
@@ -69,13 +69,13 @@
     (unless (closurep new-def)
       (error-of-type 'type-error
         :datum new-def :expected-type 'closure
-        (TEXT "~S: ~S is not a closure") `(setf (local ,@spec)) new-def))
+        (TEXT "~S: ~S is not a closure") `(SETF (LOCAL ,@spec)) new-def))
     (multiple-value-bind (clo pos) (local-helper spec)
       (setf (sys::closure-const clo pos)
             (if (sys::%compiled-function-p new-def)
-                new-def
-                (fdefinition (compile (closure-name (sys::%record-ref clo pos))
-                                      new-def)))))))
+              new-def
+              (fdefinition (compile (closure-name (sys::%record-ref clo pos))
+                                    new-def)))))))
 
 (defmacro local (&rest spec)
   "Return the closure defined locally with LABELS or FLET.
@@ -105,8 +105,8 @@ This will not work with closures that use lexical variables!"
 ;; install the new function definition
 (defun tracer-set-fdef (trr new-fdef)
   (if (tracer-local-p trr)
-      (%local-set new-fdef (rest (tracer-name trr)))
-      (setf (symbol-function (tracer-symb trr)) new-fdef)))
+    (%local-set new-fdef (rest (tracer-name trr)))
+    (setf (symbol-function (tracer-symb trr)) new-fdef)))
 
 (defmacro trace (&rest funs)
   "Trace function execution.
@@ -192,73 +192,73 @@ TRACE and UNTRACE are also applicable to functions (SETF symbol) and macros,
           ;; new function, that replaces the original one:
           (let ((newname (symbol-suffix (tracer-symb trr) "TRACED"))
                 (body
-                 `((declare (inline car cdr cons apply values-list))
-                   (let ((*trace-level* (1+ *trace-level*))
+                 `((DECLARE (INLINE CAR CDR CONS APPLY VALUES-LIST))
+                   (LET ((*TRACE-LEVEL* (1+ *TRACE-LEVEL*))
                          ,@(tracer-bindings trr))
-                     (block nil
-                       (unless (or ,(tracer-suppress-if trr)
-                                   ,(if (tracer-max-depth trr) `(> *trace-level* ,(tracer-max-depth trr)) 'nil))
-                         (trace-pre-output))
+                     (BLOCK NIL
+                       (UNLESS (or ,(tracer-suppress-if trr)
+                                   ,(if (tracer-max-depth trr) `(> *TRACE-LEVEL* ,(tracer-max-depth trr)) 'NIL))
+                         (TRACE-PRE-OUTPUT))
                        ,@(when (tracer-pre-print trr)
-                           `((trace-print (multiple-value-list
+                           `((TRACE-PRINT (MULTIPLE-VALUE-LIST
                                            ,(tracer-pre-print trr)))))
                        ,@(when (tracer-print trr)
-                           `((trace-print (multiple-value-list
+                           `((TRACE-PRINT (MULTIPLE-VALUE-LIST
                                            ,(tracer-print trr)))))
                        ,(tracer-pre trr)
                        ,@(when (tracer-pre-break-if trr)
-                           `((when ,(tracer-pre-break-if trr)
-                               (sys::break-loop t))))
-                       (let ((*trace-values*
-                              (multiple-value-list
-                               ,(if (tracer-local-p trr)
-                                  `(funcall ,(tracer-cur-def trr) ,@sig)
-                                  `(if ,(tracer-step-if trr)
-                                     (trace-step-apply)
-                                     (apply *trace-function* *trace-args*))))))
+                           `((WHEN ,(tracer-pre-break-if trr)
+                               (SYS::BREAK-LOOP T))))
+                       (LET ((*TRACE-VALUES*
+                               (MULTIPLE-VALUE-LIST
+                                 ,(if (tracer-local-p trr)
+                                    `(FUNCALL ,(tracer-cur-def trr) ,@sig)
+                                    `(IF ,(tracer-step-if trr)
+                                       (TRACE-STEP-APPLY)
+                                       (APPLY *TRACE-FUNCTION* *TRACE-ARGS*))))))
                          ,@(when (tracer-post-break-if trr)
-                             `((when ,(tracer-post-break-if trr)
-                                 (sys::break-loop t))))
+                             `((WHEN ,(tracer-post-break-if trr)
+                                 (SYS::BREAK-LOOP T))))
                          ,(tracer-post trr)
                          ,@(when (tracer-print trr)
-                             `((trace-print (multiple-value-list
-                                             ,(tracer-print trr)))))
+                             `((TRACE-PRINT (MULTIPLE-VALUE-LIST
+                                              ,(tracer-print trr)))))
                          ,@(when (tracer-post-print trr)
-                             `((trace-print (multiple-value-list
-                                             ,(tracer-post-print trr)))))
-                         (unless (or ,(tracer-suppress-if trr)
-                                     ,(if (tracer-max-depth trr) `(> *trace-level* ,(tracer-max-depth trr)) 'nil))
-                           (trace-post-output))
-                         (values-list *trace-values*)))))))
+                             `((TRACE-PRINT (MULTIPLE-VALUE-LIST
+                                              ,(tracer-post-print trr)))))
+                         (UNLESS (OR ,(tracer-suppress-if trr)
+                                     ,(if (tracer-max-depth trr) `(> *TRACE-LEVEL* ,(tracer-max-depth trr)) 'NIL))
+                           (TRACE-POST-OUTPUT))
+                         (VALUES-LIST *TRACE-VALUES*)))))))
             (setf (get newname 'sys::untraced-name) (tracer-symb trr))
-            (macrolet ((f (def) `(fdefinition (compile newname ,def))))
+            (macrolet ((f (def) `(FDEFINITION (COMPILE NEWNAME ,def))))
               (cond (macro-flag
                      (make-macro
-                      (f `(lambda (&rest *trace-args*
-                                   &aux (*trace-form* (car *trace-args*))
-                                   (*trace-function*
-                                    (macro-expander
-                                     (get-traced-definition
-                                      ',(tracer-symb trr)))))
-                            ,@body))
+                       (f `(LAMBDA (&REST *TRACE-ARGS*
+                                    &AUX (*TRACE-FORM* (CAR *TRACE-ARGS*))
+                                         (*TRACE-FUNCTION*
+                                           (MACRO-EXPANDER
+                                             (GET-TRACED-DEFINITION
+                                               ',(tracer-symb trr)))))
+                             ,@body))
                       (macro-lambda-list (tracer-cur-def trr))))
                     ((tracer-local-p trr)
-                     (f `(lambda ,sig
-                           (let* ((*trace-args* (list ,@sig))
-                                  (*trace-form*
-                                   (make-apply-form ',(tracer-name trr)
-                                                    *trace-args*))
-                                  (*trace-function*
-                                   (get-traced-definition
-                                    ',(tracer-symb trr))))
+                     (f `(LAMBDA ,sig
+                           (LET* ((*TRACE-ARGS* (LIST ,@sig))
+                                  (*TRACE-FORM*
+                                    (MAKE-APPLY-FORM ',(tracer-name trr)
+                                                     *TRACE-ARGS*))
+                                  (*TRACE-FUNCTION*
+                                    (GET-TRACED-DEFINITION
+                                      ',(tracer-symb trr))))
                              ,@body))))
-                  (t (f `(lambda (&rest *trace-args*
-                                  &aux (*trace-form*
-                                        (make-apply-form ',(tracer-name trr)
-                                                         *trace-args*))
-                                  (*trace-function*
-                                   (get-traced-definition
-                                    ',(tracer-symb trr))))
+                  (t (f `(LAMBDA (&REST *TRACE-ARGS*
+                                  &AUX (*TRACE-FORM*
+                                         (MAKE-APPLY-FORM ',(tracer-name trr)
+                                                          *TRACE-ARGS*))
+                                       (*TRACE-FUNCTION*
+                                         (GET-TRACED-DEFINITION
+                                           ',(tracer-symb trr))))
                            ,@body)))))))
     ;; install the new definition
     (tracer-set-fdef trr (get (tracer-symb trr) 'sys::tracing-definition))
@@ -270,7 +270,7 @@ TRACE and UNTRACE are also applicable to functions (SETF symbol) and macros,
 (defun get-traced-definition (symbol) (get symbol 'sys::traced-definition))
 ;; apply, but step by step:
 (defun trace-step-apply ()
-  (eval `(step (apply ',*trace-function* ',*trace-args*))))
+  (eval `(STEP (APPLY ',*trace-function* ',*trace-args*))))
 ;; build Eval-Form, that corresponds to an Apply (approximately) :
 (defun make-apply-form (funname args)
   (declare (inline cons mapcar))
@@ -334,8 +334,9 @@ TRACE and UNTRACE are also applicable to functions (SETF symbol) and macros,
 (defun untrace2 (funname)
   ;; funname can be either a tracer (from untrace1)
   ;; or a function name (from remove-old-definitions)
-  (let ((symbol (if (vectorp funname) (tracer-symb funname)
-                    (get-funname-symbol funname))))
+  (let ((symbol (if (vectorp funname)
+                  (tracer-symb funname)
+                  (get-funname-symbol funname))))
     (remprop symbol 'sys::traced-definition)
     (remprop symbol 'sys::tracing-definition))
   (setq *traced-functions*

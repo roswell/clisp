@@ -143,8 +143,8 @@
                    (CLOS:CALL-NEXT-METHOD)
                    (PROGN
                      ,(if (stringp (first report-function))
-                       `(WRITE-STRING ,(first report-function) STREAM)
-                       `(FUNCALL (FUNCTION ,@report-function) CONDITION STREAM))
+                        `(WRITE-STRING ,(first report-function) STREAM)
+                        `(FUNCALL (FUNCTION ,@report-function) CONDITION STREAM))
                      CONDITION)))))
          ',name))))
 
@@ -153,10 +153,10 @@
 (defun find-subclasses-of-type (type class)
   "Find all subclasses of CLASS that are subtypes of the given TYPE."
   (if (subtypep class type)
-      (list class)
-      (delete-duplicates
-       (loop :for c :in (clos:class-direct-subclasses class)
-         :nconc (find-subclasses-of-type type c)))))
+    (list class)
+    (delete-duplicates
+      (loop :for c :in (clos:class-direct-subclasses class)
+            :nconc (find-subclasses-of-type type c)))))
 
 #+(or) ; not used
 (defun prune-subclasses (classes)
@@ -182,10 +182,10 @@
                                      type (find-class 'condition))
                                     #'clos::subclassp))))))
     (if class
-        (apply #'clos:make-instance class slot-initializations)
-        (error-of-type 'error
-          (TEXT "~S: cannot find a ~S class that is a subtype of ~S")
-                'make-condition 'condition type))))
+      (apply #'clos:make-instance class slot-initializations)
+      (error-of-type 'error
+        (TEXT "~S: cannot find a ~S class that is a subtype of ~S")
+              'make-condition 'condition type))))
 
 ;; canonicalize a condition argument, CLtL2 p. 888
 
@@ -486,7 +486,7 @@
     (lambda (condition stream)
       (let ((fstring (simple-condition-format-control condition)))
        (if fstring
-          (apply #'format stream fstring
+         (apply #'format stream fstring
                 (simple-condition-format-arguments condition))
          (clos:call-next-method))))))
 
@@ -727,7 +727,8 @@
                              `(,tag
                                (RETURN-FROM ,blockname
                                  (LET ,(if (null varlist)
-                                         '() `((,@varlist ,tempvar)))
+                                         '()
+                                         `((,@varlist ,tempvar)))
                                    ,@body)))))
                        extended-clauses)))))))
 
@@ -838,8 +839,8 @@
          (dolist (asso *condition-restarts* not-at-all)
            (when (eq (cdr asso) restart)
              (if (eq (car asso) condition)
-                 (return t)
-                 (setq not-at-all nil))))))
+               (return t)
+               (setq not-at-all nil))))))
    ;; Call the restart's test function:
    (funcall (restart-test restart) condition)))
 
@@ -1425,10 +1426,10 @@
   (flet ((report (word obj out)
            (write-string word out)
            (if (compiled-function-p obj)
-               (write (closure-name obj) :stream out
-                      :pretty nil :escape nil)
-               (write obj :stream out :pretty nil :escape nil
-                      :level 2 :length 3))))
+             (write (closure-name obj) :stream out
+                    :pretty nil :escape nil)
+             (write obj :stream out :pretty nil :escape nil
+                    :level 2 :length 3))))
     (restart-case (eval-loaded-form-low obj)
       (skip ()
         :report (lambda (out) (report (TEXT "skip ") obj out))
@@ -1474,7 +1475,8 @@
            `(MEMBER ,@(mapcap #'(lambda (keyclause)
                                   (setq keyclause (car keyclause))
                                   (if (listp keyclause)
-                                      keyclause (list keyclause)))
+                                    keyclause
+                                    (list keyclause)))
                               keyclauselist)))
          (simply-error (casename form clauselist errorstring expected-type)
            (let ((var (gensym (string-concat (symbol-name casename) "-KEY-"))))
@@ -1527,7 +1529,7 @@
     ;; the sources are efemeral - unless the whole form is printed in the error
     (defmacro mecase (whole-form keyform &rest keyclauselist)
       (simply-error 'CASE keyform keyclauselist
-                    `(format nil (TEXT "In form ~S~%~A") ,whole-form
+                    `(FORMAT NIL (TEXT "In form ~S~%~A") ,whole-form
                              ,(case-errorstring keyform keyclauselist))
                     (case-expected-type keyclauselist)))
 ) )
@@ -1864,9 +1866,9 @@ Returns the added or removed method(s)."
 (defmacro without-global-handlers (&body body)
   "Remove all global handlers, execute BODY, restore the handlers."
   (let ((handlers (gensym "HANDLERS-")))
-    `(let ((,handlers (set-global-handler nil nil)))
-       (unwind-protect (progn ,@body)
-         (set-global-handler ,handlers nil)))))
+    `(LET ((,handlers (SET-GLOBAL-HANDLER NIL NIL)))
+       (UNWIND-PROTECT (PROGN ,@body)
+         (SET-GLOBAL-HANDLER ,handlers NIL)))))
 
 ;;; <http://www.ai.mit.edu/projects/iiip/doc/CommonLISP/HyperSpec/Body/dec_type.html>:
 ;;;   A symbol cannot be both the name of a type and the name of a

@@ -3489,7 +3489,7 @@ LISPFUNN(read_eval_reader,3) {  /* reads #. */
   /* either *READ-EVAL* or the Stream must allow the Evaluation. */
   if (nullpSv(read_eval)) {
     pushSTACK(obj);
-    var bool allowed = stream_get_fasl(*stream_);
+    var bool allowed = stream_get_read_eval(*stream_);
     obj = popSTACK();
     if (!allowed)
       error_read_eval_forbidden(stream_,obj);
@@ -3527,7 +3527,7 @@ LISPFUNN(load_eval_reader,3) {  /* reads #, */
      either *READ-EVAL* or the Stream must allow the Evaluation. */
     if (nullpSv(read_eval)) {
       pushSTACK(obj);
-      var bool allowed = stream_get_fasl(*stream_);
+      var bool allowed = stream_get_read_eval(*stream_);
       obj = popSTACK();
       if (!allowed)
         error_read_eval_forbidden(stream_,obj);
@@ -6491,8 +6491,10 @@ local maygc void pr_enter_1 (const gcv_object_t* stream_, object obj,
         Symbol_value(S(prin_l1)) = linepos;
       }
       pushSTACK(make_pphelp_stream()); /* new PPHELP-Stream, line-position = 0 */
-      if (stream_get_fasl(*stream_)) /* adopt FASL-Bit */
-        TheStream(STACK_0)->strmflags |= bit(strmflags_fasl_bit_B);
+      if (stream_get_fasl(*stream_)) { /* adopt FASL-Bit */
+        TheStream(STACK_0)->strm_moreflags =
+          fixnum_or(TheStream(STACK_0)->strm_moreflags,bit(strmmoreflags_fasl_bit_B));
+      }
       /* print object to the new stream: */
       pr_xxx(&STACK_0,STACK_1);
       var bool skip_first_nl = false;

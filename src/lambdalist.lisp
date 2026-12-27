@@ -18,8 +18,8 @@
            (err-invalid (item)
              `(funcall errfunc lambdalist ,item
                        (if (or (symbolp ,item) (listp ,item))
-                           (TEXT "Invalid lambda list element ~S")
-                           (TEXT "Invalid lambda list element ~S. A lambda list may only contain symbols and lists."))
+                         (TEXT "Invalid lambda list element ~S")
+                         (TEXT "Invalid lambda list element ~S. A lambda list may only contain symbols and lists."))
                        ,item))
            (err-no-default (marker item)
              `(funcall errfunc lambdalist ,item

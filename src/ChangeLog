@@ -1,3 +1,70 @@
+2026-12-26  Bruno Haible  <bruno@clisp.org>
+
+	Make DISASSEMBLE more secure.
+	Reported by Tatsuo Yamasaki <tatsuo.yamasaki@gmail.com>.
+	* disassem.lisp (disassemble-machine-code): Append 19 random characters
+	to the two file names.
+
+2026-12-26  Bruno Haible  <bruno@clisp.org>
+
+	Code style: Use upper case symbols when constructing macro expansions.
+
+2026-12-26  Bruno Haible  <bruno@clisp.org>
+
+	Code style: Correct indentation of (if ...) forms.
+
+2026-12-26  Bruno Haible  <bruno@clisp.org>
+
+	Fix a typo.
+	* stream.d (ELTYPE_FLAGS): Renamed from ELTYPE_FLAFS.
+
+2026-12-26  Bruno Haible  <bruno@clisp.org>
+
+	Make DOCUMENTATION a little bit more secure.
+	Reported by Tatsuo Yamasaki <tatsuo.yamasaki@gmail.com>.
+	* clhs.lisp (ensure-impnotes-map): Bind *READ-EVAL* around
+	READ-FROM-STRING invocation.
+
+2026-12-26  Bruno Haible  <bruno@clisp.org>
+
+	Don't let reading #0Y_ bypass *READ-EVAL*.
+	Reported by Tatsuo Yamasaki <tatsuo.yamasaki@gmail.com>.
+	* lispbibl.d (fixnum_or, fixnum_andnot): New macros.
+	(strmflags_fasl_bit_B): Remove macro.
+	(strmflags_reval_bit_B, strmmoreflags_fasl_bit_B): New macros.
+	(stream_get_read_eval, stream_set_read_eval): New declarations.
+	* constsym.d: Add SYSTEM::STREAM-READ-EVAL-P, SYSTEM::$REVAL.
+	* subr.d: Add SYSTEM::STREAM-READ-EVAL-P.
+	* stream.d: Update comments.
+	(stream_get_read_eval, stream_set_read_eval, SYS::STREAM-READ-EVAL-P):
+	New functions.
+	(stream_get_fasl, stream_set_fasl): Update the code that tests or sets
+	the fasl flag.
+	* io.d (read_eval_reader, load_eval_reader): Test the read-eval flag,
+	not the fasl flag.
+	(pr_enter_1): Update the code that sets the fasl flag.
+	* init.lisp (load): Add the read-eval flag on the input stream.
+
+2026-12-25  Bruno Haible  <bruno@clisp.org>
+
+	Support more than 8 stream flags.
+	* lispbibl.d (Stream): New field strm_moreflags.
+	* spvw_typealloc.d (allocate_stream): Initialize it.
+	* spvw_memfile.d (memflags): Add another bit.
+	* stream.d: Update comment.
+
+2026-12-25  Bruno Haible  <bruno@clisp.org>
+
+	Fix a remote code execution bug.
+	Reported by Tatsuo Yamasaki <tatsuo.yamasaki@gmail.com>.
+	* inspect.lisp (http-command): Bind *READ-EVAL* around READ-FROM-STRING
+	invocation.
+
+2026-12-25  Bruno Haible  <bruno@clisp.org>
+
+	Update a bug report URL.
+	* inspect.lisp (INSPECT-FRONTEND@:HTTP): Update the bug report URL.
+
 2026-12-24  Bruno Haible  <bruno@clisp.org>
 
 	Fix stack overflow handling on several 64-bit platforms.

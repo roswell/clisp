@@ -28,7 +28,8 @@
         ((sys::%compiled-function-p obj) ; compiled closure?
          (let* ((name (sys::closure-name obj))
                 (def (get (if (symbolp name)
-                              name (get (second name) 'sys::setf-function))
+                            name
+                            (get (second name) 'sys::setf-function))
                           'sys::definition)))
            (values (when def (cons 'LAMBDA (cddar def))) t name)))
         ((sys::closurep obj) ; interpreted closure?

@@ -50,11 +50,11 @@
 (defmacro string-beg-with (beg strv &optional (lenv `(length ,strv)))
   "Check whether the string STRV starts with BEG."
   (if (stringp beg)
-      (let ((len (length beg)))
-        `(and (>= ,lenv ,len) (string-equal ,beg ,strv :end2 ,len)))
-      (with-gensyms ("SBW-" len)
-        `(let ((,len (length ,beg)))
-          (and (>= ,lenv ,len) (string-equal ,beg ,strv :end2 ,len))))))
+    (let ((len (length beg)))
+      `(and (>= ,lenv ,len) (string-equal ,beg ,strv :end2 ,len)))
+    (with-gensyms ("SBW-" len)
+      `(let ((,len (length ,beg)))
+         (and (>= ,lenv ,len) (string-equal ,beg ,strv :end2 ,len))))))
 
 ;; The characters which must be replaced before putting a string into HTML
 (defvar *html-chars* '((#\< . "&lt;") (#\> . "&gt;") (#\& . "&amp;")))
@@ -64,8 +64,9 @@
 (clos:defmethod stream-write-char ((stream html-stream-out) ch)
   (clos:with-slots (target-stream) stream
     (let ((char-cons (assoc ch *html-chars* :test #'char=)))
-      (if char-cons (write-string (cdr char-cons) target-stream)
-          (write-char ch target-stream)))))
+      (if char-cons
+        (write-string (cdr char-cons) target-stream)
+        (write-char ch target-stream)))))
 (clos:defmethod stream-line-column ((stream html-stream-out)) nil)
 (clos:defmethod stream-finish-output ((stream html-stream-out))
   (clos:with-slots (target-stream) stream (finish-output target-stream)))
@@ -270,15 +271,16 @@ Supplies some HTTP/1.0 headers and calls `with-html-output'."
                                   (array-rank obj) (array-dimensions obj))
                           (format nil "element-type: ~s" type)
                           (if (= 1 (array-rank obj))
-                              (if (array-has-fill-pointer-p obj)
-                                  (format nil "fill-pointer: ~:d"
-                                              (fill-pointer obj))
-                                  "no fill pointer")
-                              (format nil "total size: ~:d" siz))
+                            (if (array-has-fill-pointer-p obj)
+                              (format nil "fill-pointer: ~:d"
+                                          (fill-pointer obj))
+                              "no fill pointer")
+                            (format nil "total size: ~:d" siz))
                           (multiple-value-bind (di off)
                               (array-displacement obj)
-                            (if di (format nil "displaced to (~:d): ~s" off di)
-                                "not displaced")))
+                            (if di
+                              (format nil "displaced to (~:d): ~s" off di)
+                              "not displaced")))
              :num-slots siz :nth-slot (lambda (ii) (aref arr ii))
              :set-slot (lambda (ii val) (setf (aref arr ii) val))
              opts)))
@@ -300,29 +302,32 @@ Supplies some HTTP/1.0 headers and calls `with-html-output'."
     (multiple-value-bind (len dotted-p) (list-length-dotted obj)
       (apply
        #'make-inspection
-       :num-slots (if len (if dotted-p (1+ len) len)
-                      (1+ (position obj obj :test #'eq)))
-       :nth-slot (lambda (ii) (if (and dotted-p (= ii len)) dotted-p
-                                  (nth ii obj)))
+       :num-slots (if len
+                    (if dotted-p (1+ len) len)
+                    (1+ (position obj obj :test #'eq)))
+       :nth-slot (lambda (ii)
+                   (if (and dotted-p (= ii len))
+                     dotted-p
+                     (nth ii obj)))
        :set-slot (lambda (ii val)
                    (if (and dotted-p (= ii len))
-                       (setf (cdr (nthcdr (1- ii) obj)) val)
-                       (setf (nth ii obj) val)))
+                     (setf (cdr (nthcdr (1- ii) obj)) val)
+                     (setf (nth ii obj) val)))
        :blurb (list (if len
-                        (if dotted-p
-                            (if (> len 1)
-                                (format nil "a dotted list of length ~:d" len)
-                                (format nil "a cons"))
-                            (format nil "a list of length ~:d" len))
-                        (format nil "a cyclic list")))
+                      (if dotted-p
+                        (if (> len 1)
+                          (format nil "a dotted list of length ~:d" len)
+                          (format nil "a cons"))
+                        (format nil "a list of length ~:d" len))
+                      (format nil "a cyclic list")))
        :self obj :title (format nil "Cons") opts)))
   (:method ((obj symbol) &rest opts)
     (apply #'make-inspection :num-slots 2
            :nth-slot (lambda (ii)
                        (case ii
                          (0 (values (if (boundp obj)
-                                        (symbol-value obj)
-                                        *inspect-unbound-value*)
+                                      (symbol-value obj)
+                                      *inspect-unbound-value*)
                                     :symbol-value))
                          (1 (values (symbol-plist obj) :symbol-plist))))
            :set-slot (lambda (ii val)
@@ -338,8 +343,8 @@ Supplies some HTTP/1.0 headers and calls `with-html-output'."
              :nth-slot (lambda (ii)
                          (let ((slot (nth ii slots)))
                            (values (if (clos:slot-boundp obj slot)
-                                       (clos:slot-value obj slot)
-                                       *inspect-unbound-value*)
+                                     (clos:slot-value obj slot)
+                                     *inspect-unbound-value*)
                                    slot)))
              :set-slot (lambda (ii val)
                          (setf (clos:slot-value obj (nth ii slots)) val))
@@ -352,8 +357,8 @@ Supplies some HTTP/1.0 headers and calls `with-html-output'."
              :nth-slot (lambda (ii)
                          (let ((slot (nth ii slots)))
                            (values (if (clos:slot-boundp obj slot)
-                                       (clos:slot-value obj slot)
-                                       *inspect-unbound-value*)
+                                     (clos:slot-value obj slot)
+                                     *inspect-unbound-value*)
                                    slot)))
              :set-slot (lambda (ii val)
                          (setf (clos:slot-value obj (nth ii slots)) val))
@@ -364,16 +369,16 @@ Supplies some HTTP/1.0 headers and calls `with-html-output'."
            :num-slots 2 :nth-slot
            (lambda (ii)
              (if (zerop ii)
-                 (values (numerator obj) 'numerator)
-                 (values (denominator obj) 'denominator)))
+               (values (numerator obj) 'numerator)
+               (values (denominator obj) 'denominator)))
            :set-slot #'set-slot-error opts))
   (:method ((obj complex) &rest opts)
     (apply #'make-inspection :self obj :title "complex number"
            :num-slots 2 :nth-slot
            (lambda (ii)
              (if (zerop ii)
-                 (values (realpart obj) 'realpart)
-                 (values (imagpart obj) 'imagpart)))
+               (values (realpart obj) 'realpart)
+               (values (imagpart obj) 'imagpart)))
            :set-slot #'set-slot-error opts))
   (:method ((obj t) &rest opts)
     (apply #'make-inspection :self obj :title "atom"
@@ -385,8 +390,9 @@ Supplies some HTTP/1.0 headers and calls `with-html-output'."
           (when (> *inspect-debug* 0)
             (format t "~s [id: ~:d, forced: ~s]: ~s~%" 'inspect-backend
                     (insp-id insp) id (insp-self insp)))
-          (if id (setf (aref *inspect-all* id) insp)
-              (vector-push-extend insp *inspect-all*))
+          (if id
+            (setf (aref *inspect-all* id) insp)
+            (vector-push-extend insp *inspect-all*))
           insp))))
 
 (defun get-insp (id-or-insp com)
@@ -602,14 +608,15 @@ Supplies some HTTP/1.0 headers and calls `with-html-output'."
           (setq id (parse-integer line :start 5 :end pos :junk-allowed t))
           (cond (id
                  (setq com
-                       (if (char= #\% (aref line (1+ pos))) ; %xx hex
+                       (let ((*read-eval* nil))
+                         (if (char= #\% (aref line (1+ pos))) ; %xx hex
                            (progn ; "%3a" --> ":"
                              (setf (aref line (+ 3 pos))
                                    (code-char (parse-integer
                                                line :radix 16 :start (+ 2 pos)
                                                :end (+ 4 pos))))
                              (read-from-string line nil nil :start (+ 3 pos)))
-                           (read-from-string line nil nil :start (1+ pos))))
+                           (read-from-string line nil nil :start (1+ pos)))))
                  (when (> debug 0)
                    (format t "~s: command: id=~d com=~s~%"
                            'http-command id com)))
@@ -628,8 +635,9 @@ Supplies some HTTP/1.0 headers and calls `with-html-output'."
              (format t "~&~s [~s]: server: ~s~%"
                      'inspect-frontend frontend server))
            (browse-url (format nil "http://~a:~d/0/:s"
-                               (if *inspect-browser* "127.0.0.1"
-                                   (subseq host 0 (position #\Space host)))
+                               (if *inspect-browser*
+                                 "127.0.0.1"
+                                 (subseq host 0 (position #\Space host)))
                                port)
                        :browser *inspect-browser*)
            server))
@@ -654,7 +662,7 @@ Supplies some HTTP/1.0 headers and calls `with-html-output'."
                      (format out "error: wrong command: ~:d/~s" id com))
                    (with-tag (:p)
                      (princ "either this is an old inspect session, or a " out)
-                     (with-tag (:a :href "https://sourceforge.net/bugs/?func=addbug&group_id=1802") (princ "bug" out))))))
+                     (with-tag (:a :href "https://gitlab.com/gnu-clisp/clisp/-/work_items") (princ "bug" out))))))
              (when (> *inspect-debug* 0)
                (format t "~s [~s]: cmd:~d/~s id:~d~%" 'inspect-frontend
                        frontend id com (insp-id insp)))))

@@ -10,11 +10,11 @@
 ;; - whether two types are equal:
 ;;     (and (subtypep a b) (subtypep b a))
 ;; - whether an object is an element of a given type:
-;;     (subtypep `(eql ,x) a)
+;;     (subtypep `(EQL ,x) a)
 ;; - whether two objects are identical:
-;;     (subtypep `(eql ,x) `(eql ,y))
+;;     (subtypep `(EQL ,x) `(EQL ,y))
 ;; - whether a number is positive:
-;;     (subtypep `(eql ,x) '(real (0) *))
+;;     (subtypep `(EQL ,x) '(REAL (0) *))
 ;; and much more.
 
 (in-package "SYSTEM")

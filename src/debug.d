@@ -226,8 +226,9 @@ local maygc Values read_form(void)
          (setq istream
                (make-concatenated-stream
                 (make-string-input-stream
-                 (if flag line
-                     (concatenate (quote string) line (string #\Newline))))
+                 (if flag
+                   line
+                   (concatenate (quote string) line (string #\Newline))))
                 istream))) */
       do {
         /* this loop is for win32 and its C-z RET abomination: after

@@ -673,7 +673,8 @@
                                 ;    #'shared-initialize-<structure-class>
                         class nil
                         `(,@(if direct-slots-p
-                                (list 'direct-slots direct-slots) '())
+                              (list 'direct-slots direct-slots)
+                              '())
                           ,@all-keys))
                  ;; If the class could be finalized (although not a "must"),
                  ;; keep it finalized and don't unfinalize it.
@@ -1609,7 +1610,7 @@
                 (setf (fdefinition funname)
                       (eval `(FUNCTION ,funname (LAMBDA (OBJECT)
                                ,@(if *compile-accessor-functions*
-                                     `((DECLARE (COMPILE ,funname))))
+                                   `((DECLARE (COMPILE ,funname))))
                                (UNLESS (TYPEP OBJECT ',class)
                                  (ERROR-ACCESSOR-TYPECHECK ',funname OBJECT ',class))
                                ,access-place)))))))
@@ -1655,7 +1656,7 @@
                 (setf (fdefinition funname)
                       (eval `(FUNCTION ,funname (LAMBDA (NEW-VALUE OBJECT)
                                ,@(if *compile-accessor-functions*
-                                     `((DECLARE (COMPILE ,funname))))
+                                   `((DECLARE (COMPILE ,funname))))
                                (UNLESS (TYPEP OBJECT ',class)
                                  (ERROR-ACCESSOR-TYPECHECK ',funname OBJECT ',class))
                                (SETF ,access-place NEW-VALUE)))))))))))))
@@ -1848,8 +1849,8 @@
       (setq names
             (cons name
                   (if direct-superclasses
-                     (class-names (first direct-superclasses))
-                     '()))))
+                    (class-names (first direct-superclasses))
+                    '()))))
     (setf (class-names class) names))
   (when (or (eq situation 't) kconstructor-p)
     (setf (class-kconstructor class) kconstructor))

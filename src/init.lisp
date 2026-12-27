@@ -673,7 +673,8 @@
            (if (and (not (or (eq caller 'define-setf-expander)
                              (eq caller 'defsetf)))
                     (sys::subr-info object))
-               "C" (cdr (sys::get-file-doc object caller)))))
+             "C"
+             (cdr (sys::get-file-doc object caller)))))
       (when (consp old-file) (setq old-file (car old-file)))
       (unless (or custom:*suppress-check-redefinition*
                   (equalp old-file cur-file)
@@ -1387,18 +1388,18 @@
       (if (atom body) (return-from return-p nil))
       (let ((form (car body)))
         (if ; determine, if form contains a (RETURN-FROM name ...) :
-         (and (consp form)
-              (not (eq (first form) 'quote))
-              (or (and (eq (first form) 'return-from) ; (RETURN-FROM name ...)
-                       (eq (second form) name))
-                  (and (consp (first form))           ; lambda-list
-                       (%return-p name (first form)))
-                  (and (not ; no new definition of the same block ?
-                        (and (eq (first form) 'block) (eq (second form) name)))
-                       (%return-p name (rest form))))) ; function call
-         (return-from return-p t)))
-       (setq body (cdr body))
-       (go 1))))
+          (and (consp form)
+               (not (eq (first form) 'quote))
+               (or (and (eq (first form) 'return-from) ; (RETURN-FROM name ...)
+                        (eq (second form) name))
+                   (and (consp (first form))           ; lambda-list
+                        (%return-p name (first form)))
+                   (and (not ; no new definition of the same block ?
+                          (and (eq (first form) 'block) (eq (second form) name)))
+                        (%return-p name (rest form))))) ; function call
+          (return-from return-p t)))
+        (setq body (cdr body))
+        (go 1))))
 
 (defun %expand-varlist-macrop (l)
   (and (consp l)
@@ -1580,93 +1581,94 @@
 (defun open-for-load (filename extra-file-types external-format
                       ignore-pathname-defaults
                       &aux stream (present-files t) obj path bad-file)
- (block open-for-load
-  (when (and (streamp filename)
-             (open-stream-p filename)
-             (input-stream-p filename))
-    (return-from open-for-load (values filename filename)))
-  (labels ((compiledp (name)
-             (member (pathname-type name) *compiled-file-types*
-                     :test #'string=))
-           (my-open (name)
-             (open name :direction :input-immutable :element-type 'character
-                   #+UNICODE :external-format
-                   #+UNICODE (if (compiledp name)
+  (block open-for-load
+    (when (and (streamp filename)
+               (open-stream-p filename)
+               (input-stream-p filename))
+      (return-from open-for-load (values filename filename)))
+    (labels ((compiledp (name)
+               (member (pathname-type name) *compiled-file-types*
+                       :test #'string=))
+             (my-open (name)
+               (open name :direction :input-immutable :element-type 'character
+                     #+UNICODE :external-format
+                     #+UNICODE (if (compiledp name)
                                  charset:utf-8
                                  external-format)
-                   :if-does-not-exist nil))
-           (bad (error-p stream message)
-             (sys::built-in-stream-close stream)
-             (when (eq *load-obsolete-action* :delete) (delete-file stream))
-             (setq bad-file (pathname stream))
-             (if error-p
+                     :if-does-not-exist nil))
+             (bad (error-p stream message)
+               (sys::built-in-stream-close stream)
+               (when (eq *load-obsolete-action* :delete) (delete-file stream))
+               (setq bad-file (pathname stream))
+               (if error-p
                  (error-of-type 'file-error :pathname (pathname stream)
                                 message 'load (pathname stream))
                  (warn message 'load (pathname stream))))
-           (check-compiled-file (stream last-p obj)
-             (and (or (and (consp obj) (eq (car obj) 'system::version))
-                      (bad last-p stream (TEXT "~S: compiled file ~A lacks a version marker")))
-                  (or (= 2 (length obj))
-                      (bad last-p stream (TEXT "~S: compiled file ~A has a corrupt version marker ~S")))
-                  (or (equal (system::version) (eval (second obj)))
-                      (bad last-p stream (TEXT "~S: compiled file ~A was created by an older CLISP version and needs to be recompiled"))))))
-    (setq filename (if ignore-pathname-defaults
-                       (pathname filename) (merge-pathnames filename))
-          path filename)
-    ;; (OPEN "foo") errors out if we do (LOAD "foo")
-    ;; and both "foo.lisp" and "foo/" are present
-    (let ((truename? (probe-pathname path)))
-      (unless (and truename? (null (pathname-name truename?)))
-        (setq stream (my-open path))))
-    (tagbody proceed
-      (when (and stream
-                 (if (compiledp stream)
-                   (check-compiled-file
-                     stream
-                     (or (eq *load-obsolete-action* :error)
-                         (eq present-files t)
-                         (cdr present-files))
-                     (setq obj
-                           #+compiler ; normal operation; handler-bind works
-                           (block nil
-                             (handler-bind ((error (lambda (c) (return c))))
-                               (read stream)))
-                           #-compiler (read stream))) ; bootstrap
-                   #+compiler
-                   (if (and bad-file (eq *load-obsolete-action* :compile))
-                     ;; assume that BAD-FILE was compiled from STREAM
-                     (let ((compiled-file ; try to compile
-                            (compile-file stream :output-file bad-file)))
-                       (if compiled-file ; ==> compiled-file == bad-file
-                         (progn
-                           (sys::built-in-stream-close stream)
-                           (setq stream (my-open compiled-file)
-                                 path compiled-file))
-                         ;; compilation failed - try to load the source
-                         stream))
-                     stream)
-                   #-compiler stream))
-        (return-from open-for-load (values stream path)))
-      (when (eq present-files t)
-        ;; File with precisely this name not present OR bad
-        ;; Search among the files the most recent one
-        ;; with the same name and the Extensions "LISP", "FAS":
-        (setq present-files
-              (ext::muffle-cerrors ; ignore encoding errors in DIRECTORY
-               (search-file filename (append extra-file-types
-                                             *compiled-file-types*
-                                             *source-file-types*)
-                            nil))))
-      (if present-files
-        ;; proceed with the next present file
-        (setq path (car present-files) present-files (cdr present-files)
-              stream (my-open path))
-        (if stream
-          ;; bad compiled STREAM, nowhere else to look ==> die
-          (check-compiled-file stream t obj)
-          ;; no file - return NIL
-          (return-from open-for-load (values nil filename))))
-      (go proceed)))))
+             (check-compiled-file (stream last-p obj)
+               (and (or (and (consp obj) (eq (car obj) 'system::version))
+                        (bad last-p stream (TEXT "~S: compiled file ~A lacks a version marker")))
+                    (or (= 2 (length obj))
+                        (bad last-p stream (TEXT "~S: compiled file ~A has a corrupt version marker ~S")))
+                    (or (equal (system::version) (eval (second obj)))
+                        (bad last-p stream (TEXT "~S: compiled file ~A was created by an older CLISP version and needs to be recompiled"))))))
+      (setq filename (if ignore-pathname-defaults
+                       (pathname filename)
+                       (merge-pathnames filename))
+            path filename)
+      ;; (OPEN "foo") errors out if we do (LOAD "foo")
+      ;; and both "foo.lisp" and "foo/" are present
+      (let ((truename? (probe-pathname path)))
+        (unless (and truename? (null (pathname-name truename?)))
+          (setq stream (my-open path))))
+      (tagbody proceed
+        (when (and stream
+                   (if (compiledp stream)
+                     (check-compiled-file
+                       stream
+                       (or (eq *load-obsolete-action* :error)
+                           (eq present-files t)
+                           (cdr present-files))
+                       (setq obj
+                             #+compiler ; normal operation; handler-bind works
+                             (block nil
+                               (handler-bind ((error (lambda (c) (return c))))
+                                 (read stream)))
+                             #-compiler (read stream))) ; bootstrap
+                     #+compiler
+                     (if (and bad-file (eq *load-obsolete-action* :compile))
+                       ;; assume that BAD-FILE was compiled from STREAM
+                       (let ((compiled-file ; try to compile
+                              (compile-file stream :output-file bad-file)))
+                         (if compiled-file ; ==> compiled-file == bad-file
+                           (progn
+                             (sys::built-in-stream-close stream)
+                             (setq stream (my-open compiled-file)
+                                   path compiled-file))
+                           ;; compilation failed - try to load the source
+                           stream))
+                       stream)
+                     #-compiler stream))
+          (return-from open-for-load (values stream path)))
+        (when (eq present-files t)
+          ;; File with precisely this name not present OR bad
+          ;; Search among the files the most recent one
+          ;; with the same name and the Extensions "LISP", "FAS":
+          (setq present-files
+                (ext::muffle-cerrors ; ignore encoding errors in DIRECTORY
+                 (search-file filename (append extra-file-types
+                                               *compiled-file-types*
+                                               *source-file-types*)
+                              nil))))
+        (if present-files
+          ;; proceed with the next present file
+          (setq path (car present-files) present-files (cdr present-files)
+                stream (my-open path))
+          (if stream
+            ;; bad compiled STREAM, nowhere else to look ==> die
+            (check-compiled-file stream t obj)
+            ;; no file - return NIL
+            (return-from open-for-load (values nil filename))))
+        (go proceed)))))
 
 ;; in theory this is a good idea:
 ;;   (proclaim '(inline eval-loaded-form-low))
@@ -1739,7 +1741,7 @@
            (*load-level* (1+ *load-level*))
            (*load-input-stream* input-stream)
            (*load-pathname*
-            (if (pathnamep filename) filename nil))
+             (if (pathnamep filename) filename nil))
            (*load-truename*
              (if (pathnamep filename) (truename filename) nil))
            (*current-source-file* *load-truename*)
@@ -1751,6 +1753,7 @@
            (*readtable* *readtable*) ; bind *READTABLE*
            (*c-error-output* *error-output*) ; for compiling
            (eof-indicator input-stream))
+      (sys::stream-read-eval-p input-stream t) ; forces ignoring *READ-EVAL*
       (loading-message (TEXT "Loading file ~A ...") filename)
       (when *load-compiling* (sys::c-reset-globals))
       ;; see `with-compilation-unit' -- `:compiling' sets a compilation unit
@@ -1856,31 +1859,31 @@
               (tagbody 1
                 (when (atom varclauselist)
                   (return-from do
-                    #| `(block nil
-                         (let ,(nreverse bindlist)
-                           (declare ,@declarations)
-                           (tagbody
-                             (go ,exittag)
-                             ,bodytag
-                             ,@body-rest
-                             (psetq ,@(nreverse reinitlist))
-                             ,exittag
-                             (or ,(first exitclause) (go ,bodytag))
-                             (return-from nil (progn ,@(rest exitclause))))))
+                    #| `(BLOCK NIL
+                          (LET ,(nreverse bindlist)
+                            (DECLARE ,@declarations)
+                            (TAGBODY
+                              (GO ,exittag)
+                              ,bodytag
+                              ,@body-rest
+                              (PSETQ ,@(nreverse reinitlist))
+                              ,exittag
+                              (OR ,(first exitclause) (GO ,bodytag))
+                              (RETURN-FROM NIL (PROGN ,@(rest exitclause))))))
                     |#
-                    (list 'block 'nil
-                      (list 'let (nreverse bindlist)
-                        (cons 'declare declarations)
-                        (list* 'tagbody
-                          (list 'go exittag)
+                    (list 'BLOCK 'NIL
+                      (list 'LET (nreverse bindlist)
+                        (cons 'DECLARE declarations)
+                        (list* 'TAGBODY
+                          (list 'GO exittag)
                           bodytag
                           (append body-rest
                             (list
-                              (cons 'psetq (nreverse reinitlist))
+                              (cons 'PSETQ (nreverse reinitlist))
                               exittag
-                              (list 'or (first exitclause) (list 'go bodytag))
-                              (list 'return-from 'nil
-                                (cons 'progn (rest exitclause))))))))))
+                              (list 'OR (first exitclause) (list 'GO bodytag))
+                              (list 'RETURN-FROM 'NIL
+                                (cons 'PROGN (rest exitclause))))))))))
                 (let ((varclause (first varclauselist)))
                   (setq varclauselist (rest varclauselist))
                   (cond ((atom varclause)
@@ -1945,7 +1948,8 @@
 (sys::%putd 'sys::maybe-arglist ; arglist if permitted by compiler optimizations
   (function sys::maybe-arglist (lambda (arglist)
     (if (and sys::*compiling* (< 2 (sys::declared-optimize 'space)))
-        0 arglist))))
+      0
+      arglist))))
 
 (sys::%putd 'defmacro
 (sys::%putd 'sys::predefmacro ; predefmacro means "preliminary defmacro"
@@ -1964,8 +1968,8 @@
                (SYSTEM::%PUTD ',name
                  (SYSTEM::MAKE-MACRO
                   ,(if preliminaryp
-                       `(SYSTEM::MAKE-PRELIMINARY ,expansion)
-                       expansion)
+                     `(SYSTEM::MAKE-PRELIMINARY ,expansion)
+                     expansion)
                   ',(sys::maybe-arglist lambdalist))))
              (EVAL-WHEN (EVAL)
                (SYSTEM::%PUT ',name 'SYSTEM::DEFINITION
@@ -1977,7 +1981,7 @@
 
 #-compiler
 (predefmacro SYS::EVAL-WHEN-COMPILE (&body body) ; preliminary
-  `(eval-when (compile) ,@body))
+  `(EVAL-WHEN (COMPILE) ,@body))
 
 ;; return 2 values: ordinary lambda list and reversed list of type declarations
 (sys::%putd 'sys::specialized-lambda-list-to-ordinary
@@ -2045,10 +2049,10 @@
                (SYSTEM::REMOVE-OLD-DEFINITIONS ,symbolform
                  ,@(if preliminaryp '('T)))
                ,@(if ; Is name declared inline?
-                  (if (and sys::*compiling*
-                           sys::*compiling-from-file*)
-                    (member name sys::*inline-functions* :test #'equal)
-                    (eq (get (get-funname-symbol name) 'inlinable) 'inline))
+                     (if (and sys::*compiling*
+                              sys::*compiling-from-file*)
+                       (member name sys::*inline-functions* :test #'equal)
+                       (eq (get (get-funname-symbol name) 'inlinable) 'inline))
                   ;; Is the lexical environment the top-level environment?
                   ;; If yes, save the lambdabody for inline compilation.
                   (if sys::*compiling*
@@ -2179,16 +2183,16 @@
          ;; which would preclude searching
          (path-nonW (pathname filename))
          (path-wild (if (pathname-name path-nonW)
-                        (merge-pathnames path-nonW '#P"*.*")
-                        ;; do not append *.* to directories
-                        path-nonW))
+                      (merge-pathnames path-nonW '#P"*.*")
+                      ;; do not append *.* to directories
+                      path-nonW))
          (use-extensions (null (pathname-type path-nonW))))
     (dolist (dir (cons '#P""
                        ;; when filename has "..", ignore *load-paths*
                        ;; (to avoid errors with "**/../foo"):
                        (if (memq :UP (pathname-directory path-nonW))
-                           '()
-                           (mapcar #'pathname *load-paths*))))
+                         '()
+                         (mapcar #'pathname *load-paths*))))
       (let* ((wild-p (wild-pathname-p dir))
              (search-filename
               (merge-pathnames (if wild-p path-wild path-nonW) dir)))
@@ -2196,28 +2200,28 @@
           (push search-filename already-searched)
           (let ((xpathnames
                  (if wild-p
-                     (nconc
-                      (directory search-filename :full t :circle t
-                                 :if-does-not-exist :ignore)
-                      (and (eq :wild (pathname-type search-filename))
-                           (nconc
+                   (nconc
+                     (directory search-filename :full t :circle t
+                                :if-does-not-exist :ignore)
+                     (and (eq :wild (pathname-type search-filename))
+                          (nconc
                             (directory (make-pathname
-                                        :type nil :defaults search-filename)
-                                       :if-does-not-exist :ignore
-                                       :full t :circle t)
+                                         :type nil :defaults search-filename)
+                                         :if-does-not-exist :ignore
+                                         :full t :circle t)
                             (directory (make-pathname
-                                        :type nil :name nil
-                                        :directory (append (pathname-directory search-filename) (list (pathname-name search-filename)))
-                                        :defaults search-filename)
-                                       :if-does-not-exist :ignore
-                                       :full t :circle t))))
-                     (let ((f (ppn-fwd search-filename keep-dirs))
-                           (e (and use-extensions extensions
-                                   (mapcan #'(lambda (ext)
-                                               (let ((f (ppn-fwd (make-pathname :type ext :defaults search-filename) keep-dirs)))
-                                                 (and f (list f))))
-                                           extensions))))
-                       (if f (cons f e) e)))))
+                                         :type nil :name nil
+                                         :directory (append (pathname-directory search-filename) (list (pathname-name search-filename)))
+                                         :defaults search-filename)
+                                         :if-does-not-exist :ignore
+                                         :full t :circle t))))
+                   (let ((f (ppn-fwd search-filename keep-dirs))
+                         (e (and use-extensions extensions
+                                 (mapcan #'(lambda (ext)
+                                             (let ((f (ppn-fwd (make-pathname :type ext :defaults search-filename) keep-dirs)))
+                                               (and f (list f))))
+                                         extensions))))
+                     (if f (cons f e) e)))))
             (when wild-p
               (when (and use-extensions extensions) ; filter the extensions
                 (setq xpathnames

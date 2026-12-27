@@ -63,9 +63,9 @@
 /* once again the structure of Streams:
  strmflags = Flags
  Bits in the Flags:
-   define strmflags_open_bit_B  0  - set, if the Stream is open
+   define strmflags_open_bit_B  0  - set if the Stream is open
    define strmflags_immut_bit_B 1  - set if read literals are immutable
-   define strmflags_fasl_bit_B  2  - Read-Eval is allowed, \r=#\Return */
+   define strmflags_reval_bit_B 2  - set if Read-Eval is permitted */
   #define strmflags_unread_bit_B 3  /* set while strm_rd_ch_last is back */
 /* define strmflags_rd_by_bit_B 4  - set if READ-BYTE is possible
    define strmflags_wr_by_bit_B 5  - set if WRITE-BYTE is possible
@@ -74,7 +74,7 @@
  Bitmasks in the Flags:
    define strmflags_open_B  bit(strmflags_open_bit_B) */
   #define strmflags_immut_B  bit(strmflags_immut_bit_B)
-  #define strmflags_fasl_B   bit(strmflags_fasl_bit_B)
+  #define strmflags_reval_B  bit(strmflags_reval_bit_B)
   #define strmflags_unread_B bit(strmflags_unread_bit_B)
 /* define strmflags_rd_by_B bit(strmflags_rd_by_bit_B)
    define strmflags_wr_by_B bit(strmflags_wr_by_bit_B)
@@ -85,9 +85,12 @@
   #define strmflags_by_B  (strmflags_rd_by_B | strmflags_wr_by_B)
   #define strmflags_ch_B  (strmflags_rd_ch_B | strmflags_wr_ch_B)
   #define strmflags_rdwr_B (strmflags_rd_B | strmflags_wr_B)
+/* Bits in the moreflags:
+   define strmmoreflags_fasl_bit_B  0  - strings support \n=#\Linefeed, \r=#\Return */
 /* strmtype = further Typinfo. See LISPBIBL.D. */
 
 /* individual fields:
+   strm_moreflags     more flags, a fixnum >= 0
    strm_rd_by         pseudofunction for READ-BYTE
    strm_rd_by_array   pseudofunction for READ-BYTE-SEQUENCE
    strm_wr_by         pseudofunction for WRITE-BYTE
@@ -5995,7 +5998,7 @@ local void fill_pseudofuns_unbuffered (object stream,
  | (WRITE_P(dir) ? strmflags_wr_B : 0) /* permits WRITE-CHAR, WRITE-BYTE */ \
  | (RO_P(dir) ? strmflags_immut_B : 0)) /* immutable object */
 
-#define ELTYPE_FLAFS(eltype)                                    \
+#define ELTYPE_FLAGS(eltype)                                    \
   (strmflags_immut_B | (eltype->kind == eltype_ch               \
                         ? strmflags_ch_B : strmflags_by_B))
 
@@ -6016,7 +6019,7 @@ local void fill_pseudofuns_unbuffered (object stream,
 local maygc object make_unbuffered_stream (uintB type, direction_t direction,
                                            const decoded_el_t* eltype,
                                            bool handle_regular, bool handle_tty) {
-  var uintB flags = DIRECTION_FLAGS(direction) & ELTYPE_FLAFS(eltype);
+  var uintB flags = DIRECTION_FLAGS(direction) & ELTYPE_FLAGS(eltype);
   /* allocate Stream: */
   var object stream = allocate_stream(flags,type,strm_channel_len,
                                       sizeof(strm_unbuffered_extrafields_t));
@@ -7948,7 +7951,7 @@ local maygc object make_buffered_stream (uintB type, direction_t direction,
                                          const decoded_el_t* eltype,
                                          bool handle_regular,
                                          bool handle_blockpositioning) {
-  var uintB flags = DIRECTION_FLAGS(direction) & ELTYPE_FLAFS(eltype);
+  var uintB flags = DIRECTION_FLAGS(direction) & ELTYPE_FLAGS(eltype);
   var uintC xlen = NON_WHOLE_BYTE_P(eltype)
     ? sizeof(strm_i_buffered_extrafields_t) /* integer file-streams */
     : sizeof(strm_buffered_extrafields_t); /* all other file-streams */
@@ -17819,19 +17822,79 @@ LISPFUNN(line_number,1) {
   VALUES1(stream_line_number(stream));
 }
 
-/* Function: Returns true if a stream is a FASL stream:
-   "i/o consistency is more important than ANSI compliance"
- == read-eval is allowed regardless of *READ-EVAL*
- == #\Return in strings and symbols is printed as \r
- == #\Newline in strings and symbols is printed as \n
- == literal newline inside strings is ignored on input
+/* Function: Returns true if a stream allows read-eval.
  stream_get_read_eval(stream)
  > stream: a stream
  < result: true if read-eval is allowed from the stream, else false
  can trigger GC */
+global maygc bool stream_get_read_eval (object stream) {
+  if (builtin_stream_p(stream)) {
+    return ((TheStream(stream)->strmflags & strmflags_reval_B) != 0);
+  } else {
+    /* (SLOT-VALUE stream '$reval): */
+    var object stream_forwarded = stream;
+    instance_un_realloc(stream_forwarded);
+    instance_update(stream,stream_forwarded);
+    var object cv = TheInstance(stream_forwarded)->inst_class_version;
+    var object clas = TheClassVersion(cv)->cv_class;
+    var object slotinfo = gethash(S(reval),TheClass(clas)->slot_location_table,false);
+    var object value = TheSrecord(stream_forwarded)->recdata[posfixnum_to_V(slotinfo)];
+    return !nullp(value);
+  }
+}
+
+/* Function: Changes the read-eval state of a stream.
+ stream_set_read_eval(stream,value);
+ > stream: a stream
+ > value: true if read-eval shall be allowed from the stream, else false
+ can trigger GC */
+global maygc void stream_set_read_eval (object stream, bool value) {
+  if (builtin_stream_p(stream)) {
+    if (value)
+      TheStream(stream)->strmflags |= strmflags_reval_B;
+    else
+      TheStream(stream)->strmflags &= ~strmflags_reval_B;
+  } else {
+    /* (SETF (SLOT-VALUE stream '$reval) value): */
+    var object stream_forwarded = stream;
+    instance_un_realloc(stream_forwarded);
+    instance_update(stream,stream_forwarded);
+    var object cv = TheInstance(stream_forwarded)->inst_class_version;
+    var object clas = TheClassVersion(cv)->cv_class;
+    var object slotinfo = gethash(S(reval),TheClass(clas)->slot_location_table,false);
+    TheSrecord(stream_forwarded)->recdata[posfixnum_to_V(slotinfo)] = (value ? T : NIL);
+  }
+}
+
+/* (SYS::STREAM-READ-EVAL-P stream) returns the stream's READ-EVAL flag.
+ (SYS::STREAM-READ-EVAL-P stream flag) sets the stream's READ-EVAL flag. */
+LISPFUN(stream_read_eval_p,seclass_default,1,1,norest,nokey,0,NIL) {
+  var object stream = check_stream(STACK_1);
+  var object flag = STACK_0;
+  if (!boundp(flag)) {
+    value1 = (stream_get_read_eval(stream) ? T : NIL);
+  } else {
+    if (nullp(flag)) {
+      stream_set_read_eval(stream,false); value1 = NIL;
+    } else {
+      stream_set_read_eval(stream,true); value1 = T;
+    }
+  }
+  skipSTACK(2); mv_count=1;
+}
+
+/* Function: Returns true if a stream is a FAS stream.
+   "i/o consistency is more important than ANSI compliance"
+ == #\Return in strings and symbols is printed as \r
+ == #\Newline in strings and symbols is printed as \n
+ == literal newline inside strings is ignored on input
+ stream_get_fasl(stream)
+ > stream: a stream
+ < result: true if the stream is a FAS stream, else false
+ can trigger GC */
 global maygc bool stream_get_fasl (object stream) {
   if (builtin_stream_p(stream)) {
-    return ((TheStream(stream)->strmflags & strmflags_fasl_B) != 0);
+    return ((posfixnum_to_V(TheStream(stream)->strm_moreflags) & bit(strmmoreflags_fasl_bit_B)) != 0);
   } else {
     /* (SLOT-VALUE stream '$fasl): */
     var object stream_forwarded = stream;
@@ -17845,17 +17908,19 @@ global maygc bool stream_get_fasl (object stream) {
   }
 }
 
-/* Function: Changes the FASL state of a stream.
- stream_set_read_eval(stream,value);
+/* Function: Changes the FAS state of a stream.
+ stream_set_fasl(stream,value);
  > stream: a stream
- > value: true if the stream should be a FASL stream, else false
+ > value: true if the stream should be a FAS stream, else false
  can trigger GC */
 global maygc void stream_set_fasl (object stream, bool value) {
   if (builtin_stream_p(stream)) {
     if (value)
-      TheStream(stream)->strmflags |= strmflags_fasl_B;
+      TheStream(stream)->strm_moreflags =
+        fixnum_or(TheStream(stream)->strm_moreflags,bit(strmmoreflags_fasl_bit_B));
     else
-      TheStream(stream)->strmflags &= ~strmflags_fasl_B;
+      TheStream(stream)->strm_moreflags =
+        fixnum_andnot(TheStream(stream)->strm_moreflags,bit(strmmoreflags_fasl_bit_B));
   } else {
     /* (SETF (SLOT-VALUE stream '$fasl) value): */
     var object stream_forwarded = stream;

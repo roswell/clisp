@@ -1,6 +1,6 @@
 /*
  * List of all symbols known to the C-program ("program constants")
- * Bruno Haible 1990-2006, 2017-2020
+ * Bruno Haible 1990-2006, 2017-2026
  * Sam Steingold 1998-2011, 2017
  */
 
@@ -1032,6 +1032,7 @@ LISPSYM(file_position,"FILE-POSITION",lisp)
 LISPSYM(file_length,"FILE-LENGTH",lisp)
 LISPSYM(file_string_length,"FILE-STRING-LENGTH",lisp)
 LISPSYM(line_number,"LINE-NUMBER",system)
+LISPSYM(stream_read_eval_p,"STREAM-READ-EVAL-P",system)
 LISPSYM(stream_fasl_p,"STREAM-FASL-P",system)
 LISPSYM(defgray,"%DEFGRAY",system)
 /* ---------- SYMBOL ---------- */
@@ -1573,6 +1574,7 @@ LISPSYM(error_output,"*ERROR-OUTPUT*",lisp) /* variable in STREAM */
 LISPSYM(trace_output,"*TRACE-OUTPUT*",lisp) /* variable in STREAM */
 LISPSYM(stream_element_type,"STREAM-ELEMENT-TYPE",lisp) /* function in STREAM */
 LISPSYM(lastchar,"$LASTCHAR",system) /* slotname in STREAM */
+LISPSYM(reval,"$REVAL",system) /* slotname in STREAM */
 LISPSYM(fasl,"$FASL",system) /* slotname in STREAM */
 LISPSYM(datum,"$DATUM",system) /* slotname in PATHNAME */
 LISPSYM(default_pathname_defaults,"*DEFAULT-PATHNAME-DEFAULTS*",lisp) /* variable in PATHNAME */

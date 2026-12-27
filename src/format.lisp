@@ -1772,17 +1772,17 @@
     (mark-used *format-terminate-all*)))
 
 (defmacro formatter-bind-terminator (&body body)
-  `(let ((*format-terminate* (formatter-block "TERMINATE-")))
-     (formatter-bind-terminator-1 (progn ,@body))))
+  `(LET ((*FORMAT-TERMINATE* (FORMATTER-BLOCK "TERMINATE-")))
+     (FORMATTER-BIND-TERMINATOR-1 (PROGN ,@body))))
 (defun formatter-bind-terminator-1 (forms)
   (when (get *format-terminate* 'used)
     (setq forms `((BLOCK ,*format-terminate* ,@forms))))
   forms)
 
 (defmacro formatter-bind-terminators (&body body)
-  `(let ((*format-terminate* (formatter-block "TERMINATE-"))
-         (*format-terminate-all* (formatter-block "TERMINATE-ALL-")))
-     (formatter-bind-terminators-1 (progn ,@body))))
+  `(LET ((*FORMAT-TERMINATE* (FORMATTER-BLOCK "TERMINATE-"))
+         (*FORMAT-TERMINATE-ALL* (FORMATTER-BLOCK "TERMINATE-ALL-")))
+     (FORMATTER-BIND-TERMINATORS-1 (PROGN ,@body))))
 (defun formatter-bind-terminators-1 (forms)
   (when (get *format-terminate* 'used)
     (setq forms `((BLOCK ,*format-terminate* ,@forms))))
@@ -1828,12 +1828,12 @@
 
 ;; starts an iteration, that binds ARGS and possibly WHOLE-ARGS.
 (defmacro formatter-bind-args (&body body)
-  `(let ((*args* (gensym "ARGS"))
-         (*formatter-linear-args* t)
-         (*formatter-linear-argcount* 0)
-         (*formatter-linear-position* 0)
-         (*formatter-whole-args* nil))
-     (formatter-bind-args-1 (progn ,@body))))
+  `(LET ((*ARGS* (GENSYM "ARGS"))
+         (*FORMATTER-LINEAR-ARGS* T)
+         (*FORMATTER-LINEAR-ARGCOUNT* 0)
+         (*FORMATTER-LINEAR-POSITION* 0)
+         (*FORMATTER-WHOLE-ARGS* NIL))
+     (FORMATTER-BIND-ARGS-1 (PROGN ,@body))))
 (defun formatter-bind-args-1 (forms)
   (when *formatter-whole-args*
     (subst-if-then #'(lambda (x) ; x = `(WHOLE-ARGS ,i)
@@ -1886,11 +1886,11 @@
             `((DECLARE (IGNORABLE ,@argsyms ,*args*)) ,@forms))))
 
 (defmacro formatter-bind-block (&body body)
-  `(let ((*args* (gensym "ARGS")) ; not used inside the pprint-logical-block
-         (*format-terminate* (formatter-block "TERMINATE-"))
-         (*formatter-linear-args* nil)
-         (*formatter-whole-args* nil))
-     (formatter-bind-block-1 (progn ,@body))))
+  `(LET ((*ARGS* (GENSYM "ARGS")) ; not used inside the pprint-logical-block
+         (*FORMAT-TERMINATE* (FORMATTER-BLOCK "TERMINATE-"))
+         (*FORMATTER-LINEAR-ARGS* NIL)
+         (*FORMATTER-WHOLE-ARGS* NIL))
+     (FORMATTER-BIND-BLOCK-1 (PROGN ,@body))))
 (defun formatter-bind-block-1 (forms)
   ;; inside the pprint-logical-block, we use the "secret"
   ;; variable for accessing the list as *args*
@@ -2096,7 +2096,7 @@
                                (not colon-p))
                         (progn
                           (setq forms (revappend (remove 'NIL arglist) forms))
-                          (push `(let ((*print-right-margin*
+                          (push `(LET ((*PRINT-RIGHT-MARGIN*
                                         (STREAM-START-S-EXPRESSION STREAM)))
                                    (PRIN1 ,(formatter-next-arg) STREAM))
                                 forms)

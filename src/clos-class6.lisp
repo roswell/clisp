@@ -24,12 +24,12 @@
                                 &key ((defclass-form defclass-form))
                                 &allow-other-keys)
   (if (eq defclass-form 'defstruct) ; called from DEFINE-STRUCTURE-CLASS
-      ;; we do not (CALL-NEXT-METHOD) because the
-      ;; INITIALIZE-INSTANCE@DEFINED-CLASS method calls
-      ;; INSTALL-CLASS-DIRECT-ACCESSORS which installs slot accessors
-      ;; immediately overwritten by the accessors defined by DEFSTRUCT
-      (apply #'shared-initialize class 't args)
-      (call-next-method))       ; initialize-instance@defined-class
+    ;; we do not (CALL-NEXT-METHOD) because the
+    ;; INITIALIZE-INSTANCE@DEFINED-CLASS method calls
+    ;; INSTALL-CLASS-DIRECT-ACCESSORS which installs slot accessors
+    ;; immediately overwritten by the accessors defined by DEFSTRUCT
+    (apply #'shared-initialize class 't args)
+    (call-next-method))       ; initialize-instance@defined-class
   class)
 
 (setf (fdefinition 'initialize-instance-<built-in-class>) #'initialize-instance)

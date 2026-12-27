@@ -26,22 +26,23 @@ if QUALIFIERS or SPECIALIZERS is given, OBJECT should be a generic function.")
                      (clos::std-method-function object))))
   (:method ((object standard-generic-function) &key qualifiers specializers)
     (if (or qualifiers specializers)
-        (disassemble (find-method object qualifiers
-                                  (mapcar #'find-class specializers)))
-        (sys::disassemble-closure object)))
+      (disassemble (find-method object qualifiers
+                                (mapcar #'find-class specializers)))
+      (sys::disassemble-closure object)))
   (:method ((object symbol) &rest opts)
     (apply #'disassemble
            (if (ext:symbol-macro-expand object)
-               (coerce `(lambda () ,object) 'function)
-               (orig-fundef object))
+             (coerce `(LAMBDA () ,object) 'function)
+             (orig-fundef object))
            opts))
   (:method ((object cons) &rest opts)
     (apply #'disassemble
            (if (function-name-p object)
-               (orig-fundef object)
-               (coerce (if (eq 'lambda (car object))
-                           object `(lambda () ,object))
-                       'function))
+             (orig-fundef object)
+             (coerce (if (eq 'LAMBDA (car object))
+                       object
+                       `(LAMBDA () ,object))
+                     'function))
            opts))
   (:method ((object t) &rest opts)
     (disassemble (coerce object 'function) opts))
@@ -84,12 +85,16 @@ if QUALIFIERS or SPECIALIZERS is given, OBJECT should be a generic function.")
     (format t (TEXT "Cannot show machine instructions: gdb not found."))
     (return-from disassemble-machine-code nil))
   (unless (stringp address) (setq address (format nil "~A" address)))
-  (let ((tempfilename (format nil "/tmp/gdbcomm~D" pid))
-        (outfilename (format nil "/tmp/gdbdis~D" pid))
-        ;; On Windows older than Windows XP, we cannot use gdb on the live
-        ;; process, due to a limitation of the Win32 API.
-        ;; See http://sources.redhat.com/ml/cygwin/2003-06/msg00933.html
-        (use-live-process *disassemble-use-live-process*))
+  (let* ((unpredictable
+           (string-downcase
+             (write-to-string (random (expt 36 19) (make-random-state t))
+                              :base 36)))
+         (tempfilename (format nil "/tmp/gdbcomm~D~A" pid unpredictable))
+         (outfilename (format nil "/tmp/gdbdis~D~A" pid unpredictable))
+         ;; On Windows older than Windows XP, we cannot use gdb on the live
+         ;; process, due to a limitation of the Win32 API.
+         ;; See http://sources.redhat.com/ml/cygwin/2003-06/msg00933.html
+         (use-live-process *disassemble-use-live-process*))
     (with-open-file (f tempfilename :direction :output)
       ;; inhibit pausing after every 23 lines
       ;; (remove this if your gdb doesn't understand it)
@@ -103,11 +108,11 @@ if QUALIFIERS or SPECIALIZERS is given, OBJECT should be a generic function.")
       ;; the output of the attach command.
       (format f "printf \"@STARTHERE@\\n\"~%")
       (if (digit-char-p (char address 0))
-          ;; disassemble at numerical address
-          (format f "disassemble ~A~%" address)
-          ;; disassemble at symbolic address (the "disassemble" command
-          ;; does not always work for symbolic arguments)
-          (format f "x/10000i ~A~%" address))
+        ;; disassemble at numerical address
+        (format f "disassemble ~A~%" address)
+        ;; disassemble at symbolic address (the "disassemble" command
+        ;; does not always work for symbolic arguments)
+        (format f "x/10000i ~A~%" address))
       (when use-live-process
         ;; let lisp.run continue
         (format f "detach~%"))

@@ -39,8 +39,8 @@ T (same indentation as the text, i.e., the same effect as #'IDENTITY).")
   (with-slots (target-stream buffer pending-space) fill-stream
     (let ((pos (sys::line-position target-stream)))
       (if pos
-          (+ pos (if pending-space 1 0) (string-width buffer))
-          nil))))
+        (+ pos (if pending-space 1 0) (string-width buffer))
+        nil))))
 
 (defun fill-stream-text-indent (stream)
   (let ((text-indent-raw (slot-value stream 'indent-var)))
@@ -107,14 +107,14 @@ T (same indentation as the text, i.e., the same effect as #'IDENTITY).")
   (with-slots #1=(buffer pending-space inside-sexp) stream
     #2=
     (if inside-sexp
-        (vector-push-extend ch buffer)
-        (case ch
-          (#\Newline (fill-stream-flush-buffer stream t))
-          ((#\Space #\Tab)
-           (when (plusp (length buffer))
-             (fill-stream-flush-buffer stream nil))
-           (setq pending-space t))
-          (t (vector-push-extend ch buffer))))))
+      (vector-push-extend ch buffer)
+      (case ch
+        (#\Newline (fill-stream-flush-buffer stream t))
+        ((#\Space #\Tab)
+         (when (plusp (length buffer))
+           (fill-stream-flush-buffer stream nil))
+         (setq pending-space t))
+        (t (vector-push-extend ch buffer))))))
 (defmethod stream-write-char-sequence ((stream fill-stream) sequence
                                        &optional (start 0) (end nil))
   (with-slots #1# stream
@@ -169,6 +169,6 @@ T (same indentation as the text, i.e., the same effect as #'IDENTITY).")
     (setf (slot-value stream 'inside-sexp) nil)))
 
 (defmacro with-stream-s-expression ((stream) &body body)
-  `(let ((*print-right-margin* (stream-start-s-expression ,stream)))
+  `(LET ((*PRINT-RIGHT-MARGIN* (STREAM-START-S-EXPRESSION ,stream)))
      ,@body
-     (stream-end-s-expression ,stream)))
+     (STREAM-END-S-EXPRESSION ,stream)))

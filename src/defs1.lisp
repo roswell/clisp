@@ -44,9 +44,9 @@
            (LET ((,var NIL))
              (DECLARE (IGNORABLE ,var) ,@declarations)
              (SYSTEM::MAP-SYMBOLS
-              #'(LAMBDA (,var)
-                  ,@(if declarations `((DECLARE ,@declarations)) '())
-                  (TAGBODY ,@body-rest))
+               #'(LAMBDA (,var)
+                   ,@(if declarations `((DECLARE ,@declarations)) '())
+                   (TAGBODY ,@body-rest))
                ,packvar)
              ,resultform))))))
 
@@ -169,13 +169,13 @@ Also the default packages to unlock by WITHOUT-PACKAGE-LOCK.")
                               :defaults *compile-file-pathname*)))))
 
 (defmacro with-augmented-load-path (dirs &body body)
-  `(let ((*load-paths* *load-paths*))
+  `(LET ((*LOAD-PATHS* *LOAD-PATHS*))
      ;; cannot use UNION because DIRS must come _first_ in *LOAD-PATHS*
      ;; the name "dynmod/" used here should be in sync with clisp-link
-     (dolist (path ,(if dirs
-                        `(list ,@dirs)
-                        '(load-path-augmentations "dynmod/")))
-          (pushnew path *load-paths* :test #+win32 #'equalp #-win32 #'equal))
+     (DOLIST (PATH ,(if dirs
+                      `(LIST ,@dirs)
+                      '(LOAD-PATH-AUGMENTATIONS "dynmod/")))
+       (PUSHNEW PATH *LOAD-PATHS* :TEST #+win32 #'EQUALP #-win32 #'EQUAL))
      ,@body))
 
 (defvar *module-provider-functions* '()
@@ -184,17 +184,17 @@ Also the default packages to unlock by WITHOUT-PACKAGE-LOCK.")
 (defun simple-require (pathname)
   (with-augmented-load-path ()
     (if (atom pathname)
-        (load pathname :ignore-pathname-defaults t)
-        (mapcar (lambda (p) (load p :ignore-pathname-defaults t)) pathname))))
+      (load pathname :ignore-pathname-defaults t)
+      (mapcar (lambda (p) (load p :ignore-pathname-defaults t)) pathname))))
 
 (defun require (module-name &optional (pathname nil p-given))
   (setq module-name (module-name module-name))
   (unless (member module-name *modules* :test #'string=)
     (prog1
         (if p-given (simple-require pathname)
-            (dolist (f *module-provider-functions* (simple-require module-name))
-              (let ((r (funcall f module-name)))
-                (when r (return r)))))
+          (dolist (f *module-provider-functions* (simple-require module-name))
+            (let ((r (funcall f module-name)))
+              (when r (return r)))))
       ;; we might have loaded a `system' package: lock it,
       ;; unless CLISP was started with "-d" and thus locking is not desired
       (when (package-lock "SYSTEM")
@@ -292,12 +292,12 @@ Also the default packages to unlock by WITHOUT-PACKAGE-LOCK.")
 
 (macrolet ((member? (item)
              (let ((i (gensym "ITEM-")) (k (gensym "KEY-")))
-               `(let* ((,i ,item) (,k (if key (funcall key ,i) ,i)))
-                  (if ht2
-                      ;; values are non-NIL tails,
-                      ;; so the first GETHASH value is good enough
-                      (gethash ,k ht2)
-                      (apply #'member ,k list2 rest))))))
+               `(LET* ((,i ,item) (,k (IF KEY (FUNCALL KEY ,i) ,i)))
+                  (IF HT2
+                    ;; values are non-NIL tails,
+                    ;; so the first GETHASH value is good enough
+                    (GETHASH ,k HT2)
+                    (APPLY #'MEMBER ,k LIST2 REST))))))
 
 (defun union (list1 list2 &rest rest &key test test-not key)
   (declare (ignore test test-not))
@@ -397,7 +397,7 @@ Also the default packages to unlock by WITHOUT-PACKAGE-LOCK.")
         (setq last l)))
     (if last (progn (rplacd last nil) first) nil)))
 
-(macrolet ((rev-arg (f) `(lambda (x y) (funcall ,f y x))))
+(macrolet ((rev-arg (f) `(LAMBDA (X Y) (FUNCALL ,f Y X))))
   ;; this is done so that the elements of LIST1 and LIST2 are passed
   ;; to TEST and TEST-NOT always in the correct order
 (defun set-exclusive-or (list1 list2 &rest rest &key test test-not key)
@@ -573,9 +573,9 @@ Also the default packages to unlock by WITHOUT-PACKAGE-LOCK.")
   (macrolet ((diff4 (newval1 newval2 oldval1 oldval2)
                (if (< internal-time-units-per-second 1000000)
                  ;; TIME_1: UNIX_TIMES
-                 `(delta4 ,newval1 ,newval2 ,oldval1 ,oldval2 16)
+                 `(DELTA4 ,newval1 ,newval2 ,oldval1 ,oldval2 16)
                  ;; TIME_2: other UNIX, WIN32
-                 `(+ (* (- ,newval1 ,oldval1) internal-time-units-per-second)
+                 `(+ (* (- ,newval1 ,oldval1) INTERNAL-TIME-UNITS-PER-SECOND)
                      (- ,newval2 ,oldval2)))))
     (let ((Real-Time (diff4 new-real1 new-real2 old-real1 old-real2))
           (Run-Time (diff4 new-run1 new-run2 old-run1 old-run2))
@@ -725,7 +725,7 @@ Also the default packages to unlock by WITHOUT-PACKAGE-LOCK.")
 ; Dies ist allerdings langsamer als ein Tabellenzugriff.
 
 (macrolet ((Monat->Jahrtag (Monat) ; 0 <= Monat < 12, 0=März,...,11=Februar
-             `(svref '#(0 31 61 92 122 153 184 214 245 275 306 337) ,Monat)))
+             `(SVREF '#(0 31 61 92 122 153 184 214 245 275 306 337) ,Monat)))
 
 ; (encode-universal-time second minute hour date month year [time-zone]),
 ; CLTL p. 446
@@ -765,7 +765,8 @@ Also the default packages to unlock by WITHOUT-PACKAGE-LOCK.")
                                         (- *default-time-zone*
                                            (if (funcall *default-dst-check*
                                                         Jahr3 Jahrtag Stunde)
-                                               1 0))
+                                             1
+                                             0))
                                         #+(or UNIX WIN32)
                                         (default-time-zone
                                             (+ (* 24 UTTag) Stunde) nil)))

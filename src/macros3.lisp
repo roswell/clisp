@@ -336,12 +336,12 @@ on other lisps (which is 1.5-2 times as fast as push/nreverse there)."
   #+clisp
   (let ((ret (mapcar (lambda (cc) (gensym (format nil "~:@(~s~)-RET-" cc)))
                      collectors)))
-    `(let (,@ret)
-      (declare (list ,@ret))
-      (macrolet ,(mapcar (lambda (co re) `(,co (form) `(push ,form ,',re)))
-                         collectors ret)
-        ,@forms
-        (values ,@(mapcar (lambda (re) `(sys::list-nreverse ,re)) ret)))))
+    `(LET (,@ret)
+       (DECLARE (LIST ,@ret))
+       (MACROLET ,(mapcar (lambda (co re) `(,co (form) `(PUSH ,form ,',re)))
+                          collectors ret)
+         ,@forms
+         (VALUES ,@(mapcar (lambda (re) `(SYS::LIST-NREVERSE ,re)) ret)))))
   #-clisp
   (let ((ret (mapcar (lambda (cc) (gensym (format nil "~:@(~s~)-RET-" cc)))
                      collectors))
@@ -349,16 +349,17 @@ on other lisps (which is 1.5-2 times as fast as push/nreverse there)."
                       collectors))
         (tmp (mapcar (lambda (cc) (gensym (format nil "~:@(~s~)-TMP-" cc)))
                      collectors)))
-    `(let (,@ret ,@tail)
-      (declare (list ,@ret ,@tail))
-      (macrolet ,(mapcar (lambda (co re ta tm)
-                           `(,co (form)
-                             `(let ((,',tm (list ,form)))
-                               (if ,',re (setf (cdr ,',ta) (setf ,',ta ,',tm))
-                                   (setf ,',re (setf ,',ta ,',tm))))))
-                         collectors ret tail tmp)
-        ,@forms
-        (values ,@ret)))))
+    `(LET (,@ret ,@tail)
+       (DECLARE (LIST ,@ret ,@tail))
+       (MACROLET ,(mapcar (lambda (co re ta tm)
+                            `(,co (form)
+                              `(LET ((,',tm (LIST ,form)))
+                                 (IF ,',re
+                                   (SETF (CDR ,',ta) (SETF ,',ta ,',tm))
+                                   (SETF ,',re (SETF ,',ta ,',tm))))))
+                          collectors ret tail tmp)
+         ,@forms
+         (VALUES ,@ret)))))
 
 ;;; ---------------------------------------------------------------------------
 (defun compiled-file-p (file-name)
@@ -381,13 +382,13 @@ with compatible bytecodes."
   () ; see compiler.lisp:c-COMPILE-TIME-VALUE
   #+(or) ;; the gensym result leaks into the *.lib and *.fas files
   (let ((result (gensym "COMPILE-TIME-VALUE-")))
-    `(let ((,result nil))
-       (declare (special ,result))
-       (eval-when (compile)
-         (setq ,result `',(eval ',expression)))
-       (eval-when (compile load eval)
-         (macrolet ((ctv () ,result))
-           (eval-when (load eval) (ctv)))))))
+    `(LET ((,result NIL))
+       (DECLARE (SPECIAL ,result))
+       (EVAL-WHEN (COMPILE)
+         (SETQ ,result `',(EVAL ',expression)))
+       (EVAL-WHEN (COMPILE LOAD EVAL)
+         (MACROLET ((CTV () ,result))
+           (EVAL-WHEN (LOAD EVAL) (CTV)))))))
 
 ;;; ---------------------------------------------------------------------------
 (defun canonicalize (value functions &key (test 'eql) (max-iter 1024))
@@ -396,16 +397,16 @@ TEST should be a avalid HASH-TABLE-TEST.
 MAX-ITER limits the number of iteration over the FUNCTIONS (defaults to 1024).
 Returns the canonicalized value and the number of iterations it required."
   (if functions
-      (let ((ht (make-hash-table :test test)) (prev value) next (count 0))
-        (setf (gethash value ht) 0)
-        (loop (setq next (reduce (lambda (v f) (funcall f v)) functions
-                                 :initial-value prev))
-          (when (funcall test next prev) (return (values next count)))
-          (let ((old (gethash next ht)))
-            (when old
-              (error "~S(~S ~S): circular computation: value ~S appears at steps ~:D and ~:D" 'canonicalize value functions next old (1+ count))))
-          (when (and max-iter (= count max-iter))
-            (error "~S(~S ~S): maximum number of iterations exceeded ~:D, last two values were ~S and ~S" 'canonicalize value functions max-iter prev next))
-          (setq prev next)
-          (setf (gethash next ht) (incf count))))
-      value))
+    (let ((ht (make-hash-table :test test)) (prev value) next (count 0))
+      (setf (gethash value ht) 0)
+      (loop (setq next (reduce (lambda (v f) (funcall f v)) functions
+                               :initial-value prev))
+        (when (funcall test next prev) (return (values next count)))
+        (let ((old (gethash next ht)))
+          (when old
+            (error "~S(~S ~S): circular computation: value ~S appears at steps ~:D and ~:D" 'canonicalize value functions next old (1+ count))))
+        (when (and max-iter (= count max-iter))
+          (error "~S(~S ~S): maximum number of iterations exceeded ~:D, last two values were ~S and ~S" 'canonicalize value functions max-iter prev next))
+        (setq prev next)
+        (setf (gethash next ht) (incf count))))
+    value))
